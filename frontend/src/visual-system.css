@@ -334,14 +334,19 @@ html body .vision-landing .trace-decision-copy h3 {
   color: #36523f;
 }
 html body .vision-landing .trace-reading-values strong {
-  font-size: 27px;
+  font-size: 32px;
+  font-weight: 560;
+  color: #1f4532;
 }
 html body .vision-landing .trace-reading-values .long-reading {
-  font-size: 19px;
+  font-size: 13px;
+}
+html body .vision-landing .trace-reading-values .unparsed-reading {
+  font-size: 20px;
+  color: #7a6690;
 }
 html body .vision-landing .trace-crop {
-  background: #fffdf77a;
-  border-color: transparent;
+  background: transparent;
 }
 html body .vision-landing .trace-provenance,
 html body .vision-landing .trace-authenticity {
@@ -730,7 +735,7 @@ html body .app-shell .decision-title {
     font-size: 24px;
   }
   html body .vision-landing .trace-reading-values .long-reading {
-    font-size: 17px;
+    font-size: 12px;
   }
   .spiral-visual { min-height: 390px; }
   .research-xylophone {

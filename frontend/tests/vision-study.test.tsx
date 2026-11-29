@@ -2,7 +2,8 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router-dom";
-import { WorkflowSection } from "../src/components/visuals/LandingStudy";
+import { ComparisonLaptop, WorkflowSection } from "../src/components/visuals/LandingStudy";
+import { RELIEF_PERIOD_S, reliefDepth, reliefTravel } from "../src/components/visuals/PixelRelief";
 import {
   ScaleDiagram,
   VisionSpecimen,
@@ -16,6 +17,7 @@ import type {
   BenchmarkResult,
   CaptureManifest,
   FieldResult,
+  VerifyResult,
 } from "../src/api/results";
 import type { CaptureState } from "../src/hooks/useSavedCapture";
 
@@ -51,8 +53,41 @@ describe("CV landing studies use recorded evidence", () => {
     expect(html).toContain("Constructed DEV pair");
     expect(html).toContain("/verify?example=sheet_accept");
     expect(html).toContain(responses.sheet_accept.request_id);
-    expect(html).toContain("/workflow/input-tile.png");
-    expect(html).toContain("/workflow/comparison-hub.png");
+    expect(html).toContain("trace-laptop accept");
+    expect(html).not.toContain("/workflow/input-tile.png");
+  });
+  it.each([
+    ["sheet_accept", "Agreement", "="],
+    ["sheet_flag", "Mismatch", "≠"],
+    ["sheet_review", "Human review", "?"],
+  ])("shows the saved %s comparison on the laptop screen", (id, label, symbol) => {
+    const result = responses[id] as VerifyResult;
+    const html = renderToStaticMarkup(<ComparisonLaptop result={result} caseId={id} />);
+    expect(html).toContain(`trace-laptop ${result.decision}`);
+    expect(html).toContain("ChequeVerify".slice(0, 6));
+    expect(html).toContain(label);
+    expect(html).toContain(symbol);
+    expect(html).toContain(result.numeric.raw_text);
+    expect(html).toContain(result.numeric.parsed_value ?? "Not parsed");
+    expect(html).toContain(result.written.raw_text);
+    expect(html).toContain(result.written.parsed_value ?? "Not parsed");
+  });
+  it("moves the pixel relief only sideways: left, centre, right, centre, left", () => {
+    const p = RELIEF_PERIOD_S;
+    expect(p).toBeGreaterThanOrEqual(6);
+    expect(p).toBeLessThanOrEqual(8);
+    expect(reliefTravel(0)).toBeCloseTo(-1);
+    expect(reliefTravel(p / 4)).toBeCloseTo(0);
+    expect(reliefTravel(p / 2)).toBeCloseTo(1);
+    expect(reliefTravel((3 * p) / 4)).toBeCloseTo(0);
+    expect(reliefTravel(p)).toBeCloseTo(-1);
+    for (let t = 0; t < p; t += 0.05)
+      expect(Math.abs(reliefTravel(t + 0.05) - reliefTravel(t))).toBeLessThan(0.05);
+  });
+  it("tunes extrusion to the crop so dense strings stay legible", () => {
+    expect(reliefDepth(17, 18)).toBeGreaterThanOrEqual(3.8);
+    expect(reliefDepth(271, 77)).toBeLessThanOrEqual(16);
+    expect(reliefDepth(271, 77) / 271).toBeLessThan(reliefDepth(17, 18) / 18);
   });
   it("distinguishes prepared image dimensions from estimated text height and target", () => {
     const html = renderToStaticMarkup(
@@ -101,6 +136,12 @@ describe("CV landing studies use recorded evidence", () => {
     expect(html).toContain("not model attention");
     expect(html).toContain("not an accuracy claim");
     expect(html).not.toContain("confidence score");
+    // Automatic tour with an accessible pause control; no rotation hints.
+    expect(html).toContain("Pause the automatic tour of the three views");
+    expect(html).toContain("Pixel relief");
+    expect(html).toContain("Original crop");
+    expect(html).toContain("ATHN scale");
+    expect(html).not.toContain("arrow keys");
   });
   it("exposes all six datasets, the regression, and both synthetic limitations", () => {
     const html = renderToStaticMarkup(
