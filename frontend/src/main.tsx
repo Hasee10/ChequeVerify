@@ -10,6 +10,7 @@ import "./vision-study.css";
 import "./visual-system.css";
 import "./workspace-live.css";
 import "./depth-specimens.css";
+import "./opening-presentation.css";
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <App />

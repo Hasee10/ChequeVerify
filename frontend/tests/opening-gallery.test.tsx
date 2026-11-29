@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { renderToStaticMarkup } from "react-dom/server";
 import {
   EntryExperience,
@@ -10,11 +11,19 @@ import {
 const asset = (path: string) => new URL("../public/" + path, import.meta.url);
 
 describe("Evidence-based depth opening", () => {
+  it("uses unchanged saved research values with source-byte provenance", () => {
+    const bundled = JSON.parse(readFileSync(new URL("../src/generated/openingEvidence.json", import.meta.url), "utf8"));
+    const bytes = readFileSync(asset(bundled.capture.slice(1)));
+    expect(createHash("sha256").update(bytes).digest("hex")).toBe(bundled.sha256);
+    const saved = JSON.parse(bytes.toString());
+    for (const [id, values] of Object.entries(bundled.datasets))
+      expect(values).toEqual(saved.datasets[id]);
+  });
   it("never paints overlapping specimen text at any scroll position", () => {
     for (let step = 0; step <= 1000; step++) {
-      const plate = step / 200;
+      const plate = step / 1000 * 3;
       for (const reduced of [false, true]) {
-        const visible = Array.from({ length: 6 }, (_, i) =>
+        const visible = Array.from({ length: 4 }, (_, i) =>
           specimenVisibility(i, plate, reduced),
         ).filter((v) => v > 0.001);
         expect(visible.length).toBeLessThanOrEqual(1);
@@ -22,7 +31,7 @@ describe("Evidence-based depth opening", () => {
     }
     expect(specimenVisibility(0, 0.55)).toBe(0);
     expect(specimenVisibility(1, 0.7)).toBeGreaterThan(0);
-    expect(specimenVisibility(5, 5)).toBe(1);
+    expect(specimenVisibility(3, 3)).toBe(1);
   });
   it("holds the last image before dissolving completely into the site", () => {
     expect(openingProgress(0, 100)).toEqual({
@@ -30,22 +39,22 @@ describe("Evidence-based depth opening", () => {
       plate: 0,
       dissolve: 0,
     });
-    expect(openingProgress(84, 100).plate).toBe(5);
+    expect(openingProgress(84, 100).plate).toBe(3);
     expect(openingProgress(89, 100).dissolve).toBe(0);
     expect(openingProgress(94.5, 100).dissolve).toBeCloseTo(0.5);
     expect(openingProgress(110, 100)).toEqual({
       phase: 1,
-      plate: 5,
+      plate: 3,
       dissolve: 1,
     });
   });
   it("uses project evidence plates instead of loading the archived hand scene", () => {
     const html = renderToStaticMarkup(<EntryExperience onEnter={() => {}} />);
-    expect(html.match(/class="depth-plate frame-/g)).toHaveLength(6);
+    expect(html.match(/class="depth-plate presentation-plate frame-/g)).toHaveLength(4);
     expect(html).toContain("/brand/mark-3d.png");
-    expect(html).toContain("136075");
+    expect(html).toContain("THE QUESTION");
     expect(html).toContain("8312");
-    expect(html).toContain("6815");
+    expect(html).toContain("LoGo-HTR");
     expect(html).toContain("Not parsed");
     expect(html).not.toContain("/field-report/");
     expect(html).not.toContain("/gallery/fields.png");

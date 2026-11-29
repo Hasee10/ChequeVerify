@@ -3,6 +3,7 @@ import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { MeshSurfaceSampler } from "three/addons/math/MeshSurfaceSampler.js";
 import { ease, openingPose, openingProgress, type OpeningSceneState } from "./openingMotion";
+import { createRibbonGeometry, deformRibbon, ribbonAnimationActive } from "./ribbonGeometry";
 
 // Union outline of the two paths in public/brand/mark.svg. A single extrusion
 // avoids intersecting faces where the bracket meets the check.
@@ -24,40 +25,6 @@ export function createBrandGeometry() {
   return geometry;
 }
 
-// A closed strip, with an actual thin edge and a rotating cross-section.
-function ribbonGeometry(offset: number, width: number) {
-  const positions: number[] = [], uv: number[] = [], indices: number[] = [];
-  const segments = 160;
-  for (let i = 0; i <= segments; i++) {
-    const t = i / segments, u = t * 2 - 1;
-    const x = u * 9.5, y = Math.sin(u * 2.7 + offset) * 2.5 + u * 1.2;
-    const z = Math.cos(u * 3.1 + offset) * 1.15;
-    const tangent = new THREE.Vector3(19, Math.cos(u * 2.7 + offset) * 13.5 + 2.4,
-      -Math.sin(u * 3.1 + offset) * 7.13).normalize();
-    const across = new THREE.Vector3(-tangent.y, tangent.x, 0).normalize();
-    across.applyAxisAngle(tangent, Math.sin(t * Math.PI * 2 + offset) * 0.9);
-    const normal = new THREE.Vector3().crossVectors(tangent, across).normalize();
-    for (const [side, edge] of [[-1, 1], [1, 1], [1, -1], [-1, -1]]) {
-      positions.push(x + across.x * side * width / 2 + normal.x * edge * 0.018,
-        y + across.y * side * width / 2 + normal.y * edge * 0.018,
-        z + across.z * side * width / 2 + normal.z * edge * 0.018);
-      uv.push(t, (side + 1) / 2);
-    }
-    if (i < segments) for (let side = 0; side < 4; side++) {
-      const a = i * 4 + side, b = i * 4 + (side + 1) % 4;
-      indices.push(a, b, a + 4, b, b + 4, a + 4);
-    }
-  }
-  const end = segments * 4;
-  indices.push(0, 3, 1, 1, 3, 2, end, end + 1, end + 3, end + 1, end + 2, end + 3);
-  const geo = new THREE.BufferGeometry();
-  geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
-  geo.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
-  geo.setIndex(indices);
-  geo.computeVertexNormals();
-  return geo;
-}
-
 export default function OpeningBrandScene({ state, wake }: {
   state: MutableRefObject<OpeningSceneState>;
   wake: MutableRefObject<() => void>;
@@ -77,6 +44,8 @@ export default function OpeningBrandScene({ state, wake }: {
     renderer.setClearColor(0, 0);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 0.95;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.VSMShadowMap;
     el.appendChild(renderer.domElement);
     const scene = new THREE.Scene();
     const camera = new THREE.OrthographicCamera(-8, 8, 5, -5, 0.1, 100);
@@ -88,23 +57,39 @@ export default function OpeningBrandScene({ state, wake }: {
     scene.add(new THREE.HemisphereLight("#fff9ef", "#a695b4", 0.9));
     const key = new THREE.DirectionalLight("#fff8e8", 2.3);
     key.position.set(-4, 6, 9); scene.add(key);
+    key.castShadow = true;
+    key.shadow.mapSize.set(1024, 1024);
+    key.shadow.camera.left = key.shadow.camera.bottom = -14;
+    key.shadow.camera.right = key.shadow.camera.top = 14;
+    key.shadow.camera.near = 0.5; key.shadow.camera.far = 55;
+    key.shadow.normalBias = 0.025;
+    key.shadow.bias = -0.0002;
+    key.shadow.radius = 6;
+    key.shadow.blurSamples = 8;
     const rim = new THREE.DirectionalLight("#d9c5fa", 1.4);
     rim.position.set(5, 0, 2); scene.add(rim);
 
     const ribbons = new THREE.Group();
     scene.add(ribbons);
     const geometries: THREE.BufferGeometry[] = [], materials: THREE.Material[] = [];
+    const receiverGeo = new THREE.PlaneGeometry(55, 35);
+    const receiverMaterial = new THREE.ShadowMaterial({ opacity: 0.045, color: "#746780" });
+    geometries.push(receiverGeo); materials.push(receiverMaterial);
+    const receiver = new THREE.Mesh(receiverGeo, receiverMaterial);
+    receiver.position.z = -13; receiver.receiveShadow = true; scene.add(receiver);
     const ribbonSettings = [
-      { color: "#718e77", offset: 0.1, width: 0.94, x: -0.9, y: 1.35, z: 3, angle: -0.3, dir: -1 },
-      { color: "#a88cbd", offset: 2.9, width: 0.72, x: 1.5, y: -0.95, z: -1, angle: 0.16, dir: 1 },
-      { color: "#e8dfd2", offset: 1.9, width: 1.16, x: -0.3, y: -1.9, z: -5, angle: -0.4, dir: -1 },
-      { color: "#8a759f", offset: 4.3, width: 0.25, x: 0.8, y: 2.5, z: -9, angle: 0.3, dir: 1 },
+      { color: "#9eaf96", offset: .1, width: .48, dir: 1, delay: 0, z: .3, y: .25, scale: 1, tilt: -.12, pitch: .15 },
+      { color: "#b6a0c8", offset: 2.9, width: .40, dir: -1, delay: .35, z: -1.5, y: -.35, scale: 1.03, tilt: .28, pitch: -.52 },
+      { color: "#e0cdaa", offset: 1.8, width: .16, dir: 1, delay: .85, z: -4, y: 1.15, scale: 1.25, tilt: -.34, pitch: .65 },
+      { color: "#a2b9b7", offset: 4.2, width: .11, dir: -1, delay: 1.1, z: 2, y: -1.0, scale: 1.17, tilt: .35, pitch: -.3 },
     ];
     const strips = ribbonSettings.map((s) => {
-      const geo = ribbonGeometry(s.offset, s.width); geometries.push(geo);
+      const geo = createRibbonGeometry(s.offset, s.width, s.dir); geometries.push(geo);
       const material = new THREE.MeshPhysicalMaterial({
-        color: s.color, metalness: 0.32, roughness: 0.29, clearcoat: 0.8,
-        clearcoatRoughness: 0.22, side: THREE.DoubleSide, envMapIntensity: 0.65,
+        color: s.color, metalness: 0.38, roughness: 0.26, clearcoat: 0.8,
+        clearcoatRoughness: 0.2, side: THREE.DoubleSide, envMapIntensity: 0.7,
+        sheen: 0.28, sheenColor: new THREE.Color("#f5eee3"), sheenRoughness: 0.5,
+        anisotropy: 0.3, transparent: true,
       });
       // Fine woven edge, without text or an extra texture request.
       material.onBeforeCompile = (shader) => {
@@ -112,13 +97,14 @@ export default function OpeningBrandScene({ state, wake }: {
         shader.vertexShader = shader.vertexShader.replace("#include <uv_vertex>", "#include <uv_vertex>\nvStripUv = uv;");
         shader.fragmentShader = "varying vec2 vStripUv;\n" + shader.fragmentShader;
         shader.fragmentShader = shader.fragmentShader.replace("#include <color_fragment>", `#include <color_fragment>
-          float selvage = smoothstep(.94,.975,abs(vStripUv.y-.5)*2.);
-          float hairline = smoothstep(.006,.002,abs(abs(vStripUv.y-.5)-.455));
-          diffuseColor.rgb *= mix(1.,.57,selvage);
-          diffuseColor.rgb = mix(diffuseColor.rgb,vec3(.94,.91,.87),hairline*.75);`);
+          float edge = abs(vStripUv.y-.5)*2.;
+          float aa = max(fwidth(edge),.002);
+          float selvage = smoothstep(.94-aa,.99+aa,edge);
+          diffuseColor.rgb *= mix(1.,.9,selvage);`);
       };
       materials.push(material);
       const mesh = new THREE.Mesh(geo, material);
+      mesh.castShadow = true;
       ribbons.add(mesh);
       return mesh;
     });
@@ -156,8 +142,9 @@ export default function OpeningBrandScene({ state, wake }: {
     const point = new THREE.Vector3();
     for (let i = 0; i < count; i++) {
       sampler.sample(point); point.toArray(positions, i * 3);
-      const angle = random() * Math.PI * 2, radius = 0.8 + random() * 1.4;
-      scatter.set([Math.cos(angle) * radius, Math.sin(angle) * radius * 0.65, (random() - 0.5) * 1.8], i * 3);
+      scatter.set([point.x * 1.25 + (random() - .5) * .22,
+        point.y * 1.25 + (random() - .5) * .22,
+        point.z + (random() - .5) * .6], i * 3);
       seeds[i] = random();
     }
     const particleGeo = new THREE.BufferGeometry(); geometries.push(particleGeo);
@@ -215,6 +202,7 @@ export default function OpeningBrandScene({ state, wake }: {
     const shadow = new THREE.Mesh(shadowGeo, shadowMaterial); shadow.position.set(0, -2.65, -4); scene.add(shadow);
 
     let frame = 0, disposed = false, width = 1, height = 1, last = 0, activeUntil = performance.now() + 1800;
+    let motionTime = 0;
     const pointer = new THREE.Vector2(), pointerTarget = new THREE.Vector2();
     let hovering = false;
     function resize() {
@@ -230,16 +218,25 @@ export default function OpeningBrandScene({ state, wake }: {
       last = now;
       const s = state.current, pose = openingPose(s.phase, s.reduced), { dissolve } = openingProgress(s.phase, 1);
       const reduced = s.reduced;
+      const animateRibbons = ribbonAnimationActive(s.phase, reduced, document.hidden);
+      motionTime = s.elapsed;
       pointer.lerp(pointerTarget, 0.12);
       const drift = reduced ? 0 : Math.sin(now * 0.00045) * 0.035;
-      const sweep = reduced ? Number(s.phase >= 0.15) : ease((s.phase - 0.015) / 0.205);
-      ribbons.visible = s.phase < 0.23;
+      const release = reduced ? 1 : 1 - pose.ribbons;
+      ribbons.visible = !reduced && s.phase < 0.30;
+      ribbons.rotation.set(.02, 0, -.05);
+      const orbitScale = Math.min(1, width / height * 1.3);
+      ribbons.scale.setScalar(orbitScale * (1 + release * .12));
+      receiver.visible = ribbons.visible;
       strips.forEach((mesh, i) => {
         const settings = ribbonSettings[i];
-        const slide = sweep * (14 + i * 1.2) * settings.dir;
-        mesh.position.set(settings.x + slide, settings.y + sweep * (i % 2 ? 3 : -3), settings.z);
-        mesh.rotation.set(reduced ? 0 : pointer.y * 0.025, drift * (1 - sweep), settings.angle + sweep * settings.dir * 0.12);
-        mesh.scale.x = Math.max(0.85, width / height / 1.5);
+        if (ribbons.visible) deformRibbon(mesh.geometry, settings.offset, settings.width,
+          Math.max(0, motionTime - settings.delay), settings.dir);
+        mesh.position.set(0, settings.y, settings.z);
+        mesh.scale.setScalar(settings.scale);
+        mesh.rotation.set(settings.pitch, settings.tilt * .3, settings.tilt);
+        mesh.material.opacity = pose.ribbons;
+        mesh.material.depthWrite = pose.ribbons > .999;
       });
       const large = width < 600 ? Math.min(3.5, width / height * 6.8) : 4;
       const siteBlend = ease(dissolve);
@@ -251,7 +248,8 @@ export default function OpeningBrandScene({ state, wake }: {
       emblem.position.set(dockX * pose.dock, dockY * pose.dock + drift * (1 - pose.dock), 0);
       // The existing transparent brand image has breathing room around its ink.
       // Match that painted area rather than filling the whole image element.
-      const scale = THREE.MathUtils.lerp(large, ah * 0.78 / height * 10 / 1.028, pose.dock);
+      const emergeSize = large * THREE.MathUtils.lerp(.67, 1, release);
+      const scale = THREE.MathUtils.lerp(emergeSize, ah * 0.78 / height * 10 / 1.028, pose.dock);
       emblem.scale.setScalar(scale);
       emblem.rotation.set(0.12 * (1 - pose.dock) + (reduced ? 0 : pointer.y * .018 * (1 - pose.dock)),
         -0.32 * (1 - pose.dock) + (reduced ? 0 : pointer.x * .035 * (1 - pose.dock)),
@@ -273,7 +271,8 @@ export default function OpeningBrandScene({ state, wake }: {
       renderer.render(scene, camera);
       stage.dataset.brandScene = "ready";
       el.dataset.phase = s.phase < .15 ? "ribbons" : s.phase < .225 ? "particles" : s.phase < .29 ? "solid" : s.phase < .375 ? "docking" : "gallery";
-      if (!reduced && s.phase < .375 && (now < activeUntil || hovering)) frame = requestAnimationFrame(render);
+      if (!reduced && s.phase < .375 && (animateRibbons || now < activeUntil || hovering))
+        frame = requestAnimationFrame(render);
     }
     function restart() {
       if (!disposed && !document.hidden && !frame) frame = requestAnimationFrame(render);
@@ -284,7 +283,9 @@ export default function OpeningBrandScene({ state, wake }: {
       hovering = true; activeUntil = performance.now() + 300; restart();
     }
     function leave() { hovering = false; pointerTarget.set(0, 0); activeUntil = performance.now() + 700; restart(); }
-    function visibility() { if (document.hidden) { cancelAnimationFrame(frame); frame = 0; } else restart(); }
+    function visibility() {
+      if (document.hidden) { cancelAnimationFrame(frame); frame = 0; } else restart();
+    }
     wake.current = restart;
     const observer = new ResizeObserver(resize); observer.observe(el);
     stage.addEventListener("pointermove", move, { passive: true });
@@ -296,7 +297,8 @@ export default function OpeningBrandScene({ state, wake }: {
       stage.removeEventListener("pointermove", move); stage.removeEventListener("pointerleave", leave);
       document.removeEventListener("visibilitychange", visibility);
       geometries.forEach((g) => g.dispose()); materials.forEach((m) => m.dispose());
-      environment.dispose(); shadowTexture.dispose(); renderer.dispose(); renderer.domElement.remove();
+      environment.dispose(); shadowTexture.dispose(); key.shadow.dispose();
+      renderer.dispose(); renderer.domElement.remove();
       delete stage.dataset.brandScene;
     };
   }, [state, wake]);

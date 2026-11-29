@@ -4,8 +4,9 @@ export const ease = (n: number) => {
   return t * t * (3 - 2 * t);
 };
 
-// Native scroll is the only timeline. These holds leave each transformation
-// legible, and make arbitrary scroll jumps and reverse scrolling deterministic.
+// Identity is timed automatically; only the four presentation slides use scroll.
+export const OPENING_SLIDES = 4;
+export const IDENTITY_DURATION = 7800;
 export const OPENING = {
   assemblyStart: 0.025,
   assemblyEnd: 0.15,
@@ -23,7 +24,7 @@ export function openingProgress(scroll: number, range: number) {
   return {
     phase,
     plate: clamp01((phase - OPENING.galleryStart) /
-      (OPENING.galleryEnd - OPENING.galleryStart)) * 5,
+    (OPENING.galleryEnd - OPENING.galleryStart)) * (OPENING_SLIDES - 1),
     dissolve: ease((phase - OPENING.dissolveStart) / (1 - OPENING.dissolveStart)),
   };
 }
@@ -39,15 +40,36 @@ export function openingPose(phase: number, reduced = false) {
     solid: ease((phase - OPENING.solidStart) / (OPENING.solidEnd - OPENING.solidStart)),
     dock: ease((phase - OPENING.dockStart) / (OPENING.dockEnd - OPENING.dockStart)),
     gallery: ease((phase - 0.325) / 0.05),
-    ribbons: 1 - ease((phase - 0.04) / 0.17),
+    ribbons: 1 - ease((phase - 0.19) / 0.10),
   };
 }
 
 export function nextOpeningStop(phase: number) {
-  const stops = [0.15, 0.225, 0.29, OPENING.galleryStart,
-    ...Array.from({ length: 5 }, (_, i) => OPENING.galleryStart +
-      (i + 1) / 5 * (OPENING.galleryEnd - OPENING.galleryStart)), 1];
+  const stops = [OPENING.galleryStart,
+    ...Array.from({ length: OPENING_SLIDES - 1 }, (_, i) => OPENING.galleryStart +
+      (i + 1) / (OPENING_SLIDES - 1) * (OPENING.galleryEnd - OPENING.galleryStart)), 1];
   return stops.find((stop) => stop > phase + 0.008) ?? 1;
+}
+
+export function identityPhase(elapsed: number, reduced = false) {
+  if (reduced) return OPENING.galleryStart;
+  const holds = [[0, 0], [1800, .025], [3700, .15], [4600, .225],
+    [5600, .285], [6000, .29], [IDENTITY_DURATION, OPENING.galleryStart]];
+  const end = holds.findIndex(([time]) => time > elapsed);
+  if (end < 0) return OPENING.galleryStart;
+  if (end === 0) return 0;
+  const [from, a] = holds[end - 1], [to, b] = holds[end];
+  return a + (b - a) * ease((elapsed - from) / (to - from));
+}
+
+export function slideProgress(scroll: number, range: number) {
+  return openingProgress(OPENING.galleryStart + clamp01(scroll / Math.max(1, range)) *
+    (1 - OPENING.galleryStart), 1);
+}
+
+export function nextSlideScroll(phase: number, range: number) {
+  return clamp01((nextOpeningStop(phase) - OPENING.galleryStart) /
+    (1 - OPENING.galleryStart)) * range;
 }
 
 export function specimenVisibility(index: number, plate: number, reduced = false) {
@@ -61,6 +83,7 @@ export function specimenVisibility(index: number, plate: number, reduced = false
 export type LogoAnchor = { x: number; y: number; height: number };
 export type OpeningSceneState = {
   phase: number;
+  elapsed: number;
   logoOpacity: number;
   anchor: LogoAnchor;
   siteAnchor: LogoAnchor;
