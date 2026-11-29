@@ -1,14 +1,23 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ArrowDown } from "lucide-react";
 import { ease, IDENTITY_DURATION, identityPhase, nextSlideScroll, OPENING,
-  openingPose, openingProgress, slideProgress, specimenVisibility,
+  openingPose, openingProgress, RIBBON_END, slideProgress, specimenVisibility,
   type OpeningSceneState } from "./openingMotion";
 import { openingFrames, OpeningSlideBody, slideDescriptions, slideNotes } from "./OpeningSlides";
 import { Brand } from "../ui/Brand";
-import { RibbonPoster } from "./RibbonPoster";
+import { RibbonPoster, type RibbonPainter } from "./RibbonPoster";
 export { openingFrames } from "./OpeningSlides";
 export { openingProgress, specimenVisibility } from "./openingMotion";
-const OpeningBrandScene = lazy(() => import("./OpeningBrandScene"));
+// Start fetching the WebGL scene as soon as this module evaluates, not when
+// React first renders it.
+const sceneModule = import("./OpeningBrandScene");
+const OpeningBrandScene = lazy(() => sceneModule);
+// Real elapsed time drives the choreography, but a frame gap longer than this
+// (a main-thread stall, or a hidden tab) advances it by this much only, so a
+// hitch never makes the ribbons jump ahead or skip their entrance.
+const MAX_FRAME_STEP = 66;
+// How long the 2D ribbons keep painting under the newly visible WebGL canvas.
+const HANDOVER_MS = 420;
 
 export function EntryExperience({ onEnter }: { onEnter: () => void }) {
   const [controlsReady, setControlsReady] = useState(false);
@@ -16,12 +25,16 @@ export function EntryExperience({ onEnter }: { onEnter: () => void }) {
   const plates = useRef<(HTMLElement | null)[]>([]), enter = useRef(onEnter);
   const wake = useRef<() => void>(() => {}), ready = useRef(false);
   const fallback = useRef<HTMLImageElement>(null);
+  const painter = useRef<RibbonPainter>(() => {});
   const sceneState = useRef<OpeningSceneState>({
-    phase: 0, elapsed: 0, logoOpacity: 0, reduced: false,
+    phase: 0, origin: Infinity, elapsed: 0, logoOpacity: 0, reduced: false,
     anchor: { x: 0, y: 0, height: 39 }, siteAnchor: { x: 0, y: 0, height: 44 },
   });
   useEffect(() => { enter.current = onEnter; }, [onEnter]);
-  useEffect(() => {
+  // A layout effect starts the clock and paints the first ribbon frame before
+  // the browser's first paint of the opening (no empty first frame).
+  useLayoutEffect(() => {
+    performance.mark("cv-opening:entry-mount");
     const section = root.current!, surface = stage.current!;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const previousRestoration = history.scrollRestoration;
@@ -29,9 +42,10 @@ export function EntryExperience({ onEnter }: { onEnter: () => void }) {
     history.scrollRestoration = "manual";
     document.documentElement.style.overflow = document.body.style.overflow = "hidden";
     scrollTo(0, 0);
-    let frame = 0, completed = false, elapsed = 0, previousTime: number | undefined;
-    let previousPaint = 0;
-    const loadDeadline = performance.now() + 1800;
+    // One clock for the whole identity sequence: `origin` is the performance
+    // time at which it reads zero. Both ribbon renderers derive t from it.
+    let frame = 0, completed = false, elapsed = 0, origin: number | undefined, previousTime: number | undefined;
+    let sceneReadyAt: number | undefined;
     ready.current = false;
     setControlsReady(false);
     section.dataset.playback = surface.dataset.playback = "identity";
@@ -46,15 +60,21 @@ export function EntryExperience({ onEnter }: { onEnter: () => void }) {
     function update(now = performance.now()) {
       frame = 0;
       if (completed || document.hidden) return;
-      if (!ready.current && now - previousPaint < 32) { schedule(); return; }
-      previousPaint = now;
       let progress;
       if (!ready.current) {
-        const loaded = Boolean(surface.dataset.brandScene) || now >= loadDeadline;
-        if (loaded && previousTime !== undefined) elapsed += now - previousTime;
-        previousTime = loaded ? now : undefined;
-        if (reduced.matches) elapsed = IDENTITY_DURATION;
+        // rAF timestamps mark the frame start, which can precede the mount.
+        if (origin === undefined || now < origin) origin = now;
+        else if (previousTime !== undefined && now - previousTime > MAX_FRAME_STEP)
+          origin += now - previousTime - MAX_FRAME_STEP;
+        previousTime = now;
+        if (reduced.matches) origin = now - IDENTITY_DURATION;
+        elapsed = now - origin;
         progress = openingProgress(identityPhase(elapsed, reduced.matches), 1);
+        // The 2D ribbons paint from the first frame, keep painting while WebGL
+        // starts, and stop shortly after WebGL has taken over the same shapes.
+        if (surface.dataset.brandScene === "ready") sceneReadyAt ??= now;
+        const handingOver = sceneReadyAt === undefined || now - sceneReadyAt < HANDOVER_MS;
+        if (!reduced.matches && handingOver && elapsed < RIBBON_END * 1000) painter.current(elapsed / 1000);
         if (elapsed >= IDENTITY_DURATION) unlock();
       } else progress = slideProgress(-section.getBoundingClientRect().top, section.offsetHeight - innerHeight);
       const { phase, plate, dissolve } = progress;
@@ -82,7 +102,7 @@ export function EntryExperience({ onEnter }: { onEnter: () => void }) {
         }
       });
       const siteRect = document.querySelector(".vision-header .brand-mark")?.getBoundingClientRect();
-      sceneState.current = { phase, elapsed: elapsed / 1000, anchor, logoOpacity, reduced: reduced.matches,
+      sceneState.current = { phase, origin: origin ?? now, elapsed: elapsed / 1000, anchor, logoOpacity, reduced: reduced.matches,
         siteAnchor: siteRect ? { x: siteRect.left + siteRect.width / 2,
           y: siteRect.top + siteRect.height / 2, height: siteRect.height } : anchor };
       const image = fallback.current!, size = Math.min(innerWidth * .52, innerHeight * .4, 340);
@@ -98,7 +118,8 @@ export function EntryExperience({ onEnter }: { onEnter: () => void }) {
     }
     function schedule() { if (!frame && !completed && !document.hidden) frame = requestAnimationFrame(update); }
     function visibility() {
-      previousTime = undefined;
+      // previousTime is kept: the first frame after a hidden tab counts as a
+      // stall, so the clock resumes where it paused instead of jumping ahead.
       if (document.hidden) { cancelAnimationFrame(frame); frame = 0; } else schedule();
     }
     function holdScroll(event: WheelEvent | TouchEvent) { if (!ready.current) event.preventDefault(); }
@@ -126,7 +147,7 @@ export function EntryExperience({ onEnter }: { onEnter: () => void }) {
   }
   return <section className="depth-opening" ref={root} data-playback={controlsReady ? "slides" : "identity"} aria-label="ChequeVerify presentation">
     <div className="depth-stage" ref={stage} data-playback={controlsReady ? "slides" : "identity"}>
-      <RibbonPoster />
+      <RibbonPoster painter={painter} />
       <img className="opening-brand-fallback" ref={fallback} src="/brand/emblem-dimensional.svg" alt="" aria-hidden="true" />
       <Suspense fallback={null}><OpeningBrandScene state={sceneState} wake={wake} /></Suspense>
       <div className="depth-space">{openingFrames.map((item, index) => <article key={item.label}

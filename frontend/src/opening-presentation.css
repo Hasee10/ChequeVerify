@@ -1,7 +1,6 @@
 .depth-opening { height: 560svh; }
 .depth-opening[data-playback="identity"] { height: 100svh; }
 .depth-stage[data-playback="identity"] .depth-scroll-cue { opacity: 0; visibility: hidden; pointer-events: none; }
-.opening-ribbon-poster { display: block; width: 100%; height: 100%; filter: drop-shadow(0 10px 10px #6e597015); }
 .presentation-plate { padding: 26px 32px 24px; }
 .presentation-plate .depth-plate-heading { padding: 25px 0 15px; gap: 10px; }
 .presentation-plate .depth-plate-heading h2 { max-width: none; font-size: clamp(30px,3.4vw,44px); }

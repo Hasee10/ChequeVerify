@@ -1,13 +1,14 @@
 import { useEffect, useRef, type MutableRefObject } from "react";
 import * as THREE from "three";
-import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { MeshSurfaceSampler } from "three/addons/math/MeshSurfaceSampler.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
-import { ease, openingPose, openingProgress, type OpeningSceneState } from "./openingMotion";
-import { createRibbonGeometry, deformRibbon, ribbonAnimationActive } from "./ribbonGeometry";
+import { ease, openingPose, openingProgress, RIBBON_LIGHT, RIBBON_LOOK, type OpeningSceneState } from "./openingMotion";
+import { createRibbonGeometry, ribbonAnimationActive, updateRibbonGeometry } from "./ribbonGeometry";
 
 import { createBrandLayers } from "../../brand/geometry";
 export { createBrandGeometry } from "../../brand/geometry";
+
+performance.mark("cv-opening:scene-module");
 
 export default function OpeningBrandScene({ state, wake }: {
   state: MutableRefObject<OpeningSceneState>;
@@ -16,9 +17,49 @@ export default function OpeningBrandScene({ state, wake }: {
   const host = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = host.current!, stage = el.closest<HTMLElement>(".depth-stage")!;
+    performance.mark("cv-opening:scene-effect");
+    // Creating a WebGL context while the GPU is still rasterising the first
+    // frames blocks the main thread (measured 0.2-1 s on modest GPUs). The 2D
+    // ribbons are already moving, so wait for a short run of smooth frames
+    // (bounded) before starting WebGL.
+    let stop: (() => void) | undefined, cancelled = false, smooth = 0, last = 0, raf = 0;
+    const waitStart = performance.now();
+    const settle = (now: number) => {
+      if (cancelled) return;
+      smooth = last && now - last < 26 ? smooth + 1 : 0; last = now;
+      if (smooth >= 5 || now - waitStart > 1400) stop = start(el, stage, state, wake);
+      else raf = requestAnimationFrame(settle);
+    };
+    raf = requestAnimationFrame(settle);
+    return () => { cancelled = true; cancelAnimationFrame(raf); stop?.(); };
+  }, [state, wake]);
+  return <div ref={host} className="opening-brand-scene" aria-hidden="true" />;
+}
+
+const ribbonVertex = `varying vec3 vNormal; varying vec2 vUv;
+  void main(){ vNormal = normal; vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`;
+// Same lighting as shadeRibbon() in the 2D first paint, evaluated per pixel.
+// Output stays in display space so both renderers show identical colours.
+const ribbonFragment = `uniform vec3 uColor, uKey; uniform float uAmbient, uDiffuse, uSheen, uPower, uRim;
+  varying vec3 vNormal; varying vec2 vUv;
+  void main(){
+    vec3 n = normalize(vNormal); if (n.z < 0.) n = -n;
+    vec3 l = normalize(uKey); vec3 h = normalize(l + vec3(0., 0., 1.));
+    float light = uAmbient + .06 * n.y + uDiffuse * max(dot(n, l), 0.);
+    float spec = uSheen * pow(max(dot(n, h), 0.), uPower) + uRim * (1. - n.z);
+    float edge = abs(vUv.y - .5) * 2.; float aa = max(fwidth(edge), .002);
+    float selvage = smoothstep(.9 - aa, .98 + aa, edge);
+    gl_FragColor = vec4(min(vec3(1.), uColor * light * mix(1., .93, selvage) + spec), 1.);
+  }`;
+
+function start(el: HTMLDivElement, stage: HTMLElement, state: MutableRefObject<OpeningSceneState>,
+  wake: MutableRefObject<() => void>): (() => void) | undefined {
+    const initializationStart = performance.now();
+    performance.mark("cv-opening:scene-start");
     let renderer: THREE.WebGLRenderer;
     try {
       renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "low-power" });
+      performance.mark("cv-opening:renderer");
     } catch {
       stage.dataset.brandScene = "fallback";
       return;
@@ -28,83 +69,57 @@ export default function OpeningBrandScene({ state, wake }: {
     renderer.setClearColor(0, 0);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 0.95;
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.VSMShadowMap;
     el.appendChild(renderer.domElement);
     const scene = new THREE.Scene();
     const camera = new THREE.OrthographicCamera(-8, 8, 5, -5, 0.1, 100);
     camera.position.z = 30;
-    const pmrem = new THREE.PMREMGenerator(renderer), room = new RoomEnvironment();
-    const environment = pmrem.fromScene(room, 0.04);
-    scene.environment = environment.texture;
-    room.dispose(); pmrem.dispose();
     scene.add(new THREE.HemisphereLight("#fff9ef", "#a695b4", 0.9));
     const key = new THREE.DirectionalLight("#fff8e8", 2.3);
     key.position.set(-4, 6, 9); scene.add(key);
-    key.castShadow = true;
-    key.shadow.mapSize.set(1024, 1024);
-    key.shadow.camera.left = key.shadow.camera.bottom = -14;
-    key.shadow.camera.right = key.shadow.camera.top = 14;
-    key.shadow.camera.near = 0.5; key.shadow.camera.far = 55;
-    key.shadow.normalBias = 0.025;
-    key.shadow.bias = -0.0002;
-    key.shadow.radius = 6;
-    key.shadow.blurSamples = 8;
     const rim = new THREE.DirectionalLight("#d9c5fa", 1.4);
     rim.position.set(5, 0, 2); scene.add(rim);
 
     const ribbons = new THREE.Group();
     scene.add(ribbons);
     const geometries: THREE.BufferGeometry[] = [], materials: THREE.Material[] = [];
-    const receiverGeo = new THREE.PlaneGeometry(55, 35);
-    const receiverMaterial = new THREE.ShadowMaterial({ opacity: 0.045, color: "#746780" });
-    geometries.push(receiverGeo); materials.push(receiverMaterial);
-    const receiver = new THREE.Mesh(receiverGeo, receiverMaterial);
-    receiver.position.z = -13; receiver.receiveShadow = true; scene.add(receiver);
-    const ribbonSettings = [
-      { color: "#9eaf96", offset: .1, width: .48, dir: 1, delay: 0, z: .3, y: .25, scale: 1, tilt: -.12, pitch: .15 },
-      { color: "#b6a0c8", offset: 2.9, width: .40, dir: -1, delay: .35, z: -1.5, y: -.35, scale: 1.03, tilt: .28, pitch: -.52 },
-      { color: "#e0cdaa", offset: 1.8, width: .16, dir: 1, delay: .85, z: -4, y: 1.15, scale: 1.25, tilt: -.34, pitch: .65 },
-      { color: "#a2b9b7", offset: 4.2, width: .11, dir: -1, delay: 1.1, z: 2, y: -1.0, scale: 1.17, tilt: .35, pitch: -.3 },
-    ];
-    const strips = ribbonSettings.map((s) => {
-      const geo = createRibbonGeometry(s.offset, s.width, s.dir); geometries.push(geo);
-      const material = new THREE.MeshPhysicalMaterial({
-        color: s.color, metalness: 0.38, roughness: 0.26, clearcoat: 0.8,
-        clearcoatRoughness: 0.2, side: THREE.DoubleSide, envMapIntensity: 0.7,
-        sheen: 0.28, sheenColor: new THREE.Color("#f5eee3"), sheenRoughness: 0.5,
-        anisotropy: 0.3, transparent: true,
+    // Two satin bands driven by the shared model; opaque, so they occlude
+    // correctly in depth and fully cover the 2D layer during the hand-over.
+    const strips = RIBBON_LOOK.map((look) => {
+      const geo = createRibbonGeometry();
+      const material = new THREE.ShaderMaterial({
+        vertexShader: ribbonVertex, fragmentShader: ribbonFragment, side: THREE.DoubleSide,
+        uniforms: {
+          uColor: { value: new THREE.Vector3(...look.color) }, uKey: { value: new THREE.Vector3(...RIBBON_LIGHT.key) },
+          uAmbient: { value: RIBBON_LIGHT.ambient }, uDiffuse: { value: RIBBON_LIGHT.diffuse },
+          uSheen: { value: RIBBON_LIGHT.sheen }, uPower: { value: RIBBON_LIGHT.sheenPower }, uRim: { value: RIBBON_LIGHT.rim },
+        },
       });
-      // Fine woven edge, without text or an extra texture request.
-      material.onBeforeCompile = (shader) => {
-        shader.vertexShader = "varying vec2 vStripUv;\n" + shader.vertexShader;
-        shader.vertexShader = shader.vertexShader.replace("#include <uv_vertex>", "#include <uv_vertex>\nvStripUv = uv;");
-        shader.fragmentShader = "varying vec2 vStripUv;\n" + shader.fragmentShader;
-        shader.fragmentShader = shader.fragmentShader.replace("#include <color_fragment>", `#include <color_fragment>
-          float edge = abs(vStripUv.y-.5)*2.;
-          float aa = max(fwidth(edge),.002);
-          float selvage = smoothstep(.94-aa,.99+aa,edge);
-          diffuseColor.rgb *= mix(1.,.9,selvage);`);
-      };
-      materials.push(material);
       const mesh = new THREE.Mesh(geo, material);
-      mesh.castShadow = true;
+      // Visible from the start so compileAsync prepares its program up front.
+      mesh.frustumCulled = false;
       ribbons.add(mesh);
       return mesh;
     });
+    let ribbonsReleased = false;
+    // Once both tails have left the stage the bands are never drawn again.
+    function releaseRibbons() {
+      if (ribbonsReleased) return;
+      ribbonsReleased = true; scene.remove(ribbons);
+      strips.forEach(mesh => { mesh.geometry.dispose(); (mesh.material as THREE.Material).dispose(); });
+    }
 
+    performance.mark("cv-opening:ribbons-built");
     const emblem = new THREE.Group(); scene.add(emblem);
     const brandLayers = createBrandLayers();
     const brandGeo = mergeGeometries(brandLayers.map(layer => layer.geometry)); geometries.push(brandGeo);
     const reveal = { value: 0 };
     const solid = new THREE.Group(); emblem.add(solid);
-    const brandMaterials: THREE.MeshPhysicalMaterial[] = [];
+    const brandMaterials: THREE.MeshPhongMaterial[] = [];
     for (const layer of brandLayers) {
       geometries.push(layer.geometry);
-      const material = new THREE.MeshPhysicalMaterial({
-        color: layer.color, metalness: .02, roughness: .58,
-        clearcoat: .16, clearcoatRoughness: .5, transparent: true,
-        envMapIntensity: .35,
+      const material = new THREE.MeshPhongMaterial({
+        color: layer.color, shininess: 28, specular: new THREE.Color("#809785"),
+        transparent: true,
       });
       material.onBeforeCompile = shader => {
         shader.uniforms.uReveal = reveal;
@@ -138,6 +153,7 @@ export default function OpeningBrandScene({ state, wake }: {
         point.z + (random() - .5) * .6], i * 3);
       seeds[i] = random();
     }
+    performance.mark("cv-opening:particles-sampled");
     const particleGeo = new THREE.BufferGeometry(); geometries.push(particleGeo);
     particleGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
     particleGeo.setAttribute("aScatter", new THREE.BufferAttribute(scatter, 3));
@@ -192,8 +208,15 @@ export default function OpeningBrandScene({ state, wake }: {
     materials.push(shadowMaterial);
     const shadow = new THREE.Mesh(shadowGeo, shadowMaterial); shadow.position.set(0, -2.65, -4); scene.add(shadow);
 
-    let frame = 0, disposed = false, width = 1, height = 1, last = 0, activeUntil = performance.now() + 1800;
-    let motionTime = 0;
+    let frame = 0, disposed = false, width = 1, height = 1, activeUntil = performance.now() + 1800;
+    const frameGaps: number[] = [], cpuTimes: number[] = [], deformationTimes: number[] = [];
+    let shadersReady = false, shaderWarmupMs = 0;
+    let lastMeasuredFrame = 0, reported = false;
+    const longTasks: number[] = [];
+    const longTaskObserver = import.meta.env.DEV && typeof PerformanceObserver !== "undefined" && PerformanceObserver.supportedEntryTypes.includes("longtask")
+      ? new PerformanceObserver(list => list.getEntries().forEach(entry => { if(entry.startTime >= initializationStart) longTasks.push(entry.duration); })) : null;
+    longTaskObserver?.observe({type: "longtask", buffered: true});
+    const initializationMs = performance.now() - initializationStart;
     const pointer = new THREE.Vector2(), pointerTarget = new THREE.Vector2();
     let hovering = false;
     function resize() {
@@ -204,31 +227,21 @@ export default function OpeningBrandScene({ state, wake }: {
     }
     function render(now: number) {
       frame = 0;
-      if (disposed || document.hidden) return;
-      if (now - last < 32) { frame = requestAnimationFrame(render); return; }
-      last = now;
+      if (disposed || document.hidden || !shadersReady) return;
+      const cpuStart = performance.now();
       const s = state.current, pose = openingPose(s.phase, s.reduced), { dissolve } = openingProgress(s.phase, 1);
       const reduced = s.reduced;
-      const animateRibbons = ribbonAnimationActive(s.phase, reduced, document.hidden);
-      motionTime = s.elapsed;
+      // The same clock as the 2D first paint: identical shapes on hand-over.
+      const motionTime = Math.max(0, (now - s.origin) / 1000);
+      const animateRibbons = !ribbonsReleased && ribbonAnimationActive(motionTime, reduced, document.hidden);
       pointer.lerp(pointerTarget, 0.12);
       const drift = reduced ? 0 : Math.sin(now * 0.00045) * 0.035;
       const release = reduced ? 1 : 1 - pose.ribbons;
-      ribbons.visible = !reduced && s.phase < 0.30;
-      ribbons.rotation.set(.02, 0, -.05);
-      const orbitScale = Math.min(1, width / height * 1.3);
-      ribbons.scale.setScalar(orbitScale * (1 + release * .12));
-      receiver.visible = ribbons.visible;
-      strips.forEach((mesh, i) => {
-        const settings = ribbonSettings[i];
-        if (ribbons.visible) deformRibbon(mesh.geometry, settings.offset, settings.width,
-          Math.max(0, motionTime - settings.delay), settings.dir);
-        mesh.position.set(0, settings.y, settings.z);
-        mesh.scale.setScalar(settings.scale);
-        mesh.rotation.set(settings.pitch, settings.tilt * .3, settings.tilt);
-        mesh.material.opacity = pose.ribbons;
-        mesh.material.depthWrite = pose.ribbons > .999;
+      if (animateRibbons) strips.forEach((mesh, i) => {
+        mesh.visible = updateRibbonGeometry(mesh.geometry, i, motionTime, width / height);
       });
+      else releaseRibbons();
+      if(import.meta.env.DEV && animateRibbons) deformationTimes.push(performance.now() - cpuStart);
       const large = width < 600 ? Math.min(3.5, width / height * 6.8) : 4;
       const siteBlend = ease(dissolve);
       const ax = THREE.MathUtils.lerp(s.anchor.x, s.siteAnchor.x, siteBlend);
@@ -258,6 +271,18 @@ export default function OpeningBrandScene({ state, wake }: {
       shadowMaterial.opacity = (1 - pose.dock) * ease(s.phase / .1);
       shadow.visible = pose.dock < 1;
       renderer.render(scene, camera);
+      if (import.meta.env.DEV && !reported) {
+        if (lastMeasuredFrame) frameGaps.push(now - lastMeasuredFrame);
+        lastMeasuredFrame = now; cpuTimes.push(performance.now() - cpuStart);
+        if(s.phase >= .375) {
+          const percentile = (values: number[], p: number) => { const sorted = [...values].sort((a,b)=>a-b); return +(sorted[Math.floor((sorted.length-1)*p)] ?? 0).toFixed(2); };
+          el.dataset.performance = JSON.stringify({initializationMs: +initializationMs.toFixed(2), shaderWarmupMs: +shaderWarmupMs.toFixed(2), p95DeformMs: percentile(deformationTimes,.95), frames: cpuTimes.length,
+            medianFrameMs: percentile(frameGaps,.5), p95FrameMs: percentile(frameGaps,.95), p95CpuMs: percentile(cpuTimes,.95),
+            longTasks: longTasks.length, maxLongTaskMs: Math.max(0,...longTasks)});
+          reported = true; longTaskObserver?.disconnect();
+        }
+      }
+      if (stage.dataset.brandScene !== "ready") performance.mark("cv-opening:first-render");
       stage.dataset.brandScene = "ready";
       el.dataset.phase = s.phase < .15 ? "ribbons" : s.phase < .225 ? "particles" : s.phase < .29 ? "solid" : s.phase < .375 ? "docking" : "gallery";
       if (!reduced && s.phase < .375 && (animateRibbons || now < activeUntil || hovering))
@@ -273,24 +298,41 @@ export default function OpeningBrandScene({ state, wake }: {
     }
     function leave() { hovering = false; pointerTarget.set(0, 0); activeUntil = performance.now() + 700; restart(); }
     function visibility() {
-      if (document.hidden) { cancelAnimationFrame(frame); frame = 0; } else restart();
+      if (document.hidden) { cancelAnimationFrame(frame); frame = 0; lastMeasuredFrame = 0; } else restart();
     }
     wake.current = restart;
     const observer = new ResizeObserver(resize); observer.observe(el);
     stage.addEventListener("pointermove", move, { passive: true });
     stage.addEventListener("pointerleave", leave);
     document.addEventListener("visibilitychange", visibility);
+    // Compile once while the animated poster is visible. Later particle/solid
+    // reveals reuse these programs instead of compiling mid-choreography.
+    let shaderCompilation: Promise<void> | undefined;
+    // StrictMode disposes its first effect synchronously. Waiting one microtask
+    // avoids compiling programs which that cleanup has already released.
+    queueMicrotask(() => {
+      if(disposed) return;
+      const shaderStart = performance.now();
+      shaderCompilation = renderer.compileAsync(scene,camera).then(() => {
+        if(disposed) return;
+        shadersReady = true; shaderWarmupMs = performance.now() - shaderStart; performance.mark("cv-opening:compiled"); restart();
+      }).catch(error => { if(!disposed) { stage.dataset.brandScene = "fallback"; console.error("Opening shader preparation failed", error); } });
+    });
     resize();
     return () => {
+      longTaskObserver?.disconnect();
       disposed = true; cancelAnimationFrame(frame); observer.disconnect(); wake.current = () => {};
       stage.removeEventListener("pointermove", move); stage.removeEventListener("pointerleave", leave);
       document.removeEventListener("visibilitychange", visibility);
-      geometries.forEach((g) => g.dispose()); materials.forEach((m) => m.dispose());
-      samplingMaterial.dispose();
-      environment.dispose(); shadowTexture.dispose(); key.shadow.dispose();
-      renderer.dispose(); renderer.domElement.remove();
+      const releaseGraphics = () => {
+        releaseRibbons(); geometries.forEach(g => g.dispose()); materials.forEach(m => m.dispose());
+        samplingMaterial.dispose(); shadowTexture.dispose(); renderer.dispose();
+      };
+      renderer.domElement.remove();
+      // Three's parallel compile polls its live program objects. Keep those
+      // valid until compilation settles, even during replay/unmount.
+      if(shaderCompilation) void shaderCompilation.finally(releaseGraphics);
+      else releaseGraphics();
       delete stage.dataset.brandScene;
     };
-  }, [state, wake]);
-  return <div ref={host} className="opening-brand-scene" aria-hidden="true" />;
 }

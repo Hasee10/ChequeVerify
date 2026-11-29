@@ -5,7 +5,10 @@
   inset: 0;
   z-index: 13;
   pointer-events: none;
+  opacity: 0;
+  transition: opacity .22s ease;
 }
+.depth-stage[data-brand-scene="ready"] .opening-brand-scene { opacity: 1; }
 .opening-brand-scene canvas { display: block; width: 100%; height: 100%; }
 .opening-brand-fallback {
   position: absolute;
@@ -19,11 +22,18 @@
   opacity: 0;
 }
 .depth-stage[data-brand-scene="ready"] .opening-brand-fallback,
-.depth-stage[data-brand-scene="ready"] .depth-plate-brand img,
-.depth-stage[data-brand-scene="ready"] .opening-fallback-ribbons { visibility: hidden; }
+.depth-stage[data-brand-scene="ready"] .depth-plate-brand img { visibility: hidden; }
+/* The 2D ribbons hand over only once the WebGL canvas (same shapes, same
+   clock) is fully opaque above them, so the two never show as a double image. */
+.depth-stage[data-brand-scene="ready"] .opening-fallback-ribbons { opacity: 0; transition: opacity .12s linear .26s; }
 .depth-stage[data-opening-phase="identity"] .depth-plate-brand img,
 .depth-stage[data-opening-phase="evidence"]:not([data-brand-scene="ready"]) .opening-brand-fallback { visibility: hidden; }
 .opening-fallback-ribbons { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.opening-ribbon-canvas { display: block; width: 100%; height: 100%; }
+@media(prefers-reduced-motion: reduce) { .opening-brand-scene, .opening-fallback-ribbons { transition: none; } }
+/* The landing page underneath is fully covered during the identity sequence;
+   not painting it keeps the first frame (and GPU start-up) light. */
+.depth-opening[data-playback="identity"] ~ .opening-underlay { visibility: hidden; }
 .depth-stage[data-opening-phase="evidence"] .opening-fallback-ribbons { display: none; }
 .depth-stage {
   background: #f3eff6;

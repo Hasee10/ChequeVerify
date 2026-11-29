@@ -1,18 +1,73 @@
-// The lightweight first paint follows the same open, opposite-side curls as
-// the WebGL scene. It is replaced as soon as the physical scene has rendered.
-export function RibbonPoster() {
+import { useLayoutEffect, useRef, type MutableRefObject } from "react";
+import { RIBBON_LOOK, RIBBON_SEGMENTS, RIBBON_STRIDE, sampleRibbon, shadeRibbon } from "./openingMotion";
+
+export type RibbonPainter = (t: number) => void;
+
+// The opening's first paint. It draws the SAME ribbon samples as the WebGL
+// scene (one shared model and clock), so the hand-over is a change of
+// renderer, not of shape. Canvas 2D needs no GPU context and paints from the
+// very first frame; it also carries the full sequence if WebGL never starts.
+export function RibbonPoster({ painter }: { painter: MutableRefObject<RibbonPainter> }) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  // Layout effect: the painter exists before the first paint, so the first
+  // frame the visitor sees already contains the arriving ribbon tips.
+  useLayoutEffect(() => {
+    const el = canvas.current!, context = el.getContext("2d", { alpha: true });
+    if (!context) return;
+    const samples = RIBBON_LOOK.map(() => new Float32Array((RIBBON_SEGMENTS + 1) * RIBBON_STRIDE));
+    // Pre-allocated quad list: [depth, ribbon, segment] sorted back to front.
+    const quads: { z: number; r: number; i: number }[] = Array.from({ length: RIBBON_LOOK.length * RIBBON_SEGMENTS }, () => ({ z: 0, r: 0, i: 0 }));
+    const rgb = [0, 0, 0];
+    let width = 0, height = 0, dpr = 1, blank = true;
+    function size() {
+      dpr = Math.min(devicePixelRatio || 1, 1.5);
+      width = el.clientWidth; height = el.clientHeight;
+      el.width = Math.max(1, Math.round(width * dpr)); el.height = Math.max(1, Math.round(height * dpr));
+    }
+    size();
+    const observer = new ResizeObserver(size); observer.observe(el);
+    painter.current = (t: number) => {
+      if (!width || !height) return;
+      const aspect = width / height, unit = height / 10;
+      context.setTransform(dpr, 0, 0, dpr, 0, 0);
+      context.clearRect(0, 0, width, height);
+      let n = 0;
+      RIBBON_LOOK.forEach((_, r) => {
+        if (!sampleRibbon(r, t, aspect, samples[r])) return;
+        const b = samples[r];
+        for (let i = 0; i < RIBBON_SEGMENTS; i++) {
+          const o = i * RIBBON_STRIDE, p = o + RIBBON_STRIDE;
+          if (Math.max(b[o + 9] + b[o + 10], b[p + 9] + b[p + 10]) < .002) continue;
+          // Skip segments wholly outside the stage.
+          const x = (b[o] + b[p]) / 2;
+          if (Math.abs(x) > 5 * aspect + 1) continue;
+          const q = quads[n++]; q.z = b[o + 2] + b[p + 2]; q.r = r; q.i = i;
+        }
+      });
+      const used = quads.slice(0, n).sort((a, c) => a.z - c.z);
+      const sx = (x: number) => width / 2 + x * unit, sy = (y: number) => height / 2 - y * unit;
+      context.lineJoin = "round"; context.lineWidth = .9;
+      for (const { r, i } of used) {
+        const b = samples[r], o = i * RIBBON_STRIDE, p = o + RIBBON_STRIDE;
+        shadeRibbon(RIBBON_LOOK[r].color, (b[o + 6] + b[p + 6]) / 2, (b[o + 7] + b[p + 7]) / 2, (b[o + 8] + b[p + 8]) / 2, rgb);
+        const color = `rgb(${rgb[0] * 255 | 0},${rgb[1] * 255 | 0},${rgb[2] * 255 | 0})`;
+        context.beginPath();
+        // +across edge uses half [10], -across edge half [9] (angled cuts).
+        context.moveTo(sx(b[o] + b[o + 3] * b[o + 10]), sy(b[o + 1] + b[o + 4] * b[o + 10]));
+        context.lineTo(sx(b[p] + b[p + 3] * b[p + 10]), sy(b[p + 1] + b[p + 4] * b[p + 10]));
+        context.lineTo(sx(b[p] - b[p + 3] * b[p + 9]), sy(b[p + 1] - b[p + 4] * b[p + 9]));
+        context.lineTo(sx(b[o] - b[o + 3] * b[o + 9]), sy(b[o + 1] - b[o + 4] * b[o + 9]));
+        context.closePath();
+        // A hairline in the same colour closes anti-aliasing seams between quads.
+        context.fillStyle = context.strokeStyle = color;
+        context.fill(); context.stroke();
+      }
+      blank = n === 0;
+      el.dataset.painted = blank ? "empty" : "ribbons";
+    };
+    return () => { observer.disconnect(); painter.current = () => {}; };
+  }, [painter]);
   return <div className="opening-fallback-ribbons" aria-hidden="true">
-    <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid meet" className="opening-ribbon-poster">
-      <defs>
-        <linearGradient id="opening-sage" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#879c80" /><stop offset=".35" stopColor="#e2e9d9" /><stop offset=".55" stopColor="#a1b297" /><stop offset="1" stopColor="#78916f" /></linearGradient>
-        <linearGradient id="opening-lilac" x1="1" y1="0" x2="0" y2="1"><stop stopColor="#a992bb" /><stop offset=".4" stopColor="#e8dfef" /><stop offset=".7" stopColor="#b7a1c8" /><stop offset="1" stopColor="#a58cb7" /></linearGradient>
-      </defs>
-      <g fill="none" strokeLinecap="round">
-        <path d="M-80 250C170 160 350 190 520 190C810 150 940 500 700 590C410 710 230 360 470 220C670 100 1020 270 1280 360" stroke="url(#opening-sage)" strokeWidth="17" />
-        <path d="M1280 550C1030 650 800 620 650 600C370 560 250 290 470 210C740 110 970 480 700 570C490 650 160 480-80 410" stroke="url(#opening-lilac)" strokeWidth="13" />
-        <path d="M-80 150C240 90 880 90 930 390C950 650 540 740 290 600" stroke="#d7c4a1" strokeWidth="4" />
-        <path d="M1280 650C950 730 390 730 270 420C220 210 580 80 900 170" stroke="#9eb8b4" strokeWidth="3" />
-      </g>
-    </svg>
+    <canvas ref={canvas} className="opening-ribbon-canvas" />
   </div>;
 }

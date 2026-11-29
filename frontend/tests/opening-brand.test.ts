@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { Mesh, MeshBasicMaterial, Raycaster, Vector3 } from "three";
 import { createBrandGeometry, createBrandLayers } from "../src/brand/geometry";
-import { createRibbonGeometry, deformRibbon, ribbonAnimationActive } from "../src/components/visuals/ribbonGeometry";
+import { createRibbonGeometry, RIBBON_THICKNESS, ribbonAnimationActive, updateRibbonGeometry } from "../src/components/visuals/ribbonGeometry";
 import { IDENTITY_DURATION, identityPhase, slideProgress, nextSlideScroll,
-  OPENING, nextOpeningStop, openingPose, openingProgress,
-  specimenVisibility } from "../src/components/visuals/openingMotion";
+  OPENING, nextOpeningStop, openingPose, openingProgress, RIBBON_END, RIBBON_SEGMENTS,
+  RIBBON_STRIDE, ribbonSpan, sampleRibbon, shadeRibbon, specimenVisibility } from "../src/components/visuals/openingMotion";
 
 describe("Scroll-led identity to evidence", () => {
   it("holds the assembled dots before forming a solid and docking", () => {
@@ -54,8 +54,10 @@ describe("Scroll-led identity to evidence", () => {
   });
   it("finishes the complete brand sequence without changing scroll", () => {
     expect(identityPhase(0)).toBe(0);
-    expect(identityPhase(3700)).toBe(.15);
-    expect(identityPhase(5600)).toBe(.285);
+    expect(identityPhase(2200)).toBe(.15);
+    expect(identityPhase(3800)).toBe(.285);
+    expect(IDENTITY_DURATION).toBeGreaterThanOrEqual(5000);
+    expect(IDENTITY_DURATION).toBeLessThanOrEqual(6000);
     expect(identityPhase(IDENTITY_DURATION)).toBe(OPENING.galleryStart);
     expect(identityPhase(0, true)).toBe(OPENING.galleryStart);
     let previous = 0;
@@ -90,49 +92,101 @@ describe("Approved layered brand geometry", () => {
   });
 });
 
-describe("Autonomous satin ribbons", () => {
-  it("keeps changing at zero scroll well beyond the old idle timeout", () => {
-    const geo = createRibbonGeometry(.1, .94);
-    const initial = Array.from(geo.getAttribute("position").array);
-    deformRibbon(geo, .1, .94, 12);
-    const later = geo.getAttribute("position").array;
-    const movement = initial.reduce((sum, v, i) => sum + Math.abs(v - later[i]), 0);
-    expect(movement / initial.length).toBeGreaterThan(.2);
-    expect(ribbonAnimationActive(0, false, false)).toBe(true);
-    expect(ribbonAnimationActive(.15, false, false)).toBe(true);
-    geo.dispose();
+describe("Cinematic ribbon choreography", () => {
+  const aspect = 1.6, halfWidth = 5 * aspect;
+  const buffer = () => new Float32Array((RIBBON_SEGMENTS + 1) * RIBBON_STRIDE);
+  const onStage = (b: Float32Array, i: number) =>
+    Math.abs(b[i * RIBBON_STRIDE]) < halfWidth && Math.abs(b[i * RIBBON_STRIDE + 1]) < 5;
+  const visibleLength = (b: Float32Array) => {
+    let length = 0;
+    for (let i = 0; i < RIBBON_SEGMENTS; i++) if (onStage(b, i) && onStage(b, i + 1))
+      length += Math.hypot(b[(i + 1) * RIBBON_STRIDE] - b[i * RIBBON_STRIDE], b[(i + 1) * RIBBON_STRIDE + 1] - b[i * RIBBON_STRIDE + 1]);
+    return length;
+  };
+  it("opens with no completed composition: tips enter from opposite sides", () => {
+    const [sage, lavender] = [buffer(), buffer()];
+    sampleRibbon(0, 0, aspect, sage); sampleRibbon(1, 0, aspect, lavender);
+    // Only the arriving tips are on stage in the first frame.
+    expect(visibleLength(sage) + visibleLength(lavender)).toBeLessThan(1);
+    sampleRibbon(0, .3, aspect, sage); sampleRibbon(1, .3, aspect, lavender);
+    expect(visibleLength(sage)).toBeGreaterThan(1.5);
+    expect(visibleLength(lavender)).toBeGreaterThan(1);
+    // Sage arrives from the left, lavender from the right.
+    expect(sage[RIBBON_SEGMENTS * RIBBON_STRIDE]).toBeLessThan(0);
+    expect(lavender[RIBBON_SEGMENTS * RIBBON_STRIDE]).toBeGreaterThan(0);
   });
-  it("retains finite normals, thickness and bounded depth over a full flow", () => {
-    const geo = createRibbonGeometry(2.9, .72);
-    for (const time of [0, 3, 12, 24, 60]) {
-      deformRibbon(geo, 2.9, .72, time);
-      const position = geo.getAttribute("position"), normals = geo.getAttribute("normal");
+  it("is a finite length that travels: never a full static loop, and gone by the end", () => {
+    for (let t = 0; t <= RIBBON_END; t += .05) for (const r of [0, 1]) {
+      const { head, tail } = ribbonSpan(r, t, aspect);
+      expect(head - tail).toBeLessThan(26);
+    }
+    const b = buffer();
+    for (const r of [0, 1]) expect(sampleRibbon(r, RIBBON_END + .05, aspect, b) && visibleLength(b) > 0).toBe(false);
+  });
+  it("moves on every frame of the active sequence", () => {
+    const previous = buffer(), current = buffer();
+    for (const r of [0, 1]) {
+      sampleRibbon(r, .02, aspect, previous);
+      for (let t = .02 + 1 / 60; t < 3.7; t += 1 / 60) {
+        sampleRibbon(r, t, aspect, current);
+        let moved = 0;
+        for (let i = 0; i < current.length; i += RIBBON_STRIDE)
+          moved = Math.max(moved, Math.hypot(current[i] - previous[i], current[i + 1] - previous[i + 1]));
+        expect(moved).toBeGreaterThan(.005);
+        previous.set(current);
+      }
+    }
+  });
+  it("keeps stable, flip-free frames and separate ribbons", () => {
+    const [a, c] = [buffer(), buffer()];
+    let closest = Infinity;
+    for (let t = 0; t <= RIBBON_END; t += .1) {
+      const both = [sampleRibbon(0, t, aspect, a), sampleRibbon(1, t, aspect, c)];
+      for (const [visible, b] of [[both[0], a], [both[1], c]] as const) if (visible)
+        for (let i = 0; i < RIBBON_SEGMENTS; i++) {
+          const o = i * RIBBON_STRIDE, p = o + RIBBON_STRIDE;
+          expect(b[o + 3] * b[p + 3] + b[o + 4] * b[p + 4] + b[o + 5] * b[p + 5]).toBeGreaterThan(.95);
+        }
+      if (both[0] && both[1]) for (let i = 0; i <= RIBBON_SEGMENTS; i += 2) for (let j = 0; j <= RIBBON_SEGMENTS; j += 2) {
+        if (!onStage(a, i) || !onStage(c, j)) continue;
+        const o = i * RIBBON_STRIDE, q = j * RIBBON_STRIDE;
+        closest = Math.min(closest, Math.hypot(a[o] - c[q], a[o + 1] - c[q + 1], a[o + 2] - c[q + 2]));
+      }
+    }
+    expect(closest).toBeGreaterThan(.6);
+  });
+  it("builds a finite satin band with constant thickness and consistent winding", () => {
+    const geometry = createRibbonGeometry();
+    for (const time of [.4, 1.5, 2.6, 3.4]) {
+      expect(updateRibbonGeometry(geometry, 1, time, aspect)).toBe(true);
+      const position = geometry.getAttribute("position"), normals = geometry.getAttribute("normal");
       const p = new Vector3(), q = new Vector3();
       for (let i = 0; i < position.count; i += 8) {
-        expect(Math.abs(position.getZ(i))).toBeLessThan(4);
-        p.fromBufferAttribute(position, i);
-        q.fromBufferAttribute(position, i + 5);
-        expect(p.distanceTo(q)).toBeCloseTo(.054, 5);
-        p.fromBufferAttribute(normals, i);
-        expect(p.length()).toBeCloseTo(1, 4);
+        p.fromBufferAttribute(position, i); q.fromBufferAttribute(position, i + 5);
+        expect(p.distanceTo(q)).toBeCloseTo(2 * RIBBON_THICKNESS, 5);
+        expect(new Vector3().fromBufferAttribute(normals, i).length()).toBeCloseTo(1, 4);
       }
       expect(Array.from(position.array).every(Number.isFinite)).toBe(true);
     }
-    geo.dispose();
+    const positions = geometry.getAttribute("position"), normals = geometry.getAttribute("normal"), index = geometry.getIndex()!;
+    const a = new Vector3().fromBufferAttribute(positions, index.getX(0));
+    const b = new Vector3().fromBufferAttribute(positions, index.getX(1));
+    const c = new Vector3().fromBufferAttribute(positions, index.getX(2));
+    const face = b.sub(a).cross(c.sub(a)).normalize();
+    expect(face.dot(new Vector3().fromBufferAttribute(normals, index.getX(0)))).toBeGreaterThan(.9);
+    geometry.dispose();
   });
-  it("stops autonomous rendering for hidden tabs, reduced motion and the gallery", () => {
+  it("shades both renderers with one lighting function", () => {
+    const out = [0, 0, 0];
+    shadeRibbon([.6, .7, .6], 0, 0, 1, out);
+    expect(out.every(v => v > .5 && v <= 1)).toBe(true);
+    const back = [0, 0, 0]; shadeRibbon([.6, .7, .6], 0, 0, -1, back);
+    expect(back).toEqual(out);
+  });
+  it("stops for hidden tabs, reduced motion and after the ribbon act", () => {
+    expect(ribbonAnimationActive(0, false, false)).toBe(true);
     expect(ribbonAnimationActive(0, true, false)).toBe(false);
     expect(ribbonAnimationActive(0, false, true)).toBe(false);
-    expect(ribbonAnimationActive(.39, false, false)).toBe(false);
-  });
-  it("sends the two open ribbon tails to opposite exits", () => {
-    for (const direction of [1, -1]) {
-      const geo = createRibbonGeometry(.1, .82, direction);
-      deformRibbon(geo, .1, .82, 8, direction);
-      const positions = geo.getAttribute("position");
-      expect(positions.getX(0) * direction).toBeGreaterThan(10);
-      expect(positions.getX(positions.count - 1) * direction).toBeGreaterThan(20);
-      geo.dispose();
-    }
+    expect(ribbonAnimationActive(RIBBON_END, false, false)).toBe(false);
   });
 });
