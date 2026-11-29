@@ -3,21 +3,22 @@ import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { reliefPixels } from "./reliefData";
 
-// Horizontal travel: LEFT -> CENTRE -> RIGHT -> CENTRE -> LEFT, one eased cycle.
+// The relief stays centred and turns gently in place about its vertical axis.
 export const RELIEF_PERIOD_S = 7;
-/** Travel offset (share of the travel range, -1..1) at time t; never rotates. */
-export function reliefTravel(t: number) {
-  return -Math.cos((2 * Math.PI * t) / RELIEF_PERIOD_S);
+export const RELIEF_MAX_YAW_DEG = 12;
+/** Yaw in radians at time t: a smooth -12..+12 degree swing; nothing else moves. */
+export function reliefYaw(t: number) {
+  return THREE.MathUtils.degToRad(RELIEF_MAX_YAW_DEG) * Math.sin((2 * Math.PI * t) / RELIEF_PERIOD_S);
 }
 /** Extrusion depth in pixel units, tuned to the crop's size and aspect ratio. */
 export function reliefDepth(width: number, height: number) {
   // Perceived depth scales with depth / crop size, so wide strings need more
   // pixel units; the cap keeps dense digit strings legible (no spike field).
-  return Math.min(16, Math.max(3.8, .062 * Math.max(width, height)));
+  return Math.min(19, Math.max(4.6, .074 * Math.max(width, height)));
 }
 
 // An explanatory relief of the ORIGINAL image, never a learned activation map.
-// Fixed camera and fixed, upright model; only the whole relief glides sideways.
+// Fixed camera, fixed centre, upright: the relief only turns about its Y axis.
 export default function PixelRelief({ src, running = true }: { src: string; running?: boolean }) {
   const host = useRef<HTMLDivElement>(null);
   const runningRef = useRef(running), restartRef = useRef<() => void>(() => {});
@@ -97,7 +98,6 @@ export default function PixelRelief({ src, running = true }: { src: string; runn
     };
     img.onerror = () => { if (!disposed) { el.dataset.fallback = "true"; renderer.domElement.hidden = true; } };
     img.src = src;
-    let travel = 0;
     function render(now: number) {
       frame = 0;
       if (disposed || !visible || document.hidden || !el.dataset.ready) return;
@@ -105,7 +105,8 @@ export default function PixelRelief({ src, running = true }: { src: string; runn
       if (moving && pausedAt !== null) { start += now - pausedAt; pausedAt = null; }
       if (!moving && pausedAt === null) pausedAt = now;
       const t = ((pausedAt ?? now) - start) / 1000;
-      relief.position.x = reduced.matches ? 0 : reliefTravel(t) * travel;
+      // Yaw only: position, pitch and roll stay fixed.
+      relief.rotation.set(0, reduced.matches ? 0 : reliefYaw(t), 0);
       renderer.render(scene, camera);
       el.dataset.rendering = moving ? "moving" : "idle";
       if (moving) restart();
@@ -116,12 +117,10 @@ export default function PixelRelief({ src, running = true }: { src: string; runn
       const { width, height } = el.getBoundingClientRect(); if (!width || !height) return;
       renderer.setSize(width, height);
       camera.aspect = width / height; camera.updateProjectionMatrix();
-      // Frame the upright source: keep room for travel and the column walls.
+      // Frame the upright source with room for the turning near edge.
       const aspect = width / height, fov = THREE.MathUtils.degToRad(camera.fov);
-      const fitHeight = (sourceHeight + 2) / .8, fitWidth = (sourceWidth + 2) / .8;
+      const fitHeight = (sourceHeight + 2) / .8, fitWidth = (sourceWidth + 2) / .74;
       const distance = Math.max(fitHeight, fitWidth / aspect) / (2 * Math.tan(fov / 2));
-      const viewWidth = 2 * distance * Math.tan(fov / 2) * aspect;
-      travel = Math.max(0, (viewWidth - (sourceWidth + 2)) / 2 - viewWidth * .06) * .62;
       // A slightly raised, centred eye line: upright image, visible top walls.
       camera.position.set(0, distance * .14, distance);
       camera.lookAt(0, 0, depth * .3);
@@ -144,7 +143,7 @@ export default function PixelRelief({ src, running = true }: { src: string; runn
     };
   }, [src]);
   return <div ref={host} className="pixel-relief" role="img"
-    aria-label="3D relief of the original numeric crop, upright, gliding slowly from side to side. One column per source pixel; column height is proportional to paper-relative ink intensity. This is not a learned feature map.">
+    aria-label="3D relief of the original numeric crop, upright and centred, turning gently left and right in place. One column per source pixel; column height is proportional to paper-relative ink intensity. This is not a learned feature map.">
     <img className="relief-fallback" src={src} alt="Original numeric crop; 3D view unavailable" />
   </div>;
 }

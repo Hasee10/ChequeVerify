@@ -13,6 +13,53 @@ export function GuideCharacter() {
     </span>
   );
 }
+// Pip's short, local guidance for the dashboard. Frontend only: no model,
+// chat service or backend call is involved.
+const dashboardTips = [
+  {
+    to: "/verify",
+    title: "Cheque verification",
+    text: "Give a figures crop and a words crop. Agreement compares the two values; it does not prove a cheque is authentic.",
+  },
+  {
+    to: "/recognize",
+    title: "Amount recognition",
+    text: "Read one field with the baseline, with ATHN, or both on identical pixels.",
+  },
+  {
+    to: "/benchmarks",
+    title: "Research benchmarks",
+    text: "CER and decision counts are frozen. Filters change the view, not the results.",
+  },
+];
+export function DashboardGuide() {
+  const runs = useSessionRuns();
+  return (
+    <aside className="dash-guide" aria-labelledby="dash-guide-title">
+      <GuideCharacter />
+      <div className="dash-guide-intro">
+        <strong id="dash-guide-title">Pip, your field guide</strong>
+        <p>
+          {runs.length
+            ? `${runs.length} live ${runs.length === 1 ? "request" : "requests"} in this tab. Where next?`
+            : "New here? Start with one field, then compare two."}
+        </p>
+      </div>
+      <ul className="dash-guide-tips">
+        {dashboardTips.map((tip) => (
+          <li key={tip.to}>
+            <Link to={tip.to}>
+              <span>
+                {tip.title} <ArrowUpRight size={13} aria-hidden="true" />
+              </span>
+              <small>{tip.text}</small>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </aside>
+  );
+}
 export function guideAnswer(question: string) {
   const q = question.toLowerCase();
   if (/authentic|fraud|safe/.test(q))

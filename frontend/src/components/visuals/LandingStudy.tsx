@@ -9,6 +9,7 @@ import {
 import type { CaptureState } from "../../hooks/useSavedCapture";
 import type { VerifyResult } from "../../api/results";
 import { roiRect } from "../../lib/presentation";
+import { useAutoTour } from "../../hooks/useAutoTour";
 
 const cases = [
   { id: "sheet_accept", label: "Agreement" },
@@ -37,24 +38,51 @@ const decisions = {
   },
 };
 
-// Keyboard keys laid out on the deck's perspective trapezoid.
-const DECK = { top: 191, bottom: 219, topLeft: 96, topRight: 304, bottomLeft: 72, bottomRight: 328 };
-const KEY_ROWS = 5, KEY_COLS = 13;
-const keyboard = Array.from({ length: KEY_ROWS * KEY_COLS }, (_, i) => {
-  const row = Math.floor(i / KEY_COLS), col = i % KEY_COLS;
-  const y0 = DECK.top + (DECK.bottom - DECK.top) * row / KEY_ROWS;
-  const y1 = DECK.top + (DECK.bottom - DECK.top) * (row + 1) / KEY_ROWS - 1.1;
-  const edge = (y: number, side: "Left" | "Right") => {
-    const k = (y - DECK.top) / (DECK.bottom - DECK.top);
-    return DECK[`top${side}`] + (DECK[`bottom${side}`] - DECK[`top${side}`]) * k;
-  };
-  const x = (y: number, c: number) => edge(y, "Left") + (edge(y, "Right") - edge(y, "Left")) * c / KEY_COLS;
-  const gap = .9, f = (n: number) => n.toFixed(1);
-  return `M${f(x(y0, col) + gap)} ${f(y0)}L${f(x(y0, col + 1) - gap)} ${f(y0)}L${f(x(y1, col + 1) - gap)} ${f(y1)}L${f(x(y1, col) + gap)} ${f(y1)}Z`;
-}).join("");
+// Deck geometry (viewBox units). The deck is a trapezoid seen from the front
+// and slightly above: its far edge (at the hinge) is narrower than the front.
+const DECK = { far: 185, near: 231, farL: 76, farR: 324, nearL: 44, nearR: 356 };
+const deckX = (y: number, u: number) => {
+  const k = (y - DECK.far) / (DECK.near - DECK.far);
+  const l = DECK.farL + (DECK.nearL - DECK.farL) * k, r = DECK.farR + (DECK.nearR - DECK.farR) * k;
+  return l + (r - l) * u;
+};
+const quad = (y0: number, y1: number, u0: number, u1: number) => {
+  const f = (n: number) => n.toFixed(2);
+  return `M${f(deckX(y0, u0))} ${f(y0)}L${f(deckX(y0, u1))} ${f(y0)}L${f(deckX(y1, u1))} ${f(y1)}L${f(deckX(y1, u0))} ${f(y1)}Z`;
+};
+// A compact laptop layout: function row, number row, three letter rows and a
+// bottom row with a long space bar. Widths are in key units per row.
+const KEY_ROWS: { h: number; keys: number[] }[] = [
+  { h: .62, keys: Array(14).fill(1) },
+  { h: 1, keys: [...Array(13).fill(1), 1.5] },
+  { h: 1, keys: [1.5, ...Array(13).fill(1)] },
+  { h: 1, keys: [1.8, ...Array(11).fill(1), 1.7] },
+  { h: 1, keys: [2.3, ...Array(10).fill(1), 2.2] },
+  { h: 1, keys: [1, 1, 1, 1.25, 5.2, 1.25, 1, 1, 1, 1] },
+];
+const KEY_AREA = { y0: 189.4, y1: 214.2, u0: .145, u1: .855, gap: .0026, rowGap: .55 };
+const keyboard = (() => {
+  const totalH = KEY_ROWS.reduce((s, r) => s + r.h, 0);
+  const span = KEY_AREA.y1 - KEY_AREA.y0 - KEY_AREA.rowGap * (KEY_ROWS.length - 1);
+  let y = KEY_AREA.y0;
+  const paths: string[] = [];
+  for (const row of KEY_ROWS) {
+    const h = span * row.h / totalH, units = row.keys.reduce((s, k) => s + k, 0);
+    let u = KEY_AREA.u0;
+    for (const width of row.keys) {
+      const du = (KEY_AREA.u1 - KEY_AREA.u0) * width / units;
+      paths.push(quad(y, y + h, u + KEY_AREA.gap, u + du - KEY_AREA.gap));
+      u += du;
+    }
+    y += h + KEY_AREA.rowGap;
+  }
+  return paths.join("");
+})();
+const KEY_WELL = quad(KEY_AREA.y0 - 1.6, KEY_AREA.y1 + 1.4, KEY_AREA.u0 - .012, KEY_AREA.u1 + .012);
+const TRACKPAD = quad(216.6, 229.2, .335, .665);
 
 /**
- * A miniature satin-finish laptop whose screen shows the saved comparison.
+ * A miniature brushed-aluminium laptop whose screen shows the saved comparison.
  * The chassis is fixed; only the screen content changes between cases.
  */
 export function ComparisonLaptop({ result, caseId }: { result: VerifyResult; caseId: string }) {
@@ -67,40 +95,65 @@ export function ComparisonLaptop({ result, caseId }: { result: VerifyResult; cas
     >
       <svg viewBox="40 0 320 252" aria-hidden="true" className="trace-laptop-body">
         <defs>
-          <linearGradient id="lap-lid" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#d9e0d5" /><stop offset="1" stopColor="#b6c1b1" />
+          {/* Brushed aluminium: a muted silver with a faint sage cast. */}
+          <linearGradient id="lap-lid" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#e3e7e1" /><stop offset=".5" stopColor="#c9cfc7" /><stop offset="1" stopColor="#b3bab1" />
           </linearGradient>
           <linearGradient id="lap-deck" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#c6cfc1" /><stop offset=".55" stopColor="#dce3d7" /><stop offset="1" stopColor="#c4cec0" />
+            <stop offset="0" stopColor="#bfc6bd" /><stop offset=".18" stopColor="#d6dbd4" /><stop offset=".75" stopColor="#dfe3dc" /><stop offset="1" stopColor="#cdd3cb" />
           </linearGradient>
-          <linearGradient id="lap-edge" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#a8b4a4" /><stop offset="1" stopColor="#879485" />
+          <linearGradient id="lap-sheen" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#ffffff" stopOpacity="0" /><stop offset=".42" stopColor="#ffffff" stopOpacity=".38" /><stop offset=".58" stopColor="#ffffff" stopOpacity="0" />
           </linearGradient>
-          <filter id="lap-shadow" x="-20%" y="-300%" width="140%" height="700%">
-            <feGaussianBlur stdDeviation="6" />
+          <linearGradient id="lap-lip" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#c3c9c1" /><stop offset=".45" stopColor="#9aa298" /><stop offset="1" stopColor="#7d857c" />
+          </linearGradient>
+          <linearGradient id="lap-hinge" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#4b514d" /><stop offset=".5" stopColor="#2a2e2c" /><stop offset="1" stopColor="#141716" />
+          </linearGradient>
+          <linearGradient id="lap-pad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#cbd1c9" /><stop offset="1" stopColor="#d9ded6" />
+          </linearGradient>
+          <filter id="lap-brush" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency=".9 .004" numOctaves="2" seed="7" />
+            <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .09 0" />
           </filter>
+          <filter id="lap-shadow" x="-20%" y="-300%" width="140%" height="700%">
+            <feGaussianBlur stdDeviation="5" />
+          </filter>
+          <clipPath id="lap-deck-clip"><path d={`M${DECK.farL} ${DECK.far}H${DECK.farR}L${DECK.nearR} ${DECK.near}H${DECK.nearL}Z`} /></clipPath>
+          <clipPath id="lap-lid-clip"><rect x="71" y="9" width="258" height="171" rx="7" /></clipPath>
         </defs>
-        {/* Soft contact shadow */}
-        <ellipse cx="200" cy="240" rx="142" ry="7" fill="#33463a" opacity=".26" filter="url(#lap-shadow)" />
-        <ellipse cx="200" cy="237.5" rx="140" ry="2.6" fill="#2d3d33" opacity=".2" />
-        {/* Lid: satin frame with a thin graphite bezel */}
-        <rect x="70" y="8" width="260" height="172" rx="9" fill="url(#lap-lid)" />
-        <rect x="70.5" y="8.5" width="259" height="171" rx="8.5" fill="none" stroke="#ffffff" strokeOpacity=".6" />
-        <rect x="76" y="14" width="248" height="160" rx="5" fill="#222b26" />
-        <rect x="81" y="19" width="238" height="149" rx="2" fill="#f6f4ec" />
-        <circle cx="200" cy="16.5" r="1.1" fill="#4a564e" />
-        {/* Hinge */}
-        <path d="M84 180h232l-3 5H87z" fill="#8f9c8c" />
-        {/* Deck in restrained perspective */}
-        <path d="M84 185H316L352 229H48Z" fill="url(#lap-deck)" />
-        <path d="M84 185.4H316" stroke="#ffffff" strokeOpacity=".7" />
-        <path d="M48 229H352L349 235Q348 237 344 237H56Q52 237 51 235Z" fill="url(#lap-edge)" />
-        <path d="M180 229h40l-2 2.6h-36z" fill="#76847a" opacity=".5" />
-        {/* Keyboard well and keys */}
-        <path d={`M${DECK.topLeft - 3} ${DECK.top - 2.5}H${DECK.topRight + 3}L${DECK.bottomRight + 3} ${DECK.bottom + 1}H${DECK.bottomLeft - 3}Z`} fill="#b1bcac" />
-        <path d={keyboard} fill="#e7ece2" stroke="#97a494" strokeWidth=".35" />
-        {/* Trackpad */}
-        <path d="M160 221.6H240L243 227.6H157Z" fill="#d0d8cb" stroke="#a7b2a3" strokeWidth=".6" />
+        {/* Soft contact shadow under the thin base */}
+        <ellipse cx="200" cy="238.5" rx="150" ry="6" fill="#2f3a33" opacity=".28" filter="url(#lap-shadow)" />
+        <path d="M58 235.6H342" stroke="#2a332d" strokeOpacity=".22" strokeWidth="1.6" strokeLinecap="round" />
+        {/* Lid: slim aluminium rim around black glass with thin bezels */}
+        <rect x="71" y="9" width="258" height="171" rx="7" fill="url(#lap-lid)" />
+        <rect x="71" y="9" width="258" height="171" fill="#000" filter="url(#lap-brush)" clipPath="url(#lap-lid-clip)" />
+        <rect x="72.6" y="10.6" width="254.8" height="168.4" rx="5.6" fill="#0e1110" />
+        <rect x="81" y="19" width="238" height="149" rx="1.4" fill="#f6f4ec" />
+        <circle cx="200" cy="14.9" r=".95" fill="#2c3330" />
+        <circle cx="200" cy="14.9" r=".38" fill="#5b6b74" />
+        <rect x="71.5" y="9.5" width="257" height="170" rx="6.6" fill="none" stroke="#ffffff" strokeOpacity=".5" strokeWidth=".7" />
+        {/* Hinge: a dark barrel recessed into the base */}
+        <rect x="90" y="179.2" width="220" height="6.4" rx="3.2" fill="url(#lap-hinge)" />
+        <path d="M95 180.4H305" stroke="#6a716c" strokeWidth=".5" strokeOpacity=".7" />
+        {/* Base: tapered deck in restrained perspective */}
+        <path d={`M${DECK.farL} ${DECK.far}H${DECK.farR}L${DECK.nearR} ${DECK.near}H${DECK.nearL}Z`} fill="url(#lap-deck)" />
+        <rect x="40" y={DECK.far} width="320" height={DECK.near - DECK.far} fill="#000" filter="url(#lap-brush)" clipPath="url(#lap-deck-clip)" />
+        <path d={`M${DECK.farL} ${DECK.far}H${DECK.farR}L${DECK.nearR} ${DECK.near}H${DECK.nearL}Z`} fill="url(#lap-sheen)" opacity=".55" />
+        <path d={`M${DECK.farL + 1} ${DECK.far + .4}H${DECK.farR - 1}`} stroke="#ffffff" strokeOpacity=".65" strokeWidth=".6" />
+        {/* Thin front edge, tapering at the corners, with a thumb notch */}
+        <path d={`M${DECK.nearL} ${DECK.near}H${DECK.nearR}Q358 ${DECK.near} 357 ${DECK.near + 2}L355.6 ${DECK.near + 3.6}Q355 ${DECK.near + 4.4} 353 ${DECK.near + 4.4}H47Q45 ${DECK.near + 4.4} 44.4 ${DECK.near + 3.6}L43 ${DECK.near + 2}Q42 ${DECK.near} ${DECK.nearL} ${DECK.near}Z`} fill="url(#lap-lip)" />
+        <path d={`M${DECK.nearL + 1} ${DECK.near + .3}H${DECK.nearR - 1}`} stroke="#eef1ec" strokeOpacity=".8" strokeWidth=".5" />
+        <path d={`M186 ${DECK.near}Q200 ${DECK.near + 3.6} 214 ${DECK.near}Z`} fill="#8a9288" opacity=".7" />
+        {/* Keyboard: recessed well with individual dark keys */}
+        <path d={KEY_WELL} fill="#a9b0a7" opacity=".55" />
+        <path d={keyboard} fill="#262a28" stroke="#0d0f0e" strokeWidth=".25" strokeLinejoin="round" />
+        <path d={keyboard} fill="none" stroke="#5c645f" strokeWidth=".22" strokeOpacity=".55" transform="translate(0 -.18)" />
+        {/* Large glass trackpad */}
+        <path d={TRACKPAD} fill="url(#lap-pad)" stroke="#9fa79d" strokeWidth=".45" strokeLinejoin="round" />
+        <path d={quad(216.9, 217.3, .337, .663)} fill="#ffffff" opacity=".5" />
       </svg>
       {/* The screen: HTML over the SVG glass, fed only by the saved response. */}
       <div className="trace-laptop-screen">
@@ -187,16 +240,23 @@ function WorkflowCrop({
   );
 }
 
+// The three recorded cases play in turn, like the hero's views.
+export const WORKFLOW_TOUR = cases.map((c) => ({ id: c.id, dwell: 4500 }));
+
 export function WorkflowSection({ capture }: { capture: CaptureState }) {
-  const [selected, setSelected] = useState<string>(cases[0].id);
+  const tour = useAutoTour<(typeof cases)[number]["id"]>(WORKFLOW_TOUR);
+  const selected = tour.current;
   const record = capture.manifest?.records.find((r) => r.id === selected);
   const result = capture.responses[selected] as VerifyResult | undefined;
   const decision = result ? decisions[result.decision] : null;
   return (
     <section
+      ref={tour.rootRef}
       className="landing-workflow workflow-trace"
       id="workflow"
       aria-labelledby="workflow-title"
+      data-tour={tour.state}
+      {...tour.holdProps}
     >
       <div className="trace-section-heading">
         <div>
@@ -219,11 +279,29 @@ export function WorkflowSection({ capture }: { capture: CaptureState }) {
             <button
               key={item.id}
               aria-pressed={selected === item.id}
-              onClick={() => setSelected(item.id)}
+              onClick={() => tour.choose(item.id)}
             >
               {item.label}
+              {selected === item.id ? (
+                <i
+                  key={`${item.id}-${tour.tourKey}`}
+                  className="trace-progress"
+                  aria-hidden="true"
+                  data-running={tour.running ? "true" : "false"}
+                  data-playing={tour.playing ? "true" : "false"}
+                  style={{ "--dwell": `${tour.dwell}ms` } as React.CSSProperties}
+                />
+              ) : null}
             </button>
           ))}
+          {/* Hidden until it receives keyboard focus: stops or restarts motion. */}
+          <button
+            className="trace-tour-toggle"
+            aria-pressed={!tour.playing}
+            onClick={() => tour.setPlaying((value) => !value)}
+          >
+            {tour.playing ? "Stop automatic tour" : "Start automatic tour"}
+          </button>
         </div>
       </div>
       {record?.image && result?.rois && decision ? (

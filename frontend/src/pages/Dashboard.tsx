@@ -14,6 +14,7 @@ import type { BenchmarkResult } from "../api/results";
 import { useSessionRuns, sessionStats, clearRuns } from "../lib/sessionRuns";
 import { labSamples } from "../lib/sampleLibrary";
 import { ResearchHighlights } from "../components/research/BenchmarkVisuals";
+import { DashboardGuide } from "../components/ui/WorkspaceAssistant";
 import { useEffect, useState } from "react";
 
 export function Dashboard() {
@@ -82,6 +83,7 @@ export function Dashboard() {
           <small>Measured total per completed request</small>
         </div>
       </section>
+      <DashboardGuide />
       <div className="dash-launch-grid">
         <section className="dash-launch">
           <div>

@@ -2,10 +2,11 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router-dom";
-import { ComparisonLaptop, WorkflowSection } from "../src/components/visuals/LandingStudy";
-import { RELIEF_PERIOD_S, reliefDepth, reliefTravel } from "../src/components/visuals/PixelRelief";
+import { ComparisonLaptop, WORKFLOW_TOUR, WorkflowSection } from "../src/components/visuals/LandingStudy";
+import { RELIEF_MAX_YAW_DEG, RELIEF_PERIOD_S, reliefDepth, reliefYaw } from "../src/components/visuals/PixelRelief";
 import {
   ScaleDiagram,
+  SPECIMEN_TOUR,
   VisionSpecimen,
 } from "../src/components/visuals/VisionSpecimen";
 import {
@@ -55,6 +56,14 @@ describe("CV landing studies use recorded evidence", () => {
     expect(html).toContain(responses.sheet_accept.request_id);
     expect(html).toContain("trace-laptop accept");
     expect(html).not.toContain("/workflow/input-tile.png");
+    // The three cases play automatically, with a dwell line and a stop control.
+    expect(html).toContain("trace-progress");
+    expect(html).toContain("trace-tour-toggle");
+    expect(WORKFLOW_TOUR.map((s) => s.id)).toEqual(["sheet_accept", "sheet_flag", "sheet_review"]);
+  });
+  it("runs a quicker hero tour: relief, original crop, ATHN scale", () => {
+    expect(SPECIMEN_TOUR.map((s) => s.id)).toEqual(["relief", "original", "scale"]);
+    expect(SPECIMEN_TOUR.reduce((t, s) => t + s.dwell, 0)).toBeLessThanOrEqual(12000);
   });
   it.each([
     ["sheet_accept", "Agreement", "="],
@@ -72,21 +81,23 @@ describe("CV landing studies use recorded evidence", () => {
     expect(html).toContain(result.written.raw_text);
     expect(html).toContain(result.written.parsed_value ?? "Not parsed");
   });
-  it("moves the pixel relief only sideways: left, centre, right, centre, left", () => {
-    const p = RELIEF_PERIOD_S;
+  it("turns the pixel relief in place: gentle yaw only, within ±12°", () => {
+    const p = RELIEF_PERIOD_S, max = (RELIEF_MAX_YAW_DEG * Math.PI) / 180;
     expect(p).toBeGreaterThanOrEqual(6);
     expect(p).toBeLessThanOrEqual(8);
-    expect(reliefTravel(0)).toBeCloseTo(-1);
-    expect(reliefTravel(p / 4)).toBeCloseTo(0);
-    expect(reliefTravel(p / 2)).toBeCloseTo(1);
-    expect(reliefTravel((3 * p) / 4)).toBeCloseTo(0);
-    expect(reliefTravel(p)).toBeCloseTo(-1);
-    for (let t = 0; t < p; t += 0.05)
-      expect(Math.abs(reliefTravel(t + 0.05) - reliefTravel(t))).toBeLessThan(0.05);
+    expect(RELIEF_MAX_YAW_DEG).toBeLessThanOrEqual(15);
+    expect(reliefYaw(0)).toBeCloseTo(0);
+    expect(reliefYaw(p / 4)).toBeCloseTo(max);
+    expect(reliefYaw(p / 2)).toBeCloseTo(0);
+    expect(reliefYaw((3 * p) / 4)).toBeCloseTo(-max);
+    for (let t = 0; t < 2 * p; t += 0.05) {
+      expect(Math.abs(reliefYaw(t))).toBeLessThanOrEqual(max + 1e-9);
+      expect(Math.abs(reliefYaw(t + 0.05) - reliefYaw(t))).toBeLessThan(0.01);
+    }
   });
   it("tunes extrusion to the crop so dense strings stay legible", () => {
-    expect(reliefDepth(17, 18)).toBeGreaterThanOrEqual(3.8);
-    expect(reliefDepth(271, 77)).toBeLessThanOrEqual(16);
+    expect(reliefDepth(17, 18)).toBeGreaterThanOrEqual(4.6);
+    expect(reliefDepth(271, 77)).toBeLessThanOrEqual(19);
     expect(reliefDepth(271, 77) / 271).toBeLessThan(reliefDepth(17, 18) / 18);
   });
   it("distinguishes prepared image dimensions from estimated text height and target", () => {
@@ -136,8 +147,10 @@ describe("CV landing studies use recorded evidence", () => {
     expect(html).toContain("not model attention");
     expect(html).toContain("not an accuracy claim");
     expect(html).not.toContain("confidence score");
-    // Automatic tour with an accessible pause control; no rotation hints.
-    expect(html).toContain("Pause the automatic tour of the three views");
+    // Automatic tour; motion can be stopped from a focus-revealed control.
+    expect(html).toContain("study-tour-toggle");
+    expect(html).toContain("Stop automatic tour");
+    expect(html).not.toContain("study-autoplay");
     expect(html).toContain("Pixel relief");
     expect(html).toContain("Original crop");
     expect(html).toContain("ATHN scale");

@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Box, Image, Pause, Play, Ruler } from "lucide-react";
+import { useAutoTour } from "../../hooks/useAutoTour";
+import { ArrowUpRight, Box, Image, Ruler } from "lucide-react";
 import type { CaptureState } from "../../hooks/useSavedCapture";
 import type { BenchmarkResult, FieldResult } from "../../api/results";
 import { sampleStudies } from "../../generated/sampleStudies";
@@ -96,53 +97,26 @@ export function ScaleDiagram({
 }
 
 type View = "relief" | "original" | "scale";
-const MODES = [
-  { id: "relief", label: "Pixel relief", Icon: Box, dwell: 6000 },
-  { id: "original", label: "Original crop", Icon: Image, dwell: 5000 },
-  { id: "scale", label: "ATHN scale", Icon: Ruler, dwell: 5000 },
+export const SPECIMEN_TOUR = [
+  { id: "relief", label: "Pixel relief", Icon: Box, dwell: 4500 },
+  { id: "original", label: "Original crop", Icon: Image, dwell: 3500 },
+  { id: "scale", label: "ATHN scale", Icon: Ruler, dwell: 3500 },
 ] as const;
-const canMatch = (query: string) =>
-  typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia(query).matches;
 
 export function VisionSpecimen({ capture, active = true }: { capture: CaptureState; active?: boolean }) {
-  const [view, setView] = useState<View>("relief");
   const [sampleIndex, setSampleIndex] = useState(1);
-  // Automatic tour: relief -> original -> scale. Paused by any interaction,
-  // off by default for reduced motion, held while off screen or hidden.
-  const [playing, setPlaying] = useState(() => !canMatch("(prefers-reduced-motion: reduce)"));
-  const [holding, setHolding] = useState(false);
-  const [onScreen, setOnScreen] = useState(false);
-  const [pageVisible, setPageVisible] = useState(true);
+  // Automatic tour: relief -> original -> scale (shared tour behaviour).
+  const tour = useAutoTour<View>(SPECIMEN_TOUR, { active });
+  const { current: view, choose, playing, setPlaying, running, onScreen, pageVisible, tourKey } = tour;
   const [stageWidth, setStageWidth] = useState(560);
-  const root = useRef<HTMLElement>(null), stage = useRef<HTMLDivElement>(null);
-  const remaining = useRef<number>(MODES[0].dwell), timedView = useRef<View | null>("relief");
-  const running = active && playing && !holding && onScreen && pageVisible;
+  const stage = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const el = root.current, scene = stage.current;
-    if (!el || !scene) return;
-    const io = new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting), { threshold: .25 });
-    io.observe(el);
+    const scene = stage.current;
+    if (!scene) return;
     const ro = new ResizeObserver(([entry]) => setStageWidth(Math.round(entry.contentRect.width)));
     ro.observe(scene);
-    const visibility = () => setPageVisible(!document.hidden);
-    document.addEventListener("visibilitychange", visibility);
-    return () => { io.disconnect(); ro.disconnect(); document.removeEventListener("visibilitychange", visibility); };
+    return () => ro.disconnect();
   }, [capture.manifest]);
-  useEffect(() => {
-    if (timedView.current !== view) {
-      timedView.current = view;
-      remaining.current = MODES.find((m) => m.id === view)!.dwell;
-    }
-    if (!running) return;
-    const started = performance.now();
-    const timer = window.setTimeout(() => {
-      const next = MODES[(MODES.findIndex((m) => m.id === view) + 1) % MODES.length].id;
-      setView(next);
-    }, remaining.current);
-    return () => { window.clearTimeout(timer); remaining.current = Math.max(0, remaining.current - (performance.now() - started)); };
-  }, [running, view]);
-  // A chosen view always gets its full dwell when the tour resumes.
-  const choose = (next: View) => { timedView.current = null; setPlaying(false); setView(next); };
   const study = sampleStudies[sampleIndex];
   const baseline = study.responses.baseline.result as unknown as FieldResult;
   const proposed = study.responses.proposed.result as unknown as FieldResult;
@@ -170,13 +144,13 @@ export function VisionSpecimen({ capture, active = true }: { capture: CaptureSta
   const sourceW = baseline.image?.width ?? 1, sourceH = baseline.image?.height ?? 1;
   const fit = Math.min((stageWidth - 64) / sourceW, 168 / sourceH);
   const zoom = fit >= 2 ? Math.floor(fit) : Math.max(1, fit);
-  const current = MODES.find((m) => m.id === view)!;
   return (
     <aside
-      ref={root}
+      ref={tour.rootRef}
       className="cv-specimen unified-specimen"
       aria-labelledby="specimen-title"
-      data-tour={running ? "running" : !playing ? "paused" : holding ? "held" : !onScreen || !pageVisible ? "offscreen" : "inactive"}
+      data-tour={tour.state}
+      {...tour.holdProps}
     >
       <div className="study-topline">
         <span className="study-label">THE PIXELS BEHIND THE READING</span>
@@ -197,7 +171,7 @@ export function VisionSpecimen({ capture, active = true }: { capture: CaptureSta
           <button
             key={sample.id}
             aria-pressed={sampleIndex === index}
-            onClick={() => { setPlaying(false); setSampleIndex(index); }}
+            onClick={() => { tour.restart(); setSampleIndex(index); }}
           >
             {sample.id === "digits"
               ? "Digit string"
@@ -213,7 +187,7 @@ export function VisionSpecimen({ capture, active = true }: { capture: CaptureSta
           role="group"
           aria-label="Explore the recorded input"
         >
-          {MODES.map(({ id, label, Icon }) => (
+          {SPECIMEN_TOUR.map(({ id, label, Icon }) => (
             <button
               key={id}
               aria-pressed={view === id}
@@ -223,35 +197,30 @@ export function VisionSpecimen({ capture, active = true }: { capture: CaptureSta
               {label}
               {view === id ? (
                 <i
-                  key={`${id}-${sampleIndex}`}
+                  key={`${id}-${sampleIndex}-${tourKey}`}
                   className="study-progress"
                   aria-hidden="true"
                   data-running={running ? "true" : "false"}
                   data-playing={playing ? "true" : "false"}
-                  style={{ "--dwell": `${current.dwell}ms` } as React.CSSProperties}
+                  style={{ "--dwell": `${tour.dwell}ms` } as React.CSSProperties}
                 />
               ) : null}
             </button>
           ))}
         </div>
+        {/* Hidden until it receives keyboard focus: stops or restarts motion. */}
         <button
-          className="study-autoplay"
+          className="study-tour-toggle"
           aria-pressed={!playing}
-          aria-label="Pause the automatic tour of the three views"
-          title={playing ? "Pause the automatic tour" : "Resume the automatic tour"}
           onClick={() => setPlaying((value) => !value)}
         >
-          {playing ? <Pause size={12} aria-hidden="true" /> : <Play size={12} aria-hidden="true" />}
+          {playing ? "Stop automatic tour" : "Start automatic tour"}
         </button>
       </div>
       <div
         ref={stage}
         className="study-scene"
         data-view={view}
-        onPointerEnter={() => setHolding(true)}
-        onPointerLeave={() => setHolding(false)}
-        onFocus={() => setHolding(true)}
-        onBlur={() => setHolding(false)}
       >
         <div className="study-layer" data-active={view === "relief"} aria-hidden={view !== "relief"}>
           <Suspense
