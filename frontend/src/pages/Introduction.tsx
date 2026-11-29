@@ -234,7 +234,7 @@ export function Introduction() {
               className="footer-wordmark"
               aria-label="ChequeVerify — back to top"
             >
-              <Brand />
+              <Brand dark />
             </a>
             <div className="footer-purpose">
               <div className="footer-field-pair" aria-hidden="true">

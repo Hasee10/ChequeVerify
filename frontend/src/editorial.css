@@ -27,11 +27,15 @@ input {
   margin-right: 9px;
 }
 .brand-mark img {
-  width: 48px;
-  height: 48px;
+  width: 100%;
+  height: 100%;
   max-width: none;
   object-fit: contain;
 }
+.brand-name { color: #20332c; white-space: nowrap; font-weight: 550; letter-spacing: -.033em; }
+.brand-name > span:last-child { color: #70596f; }
+.brand-dark .brand-name { color: #f4f2e9; }
+.brand-dark .brand-name > span:last-child { color: #cbb7ce; }
 .brand-period {
   display: none;
 }
@@ -667,8 +671,8 @@ input {
   margin-right: 9px;
 }
 .vision-header .brand-mark img {
-  width: 49px;
-  height: 49px;
+  width: 100%;
+  height: 100%;
 }
 .vision-landing .vision-header .header-sections {
   justify-self: center;
@@ -904,7 +908,7 @@ input {
   display: block;
 }
 .cluster-canvas[data-fallback] {
-  background: url("/brand/mark-3d.png") center / 140px no-repeat;
+  background: url("/brand/emblem.svg") center / 140px no-repeat;
 }
 .cluster-caption {
   padding: 0 30px 23px;
@@ -1178,8 +1182,8 @@ input {
   margin-right: 12px;
 }
 .footer-wordmark .brand-mark img {
-  width: 118%;
-  height: 118%;
+  width: 100%;
+  height: 100%;
 }
 .footer-purpose {
   max-width: 335px;
@@ -1485,8 +1489,8 @@ input {
     margin-right: 7px;
   }
   .vision-header .brand-mark img {
-    width: 37px;
-    height: 37px;
+    width: 100%;
+    height: 100%;
   }
   .header-workspace {
     gap: 8px;

@@ -4,6 +4,7 @@ import { ease, IDENTITY_DURATION, identityPhase, nextSlideScroll, OPENING,
   openingPose, openingProgress, slideProgress, specimenVisibility,
   type OpeningSceneState } from "./openingMotion";
 import { openingFrames, OpeningSlideBody, slideDescriptions, slideNotes } from "./OpeningSlides";
+import { Brand } from "../ui/Brand";
 import { RibbonPoster } from "./RibbonPoster";
 export { openingFrames } from "./OpeningSlides";
 export { openingProgress, specimenVisibility } from "./openingMotion";
@@ -126,12 +127,12 @@ export function EntryExperience({ onEnter }: { onEnter: () => void }) {
   return <section className="depth-opening" ref={root} data-playback={controlsReady ? "slides" : "identity"} aria-label="ChequeVerify presentation">
     <div className="depth-stage" ref={stage} data-playback={controlsReady ? "slides" : "identity"}>
       <RibbonPoster />
-      <img className="opening-brand-fallback" ref={fallback} src="/brand/mark-3d.png" alt="" aria-hidden="true" />
+      <img className="opening-brand-fallback" ref={fallback} src="/brand/emblem-dimensional.svg" alt="" aria-hidden="true" />
       <Suspense fallback={null}><OpeningBrandScene state={sceneState} wake={wake} /></Suspense>
       <div className="depth-space">{openingFrames.map((item, index) => <article key={item.label}
         ref={el => { plates.current[index] = el; }} className={`depth-plate presentation-plate frame-${index}`}
         style={{ "--frame-accent": item.accent } as React.CSSProperties}>
-        <header className="depth-plate-brand"><span><img src="/brand/mark-3d.png" width="40" height="44" alt="" />ChequeVerify</span>
+        <header className="depth-plate-brand"><Brand />
           <small>{String(index + 1).padStart(2, "0")} / 04 <span className="presentation-progress" aria-hidden="true">{openingFrames.map((_, n) => <i key={n} className={n === index ? "active" : ""} />)}</span></small></header>
         <div className="presentation-layout"><div className="presentation-copy">
           <div className="depth-plate-heading"><span>{item.label}</span><h2 aria-label={item.title}>{item.lines.map(line => <span key={line}>{line}</span>)}</h2></div>

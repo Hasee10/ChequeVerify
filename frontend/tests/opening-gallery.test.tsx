@@ -51,7 +51,7 @@ describe("Evidence-based depth opening", () => {
   it("uses project evidence plates instead of loading the archived hand scene", () => {
     const html = renderToStaticMarkup(<EntryExperience onEnter={() => {}} />);
     expect(html.match(/class="depth-plate presentation-plate frame-/g)).toHaveLength(4);
-    expect(html).toContain("/brand/mark-3d.png");
+    expect(html).toContain("/brand/emblem-dimensional.svg");
     expect(html).toContain("THE QUESTION");
     expect(html).toContain("8312");
     expect(html).toContain("LoGo-HTR");

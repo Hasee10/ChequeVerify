@@ -59,7 +59,7 @@ export function AppLayout() {
       <aside className="sidebar">
         <div className="sidebar-identity">
           <Link to="/" aria-label="ChequeVerify introduction">
-            <Brand />
+            <Brand dark />
           </Link>
           <button
             className="sidebar-collapse"

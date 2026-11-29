@@ -112,12 +112,13 @@
   letter-spacing: -0.055em;
   color: #41384a;
 }
+.depth-plate-brand .brand-mark { width: 35px; height: 35px; margin-right: 0; }
 .depth-space .depth-plate-brand img {
   position: static;
   left: auto;
   top: auto;
   width: 35px;
-  height: 39px;
+  height: 35px;
   max-width: none;
   max-height: none;
   transform: none;
@@ -396,7 +397,7 @@ html body .vision-landing .research-xylophone {
   }
   .depth-space .depth-plate-brand img {
     width: 29px;
-    height: 32px;
+    height: 29px;
   }
   .depth-plate-brand small {
     font-size: 8px;

@@ -1,10 +1,10 @@
-export function Brand() {
+export function Brand({ dark = false }: { dark?: boolean }) {
   return (
-    <span className="brand">
+    <span className={`brand${dark ? " brand-dark" : ""}`}>
       <span className="brand-mark">
-        <img src="/brand/mark-3d.png" alt="" width="44" height="44" />
+        <img src={dark ? "/brand/emblem-dark.svg" : "/brand/emblem.svg"} alt="" width="44" height="44" />
       </span>
-      ChequeVerify<span className="brand-period">.</span>
+      <span className="brand-name"><span>Cheque</span><span>Verify</span></span>
     </span>
   );
 }

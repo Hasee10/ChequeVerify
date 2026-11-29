@@ -19,7 +19,8 @@ export function ScaleDiagram({
   const [inputH, inputW] = baseline.model_input_shape.slice(-2),
     [outputH, outputW] = proposed.model_input_shape.slice(-2);
   const maxWidth = 330,
-    ratio = maxWidth / Math.max(inputW, outputW);
+    ratio = Math.min(maxWidth / Math.max(inputW, outputW), 110 / Math.max(inputH, outputH));
+  const originX = (520 - outputW * ratio) / 2;
   const ink = tone === "light" ? "#244c36" : "#dce8ca";
   const muted = tone === "light" ? "#5f7b64" : "#9aad9a";
   const line = tone === "light" ? "#7f9c6d" : "#b7cda0";
@@ -52,7 +53,7 @@ export function ScaleDiagram({
         </pattern>
       </defs>
       <rect
-        x="95"
+        x={originX}
         y="60"
         width={outputW * ratio}
         height={outputH * ratio}
@@ -61,7 +62,7 @@ export function ScaleDiagram({
         strokeWidth="1.5"
       />
       <rect
-        x="95"
+        x={originX}
         y="60"
         width={inputW * ratio}
         height={inputH * ratio}
@@ -70,7 +71,7 @@ export function ScaleDiagram({
         stroke="#9bc6b8"
       />
       <path
-        d={`M95 43H${95 + outputW * ratio}M95 38v10M${95 + outputW * ratio} 38v10`}
+        d={`M${originX} 43H${originX + outputW * ratio}M${originX} 38v10M${originX + outputW * ratio} 38v10`}
         fill="none"
         stroke={line}
       />
@@ -78,7 +79,7 @@ export function ScaleDiagram({
         ATHN · {outputW} × {outputH} px
       </text>
       <path
-        d={`M${95 + inputW * ratio} ${60 + inputH * ratio}l40 65h110`}
+        d={`M${originX + inputW * ratio} ${60 + inputH * ratio}l40 65h110`}
         fill="none"
         stroke="#98bdaf"
         strokeWidth="1"
@@ -208,7 +209,7 @@ export function VisionSpecimen({ capture }: { capture: CaptureState }) {
         <div className="study-scene-caption">
           {view === "relief" ? (
             <>
-              <span>Paper-relative ink height</span>
+              <span>Source pixels / paper-relative height</span>
               <span>Drag / arrow keys ↔</span>
             </>
           ) : view === "original" ? (

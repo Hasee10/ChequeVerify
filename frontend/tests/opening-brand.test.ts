@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { Mesh, MeshBasicMaterial, Raycaster, Vector3 } from "three";
-import { createBrandGeometry } from "../src/components/visuals/OpeningBrandScene";
+import { createBrandGeometry, createBrandLayers } from "../src/brand/geometry";
 import { createRibbonGeometry, deformRibbon, ribbonAnimationActive } from "../src/components/visuals/ribbonGeometry";
 import { IDENTITY_DURATION, identityPhase, slideProgress, nextSlideScroll,
   OPENING, nextOpeningStop, openingPose, openingProgress,
@@ -72,21 +72,21 @@ describe("Scroll-led identity to evidence", () => {
   });
 });
 
-describe("Original brand geometry", () => {
-  it("retains the bracket, open aperture and check with genuine extrusion", () => {
-    const geometry = createBrandGeometry(), material = new MeshBasicMaterial();
-    const mesh = new Mesh(geometry, material);
-    geometry.computeBoundingBox();
-    const box = geometry.boundingBox!;
-    expect(box.max.z - box.min.z).toBeCloseTo(.218, 3);
+describe("Approved layered brand geometry", () => {
+  it("preserves four rounded scanning corners and the layered centre with shallow depth", () => {
+    const layers = createBrandLayers();
+    expect(layers.map(layer => layer.id)).toEqual(["sage-sheet", "lavender-sheet", "evidence-panel", "verification-check", "scan-brackets"]);
+    const material = new MeshBasicMaterial();
+    const bracket = new Mesh(layers[4].geometry, material);
     const intersects = (x: number, y: number) => new Raycaster(
-      new Vector3((x - 35.5) / 49, (32.5 - y) / 49, 3),
-      new Vector3(0, 0, -1)).intersectObject(mesh).length > 0;
-    expect(intersects(12, 30)).toBe(true); // bracket
-    expect(intersects(55, 22)).toBe(true); // check
-    expect(intersects(23, 25)).toBe(false); // retained aperture
-    expect(intersects(48, 48)).toBe(false); // outside the silhouette
-    geometry.dispose(); material.dispose();
+      new Vector3((x - 50) / 100, (50 - y) / 100, 3),
+      new Vector3(0, 0, -1)).intersectObject(bracket).length > 0;
+    for (const [x,y] of [[8,20],[92,20],[8,80],[92,80]]) expect(intersects(x,y)).toBe(true);
+    expect(intersects(50,8)).toBe(false);
+    expect(intersects(50,50)).toBe(false);
+    const geometry = createBrandGeometry(); geometry.computeBoundingBox();
+    expect(geometry.boundingBox!.max.z - geometry.boundingBox!.min.z).toBeLessThan(.12);
+    layers.forEach(layer => layer.geometry.dispose()); geometry.dispose(); material.dispose();
   });
 });
 

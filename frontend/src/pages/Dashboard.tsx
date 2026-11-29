@@ -122,7 +122,7 @@ export function Dashboard() {
             <Cpu size={20} />
           </div>
           <div className="engine-wordmark">
-            <img src="/brand/mark-3d.png" alt="ChequeVerify symbol" />
+            <img src="/brand/emblem.svg" alt="ChequeVerify symbol" />
             <div>
               <strong>LoGo-HTR</strong>
               <span>Frozen checkpoint / CPU</span>

@@ -138,14 +138,15 @@
   width: 100%;
   height: 280px;
   cursor: grab;
-  touch-action: pan-y;
+  touch-action: none;
 }
 .pixel-relief:active {
   cursor: grabbing;
 }
 .pixel-relief canvas {
   display: block;
-  filter: drop-shadow(8px 17px 13px #15392726);
+  width: 100%;
+  height: 100%;
 }
 .relief-fallback {
   display: none;
@@ -185,8 +186,10 @@
 .study-original img {
   width: 100%;
   max-width: 390px;
-  height: auto;
-  box-shadow: 5px 12px 22px #193e2f18;
+  max-height: calc(100% - 32px);
+  min-height: 0;
+  object-fit: contain;
+  box-shadow: none;
 }
 .study-original figcaption {
   color: #627b60;
@@ -1759,7 +1762,7 @@
   height: 430px;
   width: 100%;
   position: relative;
-  touch-action: pan-y;
+  touch-action: none;
   cursor: grab;
 }
 .research-spiral:active {

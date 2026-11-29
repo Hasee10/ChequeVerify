@@ -1,4 +1,34 @@
-# Brand and visual report — 27 November 2026
+# Approved layered identity and report assets - 29 November 2026
+
+The active identity is reconstructed from the two owner-approved references: four rounded scanning brackets, sage/lavender sheets, ivory evidence panel and forest verification check. There are no embedded reference rasters or backgrounds. The former C/check assets have been removed.
+
+- `src/brand/identity.json`: master vector paths, palette and shallow layer depths.
+- `src/brand/geometry.ts`: those same paths as bevelled Three.js shapes, shared by the opening and separately addressable archived study.
+- `public/brand/emblem.svg`, `emblem-dark.svg`: light/dark standalone marks.
+- `public/brand/wordmark.svg`, `wordmark-dark.svg`: outlined Manrope 550 wordmarks. No font installation is required to display these SVG files.
+- `public/brand/favicon.svg`, `favicon.png`: solid-fill small-size variants using the same core paths.
+- `public/brand/emblem-dimensional*.svg` and PNG: restrained dimensional publication variants. PNG backgrounds are transparent.
+- `src/components/ui/Brand.tsx`: shared accessible application brand; dark variant is used in the footer and workspace sidebar.
+- `qa/brand-proof.html`: local development proof at 16, 24, 32 and 48 pixels, plus large light/dark applications. This is not a product route or a production entry point.
+
+Regenerate from the repository root:
+
+```powershell
+# Asset authoring requires fontTools in this Python environment.
+python frontend/scripts/create-brand.py
+node frontend/scripts/render-brand.mjs
+.\.venv\Scripts\python.exe frontend/scripts/create-report.py
+```
+
+The PNG renderer is the pinned development dependency `@resvg/resvg-js` 2.6.2; it is not loaded by the application. The report generator uses Pillow in the existing venv. Regeneration updates branding only in the existing nine-page report layout. The source response files, image bytes, accessible report text and research numbers remain unchanged.
+
+See `BRAND_RELIEF_QA.md` for verification and screenshot locations.
+
+## Historical implementation notes (superseded)
+
+The following records describe earlier artwork and retired paths, not the current application.
+
+### Brand and visual report - 27 November 2026
 
 The opening restores Cullen Webber's rigged hand and volumetric-light renderer, adapted locally from upstream commit `28b2103f1ce0403eacbe53c4ea53790b8905705a`. The hand uses its original animated finger/wrist bones; only the floating symbol geometry is replaced with the ChequeVerify C/check. Original ASCII shading, glow, dust, shadows, camera response and beam composition remain. Source hashes and adaptation notes are in `src/light-study/UPSTREAM.json`. Three.js 0.182.0 matches the upstream renderer's shadow-depth requirements. Assets and Draco decoding are served locally. The rejected still hand plate is no longer part of the application.
 

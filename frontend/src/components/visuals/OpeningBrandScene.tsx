@@ -2,28 +2,12 @@ import { useEffect, useRef, type MutableRefObject } from "react";
 import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { MeshSurfaceSampler } from "three/addons/math/MeshSurfaceSampler.js";
+import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { ease, openingPose, openingProgress, type OpeningSceneState } from "./openingMotion";
 import { createRibbonGeometry, deformRibbon, ribbonAnimationActive } from "./ribbonGeometry";
 
-// Union outline of the two paths in public/brand/mark.svg. A single extrusion
-// avoids intersecting faces where the bracket meets the check.
-export function createBrandGeometry() {
-  const outline = [[8, 8], [31, 8], [31, 18], [18, 18], [18, 46],
-    [26, 46], [20, 40], [26, 32], [36, 42], [55, 15], [63, 21],
-    [37, 57], [31, 51], [31, 56], [8, 56]];
-  const shape = new THREE.Shape();
-  outline.forEach(([x, y], i) => {
-    const px = (x - 35.5) / 49, py = (32.5 - y) / 49;
-    if (i === 0) shape.moveTo(px, py); else shape.lineTo(px, py);
-  });
-  shape.closePath();
-  const geometry = new THREE.ExtrudeGeometry(shape, {
-    depth: 0.19, bevelEnabled: true, bevelSegments: 4,
-    bevelSize: 0.014, bevelThickness: 0.014, steps: 1,
-  });
-  geometry.translate(0, 0, -0.095);
-  return geometry;
-}
+import { createBrandLayers } from "../../brand/geometry";
+export { createBrandGeometry } from "../../brand/geometry";
 
 export default function OpeningBrandScene({ state, wake }: {
   state: MutableRefObject<OpeningSceneState>;
@@ -110,32 +94,39 @@ export default function OpeningBrandScene({ state, wake }: {
     });
 
     const emblem = new THREE.Group(); scene.add(emblem);
-    const brandGeo = createBrandGeometry(); geometries.push(brandGeo);
+    const brandLayers = createBrandLayers();
+    const brandGeo = mergeGeometries(brandLayers.map(layer => layer.geometry)); geometries.push(brandGeo);
     const reveal = { value: 0 };
-    const brandMaterial = new THREE.MeshPhysicalMaterial({
-      color: "#92b08b", metalness: 0.62, roughness: 0.22,
-      clearcoat: 1, clearcoatRoughness: 0.17, transparent: true,
-      envMapIntensity: 0.8,
-    });
-    brandMaterial.onBeforeCompile = (shader) => {
-      shader.uniforms.uReveal = reveal;
-      shader.fragmentShader = "uniform float uReveal;\n" + shader.fragmentShader;
-      shader.fragmentShader = shader.fragmentShader.replace("#include <clipping_planes_fragment>", `#include <clipping_planes_fragment>
-        float grain = fract(sin(dot(floor(gl_FragCoord.xy),vec2(12.9898,78.233)))*43758.5453);
-        if(grain > uReveal) discard;`);
-    };
-    const edgeMaterial = brandMaterial.clone();
-    edgeMaterial.color.set("#3f6757"); edgeMaterial.roughness = 0.26;
-    edgeMaterial.onBeforeCompile = brandMaterial.onBeforeCompile;
-    materials.push(brandMaterial, edgeMaterial);
-    const solid = new THREE.Mesh(brandGeo, [brandMaterial, edgeMaterial]); emblem.add(solid);
-
+    const solid = new THREE.Group(); emblem.add(solid);
+    const brandMaterials: THREE.MeshPhysicalMaterial[] = [];
+    for (const layer of brandLayers) {
+      geometries.push(layer.geometry);
+      const material = new THREE.MeshPhysicalMaterial({
+        color: layer.color, metalness: .02, roughness: .58,
+        clearcoat: .16, clearcoatRoughness: .5, transparent: true,
+        envMapIntensity: .35,
+      });
+      material.onBeforeCompile = shader => {
+        shader.uniforms.uReveal = reveal;
+        shader.fragmentShader = "uniform float uReveal;\n" + shader.fragmentShader;
+        shader.fragmentShader = shader.fragmentShader.replace("#include <clipping_planes_fragment>", `#include <clipping_planes_fragment>
+          float grain = fract(sin(dot(floor(gl_FragCoord.xy),vec2(12.9898,78.233)))*43758.5453);
+          if(grain > uReveal) discard;`);
+      };
+      material.userData.sheetOpacity = layer.id.endsWith("sheet") ? .94 : 1;
+      brandMaterials.push(material); materials.push(material);
+      const sheet = new THREE.Mesh(layer.geometry, material);
+      sheet.name = layer.id; solid.add(sheet);
+    }
+    // Sample only the approved emblem's surfaces, including the scanning brackets.
+    const samplingMaterial = new THREE.MeshBasicMaterial();
+    const samplingMesh = new THREE.Mesh(brandGeo, samplingMaterial);
     let seed = 41;
     const random = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
     const count = innerWidth < 600 ? 3800 : 6800;
     const positions = new Float32Array(count * 3), scatter = new Float32Array(count * 3), seeds = new Float32Array(count);
     // Three r182 supports this method; the matching @types declaration omits it.
-    const sampler = new MeshSurfaceSampler(solid) as MeshSurfaceSampler & {
+    const sampler = new MeshSurfaceSampler(samplingMesh) as MeshSurfaceSampler & {
       setRandomGenerator(fn: () => number): MeshSurfaceSampler;
     };
     sampler.setRandomGenerator(random).build();
@@ -246,18 +237,16 @@ export default function OpeningBrandScene({ state, wake }: {
       const dockX = (ax / width - 0.5) * (10 * width / height);
       const dockY = (0.5 - ay / height) * 10;
       emblem.position.set(dockX * pose.dock, dockY * pose.dock + drift * (1 - pose.dock), 0);
-      // The existing transparent brand image has breathing room around its ink.
-      // Match that painted area rather than filling the whole image element.
+      // The SVG and mesh share the same 100-unit canvas, including clear space.
       const emergeSize = large * THREE.MathUtils.lerp(.67, 1, release);
-      const scale = THREE.MathUtils.lerp(emergeSize, ah * 0.78 / height * 10 / 1.028, pose.dock);
+      const scale = THREE.MathUtils.lerp(emergeSize, ah / height * 10, pose.dock);
       emblem.scale.setScalar(scale);
       emblem.rotation.set(0.12 * (1 - pose.dock) + (reduced ? 0 : pointer.y * .018 * (1 - pose.dock)),
         -0.32 * (1 - pose.dock) + (reduced ? 0 : pointer.x * .035 * (1 - pose.dock)),
         -0.025 * (1 - pose.dock));
       const markOpacity = pose.dock > 0.999 ? s.logoOpacity : 1;
       reveal.value = reduced ? 1 : pose.solid;
-      brandMaterial.opacity = markOpacity;
-      edgeMaterial.opacity = markOpacity;
+      brandMaterials.forEach(material => { material.opacity = markOpacity * material.userData.sheetOpacity; });
       solid.visible = reveal.value > 0.001;
       particles.visible = !reduced && pose.solid < 1 && s.phase < 0.3;
       uniforms.uAssembly.value = pose.assembly;
@@ -297,6 +286,7 @@ export default function OpeningBrandScene({ state, wake }: {
       stage.removeEventListener("pointermove", move); stage.removeEventListener("pointerleave", leave);
       document.removeEventListener("visibilitychange", visibility);
       geometries.forEach((g) => g.dispose()); materials.forEach((m) => m.dispose());
+      samplingMaterial.dispose();
       environment.dispose(); shadowTexture.dispose(); key.shadow.dispose();
       renderer.dispose(); renderer.domElement.remove();
       delete stage.dataset.brandScene;

@@ -1,5 +1,6 @@
 // Adapted from Cullen Webber, three-volumetric-light. Provenance: ../UPSTREAM.json.
 import * as THREE from "three";
+import { createBrandGeometry } from "../../brand/geometry";
 import createAsciiMaterial from "../materials/AsciiMaterial";
 
 export default class FloatingObjects extends THREE.Group {
@@ -74,20 +75,9 @@ export default class FloatingObjects extends THREE.Group {
 	}
 
 	#createLogoGeometry(size) {
-		// Union outline of the project's angular C bracket and checkmark.
-		const outline = [[8,8],[31,8],[31,18],[18,18],[18,46],[26,46],
-			[20,40],[26,32],[36,42],[55,15],[63,21],[37,57],[31,51],[31,56],[8,56]];
-		const shape = new THREE.Shape();
-		outline.forEach(([x,y], index) => {
-			const px = (x - 35.5) / 49 * size * 1.6;
-			const py = (32.5 - y) / 49 * size * 1.6;
-			if (index === 0) shape.moveTo(px, py); else shape.lineTo(px, py);
-		});
-		shape.closePath();
-		const geometry = new THREE.ExtrudeGeometry(shape, {
-			depth: size * 0.4, curveSegments: 5, bevelEnabled: true,
-			bevelThickness: size * 0.04, bevelSize: size * 0.04, bevelSegments: 2,
-		});
+		// Keep the separately addressable archived study on the shared identity too.
+		const geometry = createBrandGeometry();
+		geometry.scale(size * 1.6, size * 1.6, size * 1.6);
 		geometry.center();
 		return geometry;
 	}
