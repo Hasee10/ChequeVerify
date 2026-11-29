@@ -1,0 +1,78 @@
+{
+ "version": 1,
+ "note": "Allowlist of guidance actions Pip may propose. Every action is shown as a button and runs only when the user clicks it. Execution is not implemented in PIP-01.",
+ "rules": {
+  "requires_user_click": true,
+  "forbidden_types": ["run_inference", "upload", "export", "download", "delete", "clear_session", "submit", "share_result", "change_settings", "external_url", "execute_script", "api_call"],
+  "never_triggers": "Pip may highlight a control that starts inference, exports, uploads or clears data, but no action ever presses it."
+ },
+ "action_types": {
+  "navigate": {"params": {"route": "route id", "query": "optional map of route query parameters"}, "effect": "Changes the page with the router. Opening a sample or an archived example clears the current live result, and the button label says so."},
+  "highlight": {"params": {"target": "target id"}, "effect": "Scrolls to a control and outlines it for a few seconds."},
+  "open_drawer": {"params": {"drawer": "drawer id"}, "effect": "Opens a read-only drawer."},
+  "start_tour": {"params": {"tour": "tour id"}, "effect": "Highlights a sequence of controls; the user advances each step."}
+ },
+ "routes": [
+  {"id": "home", "path": "/", "title": "Introduction"},
+  {"id": "dashboard", "path": "/dashboard", "title": "Dashboard"},
+  {"id": "verify", "path": "/verify", "title": "Cheque verification",
+   "query": {"example": {"values_from": "saved_capture_records:verification", "effect": "opens Archived comparisons on that record"}}},
+  {"id": "recognize", "path": "/recognize", "title": "Amount recognition",
+   "query": {
+    "sample": {"values_from": "lab_samples", "effect": "selects that development sample in the live lab"},
+    "upload": {"values": ["1"], "effect": "opens the live lab on Upload a crop"},
+    "example": {"values_from": "saved_capture_records:recognition", "effect": "opens Archived comparisons on that record"}
+   }},
+  {"id": "benchmarks", "path": "/benchmarks", "title": "Research benchmarks",
+   "note": "The four tabs are component state, not URL state. Pip can highlight the tab list and say which tab to choose."}
+ ],
+ "drawers": [
+  {"id": "samples", "route": "dashboard", "locator": {"text": "Sample library"}, "file": "frontend/src/pages/Dashboard.tsx"},
+  {"id": "activity", "route": "dashboard", "locator": {"text": "View all"}, "file": "frontend/src/pages/Dashboard.tsx", "note": "Shown only when more than five requests exist."},
+  {"id": "provenance", "route": "dashboard", "locator": {"text": "Model provenance"}, "file": "frontend/src/pages/Dashboard.tsx"},
+  {"id": "sample-library", "route": "recognize", "locator": {"text": "Browse"}, "file": "frontend/src/components/results/LiveLab.tsx"}
+ ],
+ "targets": [
+  {"id": "header.recheck", "route": "*", "locator": {"aria-label": "Check the backend connection again"}, "file": "frontend/src/components/layout/AppLayout.tsx", "purpose": "Recheck backend and model status"},
+  {"id": "nav.sidebar-toggle", "route": "*", "locator": {"aria-label": "Collapse sidebar"}, "file": "frontend/src/components/layout/AppLayout.tsx", "purpose": "Collapse or expand the sidebar"},
+  {"id": "nav.mobile-menu", "route": "*", "locator": {"aria-label": "Open navigation"}, "file": "frontend/src/components/layout/AppLayout.tsx", "purpose": "Open the page list on narrow screens"},
+  {"id": "dashboard.kpis", "route": "dashboard", "locator": {"aria-label": "Live session indicators"}, "file": "frontend/src/pages/Dashboard.tsx", "purpose": "This tab's live request counts"},
+  {"id": "dashboard.verify", "route": "dashboard", "locator": {"text": "Verify a cheque"}, "file": "frontend/src/pages/Dashboard.tsx", "purpose": "Go to cheque verification"},
+  {"id": "dashboard.recognise", "route": "dashboard", "locator": {"text": "Recognise a field"}, "file": "frontend/src/pages/Dashboard.tsx", "purpose": "Go to amount recognition"},
+  {"id": "dashboard.check-connection", "route": "dashboard", "locator": {"text": "Check connection"}, "file": "frontend/src/pages/Dashboard.tsx", "purpose": "Recheck the engine"},
+  {"id": "dashboard.activity", "route": "dashboard", "locator": {"text": "Recent requests"}, "file": "frontend/src/pages/Dashboard.tsx", "purpose": "This tab's recent live requests"},
+  {"id": "dashboard.export", "route": "dashboard", "locator": {"text": "Export session"}, "file": "frontend/src/pages/Dashboard.tsx", "sensitive": "export", "purpose": "Where to export; Pip never exports"},
+  {"id": "dashboard.clear", "route": "dashboard", "locator": {"aria-label": "Clear session history"}, "file": "frontend/src/pages/Dashboard.tsx", "sensitive": "delete", "purpose": "Where to clear history; Pip never clears"},
+  {"id": "dashboard.research", "route": "dashboard", "locator": {"text": "Research snapshot"}, "file": "frontend/src/pages/Dashboard.tsx", "purpose": "Frozen research snapshot"},
+  {"id": "lab.view-tabs", "route": ["verify", "recognize"], "locator": {"aria-label": "Workspace view"}, "file": "frontend/src/pages/CapturedResults.tsx", "purpose": "Switch between Live lab and Archived comparisons"},
+  {"id": "lab.input-source", "route": ["verify", "recognize"], "locator": {"aria-label": "Input source"}, "file": "frontend/src/components/results/LiveLab.tsx", "purpose": "Choose how to provide the input"},
+  {"id": "lab.mode", "route": ["verify", "recognize"], "locator": {"aria-label": "Recognition preparation"}, "file": "frontend/src/components/results/LiveLab.tsx", "purpose": "Choose Baseline, ATHN or both"},
+  {"id": "lab.result", "route": ["verify", "recognize"], "locator": {"aria-label": "Model result"}, "file": "frontend/src/components/results/LiveLab.tsx", "purpose": "The live result"},
+  {"id": "verify.steps", "route": "verify", "locator": {"aria-label": "Verification steps"}, "file": "frontend/src/components/results/LiveLab.tsx", "purpose": "Progress through upload, boxes and compare"},
+  {"id": "verify.upload", "route": "verify", "locator": {"text": "Upload a cheque image"}, "file": "frontend/src/components/results/LiveLab.tsx", "sensitive": "upload", "purpose": "Where to choose a cheque image; Pip never uploads"},
+  {"id": "verify.box-toggle", "route": "verify", "locator": {"aria-label": "Box to draw"}, "file": "frontend/src/components/results/ChequeRoiEditor.tsx", "purpose": "Choose the figures or words box"},
+  {"id": "verify.zoom", "route": "verify", "locator": {"aria-label": "Zoom in"}, "file": "frontend/src/components/results/ChequeRoiEditor.tsx", "purpose": "Zoom to place small boxes"},
+  {"id": "verify.sample", "route": "verify", "locator": {"aria-label": "Verification sample"}, "file": "frontend/src/components/results/LiveLab.tsx", "purpose": "Choose a recorded sheet"},
+  {"id": "verify.run", "route": "verify", "locator": {"text": "Compare amounts"}, "file": "frontend/src/components/results/LiveLab.tsx", "sensitive": "run_inference", "purpose": "Where to start a comparison; Pip never starts it"},
+  {"id": "recognize.sample", "route": "recognize", "locator": {"aria-label": "Development sample"}, "file": "frontend/src/components/results/LiveLab.tsx", "purpose": "Choose a development sample"},
+  {"id": "recognize.field-type", "route": "recognize", "locator": {"aria-label": "Field type"}, "file": "frontend/src/components/results/LiveLab.tsx", "purpose": "Figures or words grammar"},
+  {"id": "recognize.run", "route": "recognize", "locator": {"text": "Run recognition"}, "file": "frontend/src/components/results/LiveLab.tsx", "sensitive": "run_inference", "purpose": "Where to start recognition; Pip never starts it"},
+  {"id": "recognize.compare-summary", "route": "recognize", "locator": {"aria-label": "Baseline and ATHN compared"}, "file": "frontend/src/components/results/LiveLab.tsx", "purpose": "Summary of both methods (after a compare run)"},
+  {"id": "benchmarks.tabs", "route": "benchmarks", "locator": {"aria-label": "Research console"}, "file": "frontend/src/pages/Benchmark.tsx", "purpose": "The four research tabs"},
+  {"id": "benchmarks.refresh", "route": "benchmarks", "locator": {"text": "Refresh from backend"}, "file": "frontend/src/pages/Benchmark.tsx", "purpose": "Reload the saved metrics file from the backend"},
+  {"id": "benchmarks.measure", "route": "benchmarks", "tab": "recognition", "locator": {"aria-label": "Chart measure"}, "file": "frontend/src/components/research/BenchmarkExplorer.tsx", "purpose": "CER, WER or exact rate"},
+  {"id": "benchmarks.subset-source", "route": "benchmarks", "tab": "recognition", "locator": {"aria-label": "Chart subset source"}, "file": "frontend/src/components/research/BenchmarkExplorer.tsx", "purpose": "Genuine or synthetic subsets"},
+  {"id": "benchmarks.pair-source", "route": "benchmarks", "tab": "decisions", "locator": {"aria-label": "Pair source"}, "file": "frontend/src/components/research/BenchmarkExplorer.tsx", "purpose": "Genuine or synthetic pairs"},
+  {"id": "benchmarks.pair-method", "route": "benchmarks", "tab": "decisions", "locator": {"aria-label": "Pair method"}, "file": "frontend/src/components/research/BenchmarkExplorer.tsx", "purpose": "Baseline or ATHN decisions"},
+  {"id": "benchmarks.matrix-key", "route": "benchmarks", "tab": "decisions", "locator": {"aria-label": "Outcome matrix colour key"}, "file": "frontend/src/components/research/BenchmarkExplorer.tsx", "purpose": "What the matrix colours mean"},
+  {"id": "benchmarks.limitations", "route": "benchmarks", "locator": {"aria-label": "Research limitations"}, "file": "frontend/src/components/research/BenchmarkVisuals.tsx", "purpose": "The research limitations"}
+ ],
+ "tours": [
+  {"id": "verify-full-cheque", "route": "verify", "title": "Verify a full cheque",
+   "steps": ["lab.input-source", "verify.upload", "verify.box-toggle", "verify.zoom", "lab.mode", "verify.run", "lab.result"]},
+  {"id": "recognize-compare", "route": "recognize", "title": "Compare Baseline and ATHN on one crop",
+   "steps": ["recognize.sample", "lab.mode", "recognize.run", "recognize.compare-summary"]},
+  {"id": "read-benchmarks", "route": "benchmarks", "title": "Read the research results",
+   "steps": ["benchmarks.tabs", "benchmarks.measure", "benchmarks.subset-source", "benchmarks.limitations"]}
+ ]
+}

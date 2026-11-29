@@ -16,6 +16,13 @@ export default defineConfig({
       },
     },
   },
-  server: { host: "127.0.0.1", port: 5173, strictPort: true },
+  server: {
+    host: "127.0.0.1",
+    port: 5173,
+    strictPort: true,
+    // assistant/ is server-only (the Pip service and its knowledge files): never serve it to the browser.
+    // Vite's defaults are repeated because setting deny replaces them.
+    fs: { deny: [".env", ".env.*", "*.{crt,pem}", "**/.git/**", "**/assistant/**"] },
+  },
   test: { environment: "node", include: ["tests/**/*.test.{ts,tsx}"] },
 });
