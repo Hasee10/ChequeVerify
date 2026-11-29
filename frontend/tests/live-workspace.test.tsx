@@ -76,11 +76,13 @@ describe("Live workspace", () => {
       "PNG or JPEG",
     );
     expect(
-      validateUpload({ type: "image/png", size: 6 * 1024 * 1024 }),
-    ).toContain("5 MB");
+      validateUpload({ type: "image/png", size: 9 * 1024 * 1024 }),
+    ).toContain("8 MB");
+    // The backend accepts up to 8 MiB, so a 6 MB image must not be refused locally.
+    expect(validateUpload({ type: "image/jpeg", size: 6 * 1024 * 1024 })).toBeNull();
     expect(validateUpload({ type: "image/png", size: 0 })).toContain("empty");
   });
-  it("opens a requested sample with saved responses and an explicit live run action", () => {
+  it("opens a requested sample in the live lab without showing recorded responses as live", () => {
     function Layout() {
       return (
         <Outlet
@@ -105,14 +107,17 @@ describe("Live workspace", () => {
         </Routes>
       </MemoryRouter>,
     );
-    expect(html).toContain("8312.00");
-    expect(html).toContain("Ban");
-    expect(html).toContain("Recorded API response");
+    expect(html).toContain('value="synthetic-02" selected=""');
     expect(html).toContain("Run recognition");
-    expect(html).toContain("Upload crops");
+    expect(html).toContain("No result for the current input");
+    // Recorded responses live under Archived comparisons, never in the live result panel.
+    expect(html).not.toContain("Recorded API response");
+    expect(html).not.toContain("8312.00");
+    expect(html).toContain("Upload a crop");
+    expect(html).toContain("Browse 7");
   });
   it("keeps the local guide honest about its current connection", () => {
-    expect(guideAnswer("Groq API key")).toContain("local field guide");
+    expect(guideAnswer("Groq API key")).toContain("fixed local guidance, not an AI model");
     expect(guideAnswer("Can I detect fraud?")).toContain("does not establish");
     expect(guideAnswer("Why null?")).toContain("stays unresolved");
   });
@@ -134,7 +139,10 @@ describe("Meaningful benchmark charts", () => {
     expect(html).toContain("29.60%");
     expect(html).toContain("25.21%");
     expect(html).toContain("101.35%");
-    expect(html).toContain("Outcome heatmap");
+    expect(html).toContain("Outcome matrix");
+    expect(html).toContain("Correct automatic decision");
+    expect(html).toContain("Sent to human review");
+    expect(html).not.toContain("six datasets");
     expect(html).toContain("not statistically significant");
   });
 });

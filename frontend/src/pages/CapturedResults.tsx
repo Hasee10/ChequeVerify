@@ -39,22 +39,23 @@ export function CapturedResults({
     params.has("example") ? "saved" : "live",
   );
   return (
-    <div className="workspace-lab-page">
-      <div
-        className="workspace-view-tabs"
-        role="group"
-        aria-label="Workspace view"
-      >
-        <button aria-pressed={view === "live"} onClick={() => setView("live")}>
-          Live lab
-        </button>
-        <button
-          aria-pressed={view === "saved"}
-          onClick={() => setView("saved")}
-        >
-          Archived comparisons
-        </button>
-      </div>
+    <div className="ws-page workspace-lab-page">
+      <header className="ws-head ws-head-tabs">
+        <div>
+          <p className="eyebrow">
+            {kind === "verification" ? "TWO FIELDS · ONE COMPARISON" : "ONE FIELD · TWO PREPARATIONS"}
+          </p>
+          <h1>{kind === "verification" ? "Cheque verification" : "Amount recognition"}</h1>
+        </div>
+        <div className="workspace-view-tabs" role="group" aria-label="Workspace view">
+          <button aria-pressed={view === "live"} onClick={() => setView("live")}>
+            Live lab
+          </button>
+          <button aria-pressed={view === "saved"} onClick={() => setView("saved")}>
+            Archived comparisons
+          </button>
+        </div>
+      </header>
       {view === "live" ? (
         <LiveLab key={kind} kind={kind} />
       ) : (
@@ -183,20 +184,7 @@ export function SavedResults({
       <SquarePen aria-hidden="true" />
     );
   return (
-    <div className="captured-results">
-      <header className="results-heading">
-        <p className="eyebrow">ACTUAL BACKEND RESPONSES</p>
-        <h1>
-          {kind === "verification"
-            ? "Cheque verification results"
-            : "Amount recognition results"}
-        </h1>
-        <p>
-          {kind === "verification"
-            ? "Input evidence and recognised values, together. Three constructed DEV examples."
-            : "One input, two recognition methods. Inspect the actual model output."}
-        </p>
-      </header>
+    <div className="captured-results ws-archived">
       <div className="capture-source-banner">
         <span className="capture-chip">
           {isFresh ? "Fresh API response" : "Saved API capture"}

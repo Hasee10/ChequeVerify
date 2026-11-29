@@ -8,7 +8,8 @@ describe("Pip, the local field guide", () => {
     expect(guideIntro("/verify")).toContain("not authenticity");
     expect(guideIntro("/recognize")).toContain("ATHN");
     expect(guideIntro("/benchmarks")).toContain("CER");
-    expect(guideIntro("/dashboard")).toContain("Live lab");
+    expect(guideIntro("/dashboard")).toContain("Amount recognition");
+    expect(guideIntro("/verify")).toContain("full cheque");
   });
   it("answers locally and never claims authenticity or fraud detection", () => {
     const answer = guideAnswer("Is this cheque authentic?");

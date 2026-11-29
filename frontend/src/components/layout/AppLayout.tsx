@@ -9,6 +9,7 @@ import {
   X,
   PanelLeftClose,
   PanelLeftOpen,
+  RefreshCw,
 } from "lucide-react";
 import { Brand } from "../ui/Brand";
 import { WorkspaceAssistant } from "../ui/WorkspaceAssistant";
@@ -48,6 +49,22 @@ export function AppLayout() {
   const title =
     navigation.find((n) => n.to === location.pathname)?.label ??
     "Page not found";
+  const backendState = status.loading
+    ? "loading"
+    : status.errors.some((e) => e.kind === "network")
+      ? "offline"
+      : status.health
+        ? "ok"
+        : "error";
+  const modelState = status.loading
+    ? "loading"
+    : backendState === "offline"
+      ? "offline"
+      : status.health?.model_loaded === false || status.info?.ready === false
+        ? "unavailable"
+        : status.readiness === "ready"
+          ? "ok"
+          : "error";
   useEffect(() => {
     document.title = `${title} | ChequeVerify`;
   }, [title]);
@@ -105,17 +122,27 @@ export function AppLayout() {
           <span>
             Workspace <span className="slash">/</span> <strong>{title}</strong>
           </span>
-          <span className="header-system" data-state={status.readiness}>
-            <span aria-hidden="true" />
-            {status.readiness === "ready"
-              ? "Model connected"
-              : status.readiness === "loading"
-                ? "Checking connection"
-                : status.readiness === "unavailable"
-                  ? "Model unavailable"
-                  : status.readiness === "offline"
-                    ? "Backend offline"
-                    : "Connection error"}
+          {/* Two honest indicators: is the server reachable, is the model loaded. */}
+          <span className="header-status" role="status">
+            <span className="header-system" data-state={backendState}>
+              <span aria-hidden="true" />
+              Backend{" "}
+              {backendState === "loading" ? "checking" : backendState === "ok" ? "connected" : backendState === "offline" ? "offline" : "error"}
+            </span>
+            <span className="header-system" data-state={modelState}>
+              <span aria-hidden="true" />
+              Model{" "}
+              {modelState === "loading" ? "checking" : modelState === "ok" ? "ready" : modelState === "unavailable" ? "unavailable" : "not ready"}
+            </span>
+            <button
+              className="header-recheck"
+              onClick={() => void status.refresh()}
+              disabled={status.loading}
+              aria-label="Check the backend connection again"
+              title="Check the backend connection again"
+            >
+              <RefreshCw size={13} aria-hidden="true" />
+            </button>
           </span>
           <button
             ref={toggle}

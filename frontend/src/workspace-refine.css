@@ -1,0 +1,287 @@
+/* ------------------------------------------------------------------
+   WS-03 visual refinement. Loaded after workspace-console.css.
+   Restores a readable type scale and calmer spacing to the compact
+   workspace: page titles 30–34px, section titles 19px, body 14–15px,
+   metadata 12–13px. Fewer inner borders; same palette.
+   ------------------------------------------------------------------ */
+.app-shell {
+  --ws-line: #e8dfe8;
+  --ws-soft-line: #efe8ee;
+  --ws-paper: #fbf7f0;
+}
+
+/* Page scaffolding. */
+html body .app-shell .workspace-content { padding: 24px 32px 28px; max-width: 1560px; }
+html body .app-shell .workspace { padding-bottom: 132px; }
+.ws-page { gap: 20px; }
+.ws-row { gap: 20px; }
+.ws-head .eyebrow { font-size: 11.5px; margin-bottom: 6px; }
+html body .app-shell .ws-head h1 { font-size: clamp(30px, 2.3vw, 34px); line-height: 1.08; }
+.ws-panel { padding: 22px 24px; border-radius: 16px; border-color: var(--ws-line); box-shadow: 0 1px 0 #ffffff inset, 0 10px 30px -24px #3b2c4466; }
+.ws-panel-head { margin-bottom: 14px; }
+.ws-panel-head .eyebrow { font-size: 11px; margin-bottom: 4px; }
+html body .app-shell .ws-panel h2 { font-size: 19px; line-height: 1.25; }
+.ws-panel p { font-size: 14.5px; line-height: 1.6; }
+.ws-panel-head p.ws-muted { margin-top: 4px; font-size: 14px; }
+.ws-subhead { margin: 20px 0 10px; font-size: 15px; }
+.ws-footnote { font-size: 12.5px; line-height: 1.55; }
+.ws-empty { font-size: 14px; }
+.ws-empty a, .ws-link { font-size: 13.5px; }
+.ws-page .button { min-height: 40px; padding: 9px 16px; font-size: 14px; border-radius: 10px; }
+.ws-page select { min-height: 40px; padding: 8px 12px; font-size: 14px; border-radius: 10px; }
+.ws-settings label, .ws-sample-picker label, .ws-inline-select { font-size: 12.5px; gap: 6px; }
+.ws-details { font-size: 13.5px; }
+.ws-details pre, .ws-provenance { font-size: 12px; line-height: 1.55; }
+.ws-provenance { margin: 8px 0 0; padding: 14px; border-radius: 10px; background: #f6f0f7; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ws-facts { gap: 10px; }
+.ws-facts > div { grid-template-columns: 120px minmax(0, 1fr); font-size: 14.5px; }
+.ws-facts dt { font-size: 13px; padding-top: 1px; }
+.ws-facts code { font-size: 12.5px; background: #f3edf5; padding: 2px 6px; border-radius: 5px; }
+.ws-facts.inline > div { font-size: 14px; }
+
+/* Header. */
+.header-status .header-system { font-size: 13px; }
+.header-recheck { width: 30px; height: 30px; }
+
+/* KPIs: readable labels, one clear number each. */
+.ws-kpis { border-radius: 16px; background: var(--ws-surface); }
+.ws-kpis > div { padding: 14px 20px; gap: 4px; min-width: 150px; }
+.ws-kpis span { font-size: 13px; font-weight: 500; color: #5f5166; }
+.ws-kpis strong { font-size: 30px; font-weight: 500; letter-spacing: -.02em; }
+.ws-kpis strong em { font-size: 15px; }
+.ws-kpis small { font-size: 12px; }
+
+/* Dashboard: Live Lab panel with real sample crops. */
+.ws-launch {
+  grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; align-items: stretch; gap: 20px;
+  background: radial-gradient(120% 90% at 100% 0%, #5b4865 0%, #4a3b52 55%, #42344a 100%);
+}
+html body .app-shell .ws-launch h2 { font-size: 24px; letter-spacing: -.015em; }
+.ws-launch p { font-size: 15px; max-width: 56ch; }
+.ws-specimens { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; align-content: center; }
+.ws-specimens a { display: grid; gap: 8px; color: inherit; text-decoration: none; }
+.ws-specimen-paper {
+  display: grid; place-items: center; height: 92px; padding: 10px; border-radius: 10px; background: #fbf6ee;
+  box-shadow: 0 12px 24px -16px #1b1220, 0 0 0 1px #ffffff1a; transition: transform .18s ease;
+}
+.ws-specimen-paper img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.ws-specimens a:hover .ws-specimen-paper, .ws-specimens a:focus-visible .ws-specimen-paper { transform: translateY(-2px); }
+.ws-specimens a:focus-visible { outline: 2px solid #e9dcf1; outline-offset: 4px; border-radius: 10px; }
+.ws-specimen-meta { display: grid; gap: 2px; min-width: 0; }
+.ws-specimen-meta strong { font-size: 13px; font-weight: 500; color: #fff8f2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ws-specimen-meta small { font-size: 12px; color: #cdbbd8; }
+.ws-launch-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+/* visual-system.css styles every .app-shell .button.primary; the launch panel needs its own two primaries. */
+html body .app-shell .ws-launch .button { min-height: 46px; padding: 11px 20px; font-size: 15px; opacity: 1; }
+html body .app-shell .ws-launch .button.primary { background: #fbf6ee; color: #3d2f45; border: 1px solid transparent; box-shadow: 0 8px 20px -12px #120a16; }
+html body .app-shell .ws-launch .button.primary:hover { background: #ffffff; color: #2c2133; }
+html body .app-shell .ws-launch .button.primary.alt { background: #a88cbb; color: #fff; }
+html body .app-shell .ws-launch .button.primary.alt:hover { background: #b59bc7; color: #fff; }
+html body .app-shell .ws-launch .button.ghost { background: transparent; color: #f3e9f7; border: 1px solid #7c6589; }
+.ws-launch .button.ghost { margin-left: auto; }
+
+/* Dashboard: engine, activity and research. */
+.ws-row-launch { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+.ws-row-activity { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+.ws-engine { display: flex; flex-direction: column; }
+.ws-engine-actions { margin-top: auto; padding-top: 18px; gap: 10px; }
+.ws-table { font-size: 13.5px; }
+.ws-table th, .ws-table td { padding: 10px 10px; border-bottom-color: var(--ws-soft-line); }
+.ws-table thead th { font-size: 12px; }
+.ws-table.compact th:nth-child(1), .ws-table.compact td:nth-child(1) { width: 104px; }
+.ws-table.compact th:nth-child(3), .ws-table.compact td:nth-child(3) { width: 84px; }
+.ws-table.compact th:nth-child(5), .ws-table.compact td:nth-child(5) { width: 72px; }
+.ws-dashboard .ws-head h1 { white-space: nowrap; }
+.ws-dashboard .ws-head { gap: 20px; }
+.ws-dashboard .ws-kpis { flex: 0 1 760px; min-width: 0; }
+.ws-dashboard .ws-kpis > div { min-width: 0; padding: 14px 18px; }
+/* Research snapshot as three plain rows instead of three boxed tiles. Values sit at the left so the
+   bottom-right corner, where Pip floats, holds no figures. */
+html body .app-shell .ws-research .research-highlights { grid-template-columns: 1fr; gap: 0; }
+html body .app-shell .ws-research .research-highlights article {
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "label" "value" "note";
+  gap: 2px; padding: 12px 0; border: 0; border-bottom: 1px solid var(--ws-soft-line);
+  border-radius: 0; background: transparent; box-shadow: none;
+}
+html body .app-shell .ws-research .research-highlights article:last-child { border-bottom: 0; padding-bottom: 0; }
+@media (min-width: 1101px) {
+  html body .app-shell .ws-research .research-highlights article { max-width: 64%; }
+}
+html body .app-shell .ws-research .research-highlights article:first-child { padding-top: 0; }
+html body .app-shell .ws-research .research-highlights article span { grid-area: label; font-size: 13.5px; color: var(--ws-ink); }
+html body .app-shell .ws-research .research-highlights article strong { grid-area: value; margin: 2px 0; font-size: 22px; font-weight: 500; }
+html body .app-shell .ws-research .research-highlights article strong em { font-size: 13px; }
+html body .app-shell .ws-research .research-highlights article small { grid-area: note; font-size: 12.5px; color: var(--ws-muted); }
+
+/* Live labs. */
+.ws-lab { gap: 20px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.ws-lab-input, .ws-lab-output { gap: 14px; }
+.ws-steps { display: flex; flex-wrap: wrap; gap: 6px 18px; list-style: none; margin: -2px 0 2px; padding: 0; font-size: 13.5px; color: var(--ws-muted); }
+.ws-steps li { display: inline-flex; align-items: center; gap: 8px; }
+.ws-steps li > span {
+  display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font-size: 12px; font-weight: 600;
+  border: 1.5px solid #cdbfd3; color: #8a7a90; background: #fff;
+}
+.ws-steps li[data-state="current"] { color: var(--ws-ink); font-weight: 600; }
+.ws-steps li[data-state="current"] > span { border-color: var(--ws-lav); background: var(--ws-lav); color: #fff; }
+.ws-steps li[data-state="done"] { color: var(--ws-ok); }
+.ws-steps li[data-state="done"] > span { border-color: var(--ws-ok); background: var(--ws-sage-soft); color: var(--ws-ok); }
+.ws-hint { margin: 0; padding: 10px 14px; border-radius: 10px; background: #f7f1e6; color: #6a5a4a; font-size: 13.5px !important; }
+.ws-progress { font-size: 14px; padding: 10px 14px; border-radius: 10px; }
+.ws-upload { padding: 20px 20px !important; gap: 4px 14px !important; border-radius: 12px !important; background: linear-gradient(180deg, #f6f0f8, #f1e9f4) !important; }
+.ws-upload svg { width: 26px; height: 26px; }
+.ws-upload strong { font-size: 15px; }
+.ws-upload span { font-size: 13px; }
+.ws-replace .ws-upload { padding: 10px 14px !important; background: #f7f2f8 !important; }
+.ws-replace .ws-upload strong { font-size: 14px; }
+.ws-zoom-frame, .ws-empty-frame { height: clamp(160px, 25vh, 240px); border-color: var(--ws-soft-line); background: var(--ws-paper); }
+.ws-zoom { font-size: 13px; }
+.ws-zoom .icon-button { width: 32px; height: 32px; }
+.ws-roi-view { border-color: var(--ws-soft-line); }
+.ws-roi-box > span { font-size: 12px; padding: 1px 7px; top: -21px; }
+.ws-roi-box.edge-top > span { bottom: -21px; }
+.ws-roi-box.numeric { background: #3f7a5722; }
+.ws-roi-box.written { background: #7a5a9222; }
+.ws-roi-preview { padding: 10px 12px; border-color: var(--ws-soft-line); }
+.ws-roi-preview figcaption { font-size: 13px; font-weight: 500; }
+.ws-roi-preview figcaption small { font-size: 12px; font-weight: 400; }
+.ws-roi-empty { font-size: 13px; }
+
+/* Results. */
+.ws-stamp { font-size: 13.5px !important; }
+.ws-empty-result { padding: 18px 4px 4px; border: 0; background: transparent; }
+.ws-empty-result strong { font-size: 17px; }
+.ws-empty-result > p { font-size: 14px; }
+.ws-slots { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 18px; text-align: left; }
+.ws-slot { padding: 14px 16px; border-radius: 12px; background: #f8f3f9; }
+.ws-slot.proposed { background: #f3edf6; }
+html body .app-shell .ws-slot h3 { margin: 0 0 8px; font-size: 15px; }
+.ws-slot dl { display: grid; gap: 6px; margin: 0; }
+.ws-slot dl > div { display: flex; justify-content: space-between; gap: 10px; font-size: 13.5px; }
+.ws-slot dt { color: var(--ws-muted); }
+.ws-slot dd { margin: 0; color: #b3a5b8; }
+.ws-slot small { display: block; margin-top: 10px; font-size: 12.5px; color: var(--ws-muted); }
+.ws-compare-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 0; border-radius: 12px; background: #f6f0f8; }
+.ws-compare-strip > div { padding: 12px 16px; border-left: 1px solid #e6dcea; }
+.ws-compare-strip > div:first-child { border-left: 0; }
+.ws-compare-strip dt { font-size: 12.5px; color: var(--ws-muted); }
+.ws-compare-strip dd { margin: 2px 0 0; font-size: 14.5px; font-weight: 600; }
+.ws-result-grid { gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.ws-result-foot { font-size: 13px; }
+.ws-result-foot .button, .ws-result-foot a { white-space: nowrap; flex: 0 0 auto; }
+/* The result panel takes focus when a reading arrives (for screen readers); keep the ring quiet. */
+html body .app-shell .ws-lab-output:focus-visible { outline: 2px solid #c9b8d3; outline-offset: 3px; box-shadow: none; }
+html body .app-shell .ws-lab-output:focus:not(:focus-visible) { outline: none; }
+.ws-lab-output .authenticity-notice { font-size: 13px; }
+/* Decisions: colour, symbol and words all differ. */
+.ws-decision-block { padding: 16px 18px !important; border-radius: 14px !important; border: 0 !important; border-left: 5px solid !important; gap: 14px; }
+.ws-decision-block > span {
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; font-size: 24px; color: #fff;
+}
+html body .app-shell .ws-decision-block h3 { font-size: 21px; }
+.ws-decision-block p { font-size: 13.5px !important; overflow-wrap: anywhere; }
+.ws-decision-block.accept { background: #e8f1e9 !important; border-left-color: #4d7a5e !important; }
+.ws-decision-block.accept > span { background: #4d7a5e; }
+.ws-decision-block.accept h3 { color: #2f5a3d; }
+.ws-decision-block.flag { background: #f8e9e0 !important; border-left-color: #a55f3f !important; }
+.ws-decision-block.flag > span { background: #a55f3f; }
+.ws-decision-block.flag h3 { color: #7d3f22; }
+.ws-decision-block.review { background: #efe7f4 !important; border-left-color: #6f5480 !important; }
+.ws-decision-block.review > span { background: #6f5480; }
+.ws-decision-block.review h3 { color: #4b3559; }
+
+/* Research console. */
+.ws-tabs [role="tab"] { padding: 10px 18px; font-size: 15px; }
+.matrix-key { font-size: 13px; gap: 8px 18px; }
+.decision-heatmap td[data-outcome="incorrect"] { outline: 2px dashed #a55f3fb3; outline-offset: -5px; }
+.decision-heatmap td small { display: block; }
+.ws-perf, .ws-method { display: grid; gap: 20px; }
+.ws-limits-list { font-size: 14.5px; gap: 8px; line-height: 1.55; }
+
+/* Timing chart: shared log axis, three groups. */
+.timing-chart { margin: 0; display: grid; gap: 18px; }
+.timing-axis, .timing-row { display: grid; grid-template-columns: minmax(170px, 230px) minmax(0, 1fr); gap: 16px; align-items: center; }
+.timing-axis .timing-track { height: 18px; }
+.timing-axis .timing-track span { position: absolute; transform: translateX(-50%); font-size: 12px; color: var(--ws-muted); white-space: nowrap; }
+.timing-axis .timing-track span:first-child { transform: none; }
+.timing-axis .timing-track span:last-child { transform: translateX(-100%); }
+.timing-track { position: relative; height: 26px; }
+.timing-row .timing-track {
+  background: repeating-linear-gradient(90deg, #efe7ef 0 1px, transparent 1px 25%);
+  border-radius: 4px;
+}
+.timing-track b { position: absolute; left: 0; top: 6px; height: 14px; border-radius: 0 4px 4px 0; }
+.timing-track em { position: absolute; top: 4px; margin-left: 8px; font-style: normal; font-size: 13px; font-variant-numeric: tabular-nums; color: var(--ws-ink); white-space: nowrap; }
+.timing-track em.inside { margin-left: 0; transform: translateX(calc(-100% - 8px)); color: #fff; font-weight: 600; }
+.timing-axis .timing-limit { top: 0; color: #a55f3f; font-weight: 600; }
+.timing-timeout { position: absolute; top: -3px; bottom: -3px; width: 0; border-left: 2px dashed #a55f3f99; }
+html body .app-shell .timing-group h3 { margin: 0 0 6px; font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ws-muted); }
+.timing-group { display: grid; gap: 6px; }
+.timing-group.recorded b { background: #b7a6c2; }
+.timing-group.session b { background: #4d7a5e; }
+.timing-group.historical b { background: #6f5480; }
+.timing-label-col { font-size: 14px; line-height: 1.3; }
+.timing-label-col small { display: block; font-size: 12px; color: var(--ws-muted); }
+.timing-chart figcaption { font-size: 12.5px; color: var(--ws-muted); line-height: 1.55; }
+
+/* Methodology pipeline. */
+.method-pipeline { margin: 0; display: grid; gap: 10px; }
+.method-pipeline svg { width: 100%; height: auto; max-height: 280px; }
+.pipe-node rect { fill: #fbf7f0; stroke: #e2d6e2; stroke-width: 1.5; }
+.pipe-node.baseline rect { fill: #f4f0f4; stroke: #b7a6c2; }
+.pipe-node.athn rect { fill: #efe5f4; stroke: #6f5480; }
+.pipe-node.model rect { fill: #4a3b52; stroke: #4a3b52; }
+.pipe-node.model text { fill: #fff8f2; }
+.pipe-node.eval rect { fill: #e8f1e9; stroke: #4d7a5e; }
+.pipe-title { font-family: inherit; font-size: 16px; font-weight: 600; fill: #33283a; }
+.pipe-line { font-family: inherit; font-size: 13px; fill: #5f5166; }
+.pipe-node.model .pipe-line { fill: #ddd0e4; }
+.pipe-arrow { fill: none; stroke: #8b7896; stroke-width: 2; }
+.pipe-head { fill: #8b7896; }
+.method-pipeline figcaption { font-size: 13.5px; color: var(--ws-muted); }
+.ws-sources { display: grid; gap: 12px; }
+.ws-source { padding: 12px 16px; border-radius: 12px; background: #f8f3f9; }
+.ws-source.cvl { background: #f3f1ea; }
+.ws-source.syn { background: #f4eef0; }
+.ws-source p { margin: 0 0 6px; font-size: 14.5px; }
+.ws-source ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.ws-source li { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+
+/* Explorer text the WS-01 pass left at 11–12px. */
+html body .app-shell .benchmark-page .donut-legend span { font-size: 14px; }
+html body .app-shell .benchmark-page .donut-legend small { font-size: 13px; }
+html body .app-shell .benchmark-page .chart-foot, html body .app-shell .benchmark-page .heatmap-wrap > p { font-size: 13px; }
+html body .app-shell .benchmark-page .decision-heatmap caption, html body .app-shell .benchmark-page .decision-heatmap th { font-size: 13px; }
+html body .app-shell .benchmark-page .benchmark-tables > summary, html body .app-shell .benchmark-page details > summary { font-size: 14px; padding: 10px 0; }
+html body .app-shell .benchmark-page .bar-axis span { font-size: 12.5px; }
+
+/* The sample library drawer stays exactly as approved: undo the larger footnote inside drawers. */
+.ws-drawer .ws-footnote { font-size: 11.5px; line-height: 1.5; }
+
+/* Responsive. */
+@media (max-width: 1280px) {
+  .ws-specimens { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ws-specimen-paper { height: 74px; }
+}
+@media (max-width: 1100px) {
+  /* The header stacks vertically here, so a flex-basis would set the KPI strip's height. */
+  .ws-dashboard .ws-kpis { flex: none; width: 100%; }
+  .ws-row-launch, .ws-row-activity, .ws-lab { grid-template-columns: 1fr; }
+  .ws-specimens { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  html body .app-shell .workspace-content { padding: 16px 16px 24px; }
+  html body .app-shell .ws-head h1 { font-size: 28px; }
+  .ws-panel { padding: 18px 16px; }
+  .ws-kpis > div { min-width: 0; padding: 12px 14px; }
+  .ws-kpis strong { font-size: 26px; }
+  .ws-specimens { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ws-launch .button.ghost { margin-left: 0; }
+  .ws-launch .button { flex: 1 1 100%; }
+  .ws-compare-strip { grid-template-columns: 1fr; }
+  .ws-compare-strip > div { border-left: 0; border-top: 1px solid #e6dcea; }
+  .ws-compare-strip > div:first-child { border-top: 0; }
+  .timing-axis, .timing-row { grid-template-columns: 1fr; gap: 4px; }
+  .timing-axis .timing-label-col { display: none; }
+  .ws-facts > div { grid-template-columns: 1fr; gap: 2px; }
+}
