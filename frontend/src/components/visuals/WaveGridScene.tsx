@@ -191,7 +191,7 @@ export default function WaveGridScene() {
         bottom: -shadowExtent,
       });
       key.shadow.camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
+      renderer.setSize(w, h, false);
       restart();
     }
     const sizeObserver = new ResizeObserver(resize);

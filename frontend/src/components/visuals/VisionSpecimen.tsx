@@ -32,7 +32,7 @@ export function ScaleDiagram({
       height="275"
       fontFamily="Arial, sans-serif"
       className="scale-diagram"
-      viewBox="0 0 520 275"
+      viewBox="45 0 430 275"
       role="img"
       aria-label={`Recorded image dimensions: baseline ${inputW} by ${inputH} pixels; ATHN ${outputW} by ${outputH} pixels. Scale diagram, not a processed-image preview.`}
     >
@@ -75,22 +75,22 @@ export function ScaleDiagram({
         fill="none"
         stroke={line}
       />
-      <text x="260" y="28" textAnchor="middle" fill={ink} fontSize="13">
+      <text x="260" y="28" textAnchor="middle" fill={ink} fontSize="14">
         ATHN · {outputW} × {outputH} px
       </text>
       <path
-        d={`M${originX + inputW * ratio} ${60 + inputH * ratio}l40 65h110`}
+        d={`M${originX + inputW * ratio / 2} ${60 + inputH * ratio}L260 166`}
         fill="none"
         stroke="#98bdaf"
         strokeWidth="1"
       />
-      <text x="260" y="180" textAnchor="middle" fill={inputInk} fontSize="12">
+      <text x="260" y="180" textAnchor="middle" fill={inputInk} fontSize="13">
         Baseline · {inputW} × {inputH} px
       </text>
       <text x="260" y="218" textAnchor="middle" fill={ink} fontSize="23">
         {String(proposed.preprocessing.scale)}× scale
       </text>
-      <text x="260" y="244" textAnchor="middle" fill={muted} fontSize="10">
+      <text x="260" y="244" textAnchor="middle" fill={muted} fontSize="11">
         Estimated text height{" "}
         {String(proposed.preprocessing.estimated_text_height)} px
         {targetHeight ? ` · target ${targetHeight} px` : ""}
@@ -99,7 +99,7 @@ export function ScaleDiagram({
   );
 }
 
-export function VisionSpecimen({ capture }: { capture: CaptureState }) {
+export function VisionSpecimen({ capture, active = true }: { capture: CaptureState; active?: boolean }) {
   const [view, setView] = useState<"relief" | "original" | "scale">("relief");
   const [sampleIndex, setSampleIndex] = useState(1);
   const study = sampleStudies[sampleIndex];
@@ -185,7 +185,7 @@ export function VisionSpecimen({ capture }: { capture: CaptureState }) {
           <Suspense
             fallback={<p className="study-loading">Building the pixel view…</p>}
           >
-            <PixelRelief src={record.image} />
+            {active ? <PixelRelief src={record.image} /> : <img className="study-relief-poster" src={record.image} alt="Original source crop" />}
           </Suspense>
         ) : view === "original" ? (
           <figure className="study-original">
@@ -289,9 +289,7 @@ export function VisionSpecimen({ capture }: { capture: CaptureState }) {
       </div>
       <div className="study-source">
         <p>
-          {study.synthetic ? "Synthetic" : "Genuine handwriting"} DEV example,
-          not an accuracy claim. Relief shows pixel intensity, not model
-          attention.
+          {study.synthetic ? "Synthetic" : "Genuine handwriting"} DEV example; not an accuracy claim. Relief shows pixels, not model attention.
         </p>
         <a
           href={study.responses.proposed.path}

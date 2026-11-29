@@ -93,6 +93,7 @@ html body .vision-landing.opening-underlay {
 html body .vision-landing {
   background: var(--paper);
   color: var(--ink);
+  --landing-gutter: max(6.25%, calc((100% - 1440px) / 2));
 }
 html body .vision-landing .vision-header {
   background: #faf6eef0;
@@ -117,19 +118,20 @@ html body .vision-landing .header-cta-arrow {
   color: #594563;
 }
 html body .vision-landing .purposeful-hero .hero-copy h1 {
-  font-size: clamp(44px, 4.3vw, 76px);
-  line-height: 1.1;
-  letter-spacing: -0.055em;
+  font-size: clamp(40px, 4.15vw, 72px);
+  line-height: 1.12;
+  letter-spacing: -.055em;
   color: #37303b;
+  margin: 0;
 }
 html body .vision-landing .purposeful-hero .hero-copy h1 span {
   color: #7a6a82;
 }
 html body .vision-landing .purposeful-hero .vision-description {
   font-size: 18px;
-  line-height: 1.75;
+  line-height: 1.65;
   color: #716571;
-  max-width: 470px;
+  max-width: 440px;
 }
 html body .vision-landing .purposeful-hero .vision-kicker {
   color: #7d6e7f;
@@ -158,6 +160,7 @@ html body .vision-landing .vision-text-link {
     #f6f1e8ed 70%,
     #f6f1e800 100%
   );
+  content: none;
 }
 .study-topline {
   border-color: #a294a53f;
@@ -203,7 +206,8 @@ html body .vision-landing .vision-text-link {
   font-size: 12px;
 }
 .study-result strong {
-  font-size: clamp(38px, 3vw, 50px);
+  font-size: clamp(32px, 2.5vw, 38px);
+  margin: 4px 0;
 }
 .study-result small,
 .study-source p {
@@ -307,25 +311,27 @@ html body .vision-landing .trace-stage > p {
 }
 html body .vision-landing .trace-stage {
   border-color: var(--line);
-  background: #fffdf8;
+  background: transparent;
   color: var(--ink);
 }
 html body .vision-landing .trace-stage.trace-decision {
-  background: #504558;
-  color: #faf3e6;
+  background: transparent;
+  color: var(--ink);
 }
 html body .vision-landing .trace-stage.trace-decision.flag {
-  background: #68523d;
+  background: transparent;
+  color: var(--ink);
 }
 html body .vision-landing .trace-stage.trace-decision.review {
-  background: #615269;
+  background: transparent;
+  color: var(--ink);
 }
 html body .vision-landing .trace-decision-copy p {
   font-size: 14px;
-  color: #dbcede;
+  color: #786a7b;
 }
 html body .vision-landing .trace-decision-copy h3 {
-  color: #fbf4e6;
+  color: #36523f;
 }
 html body .vision-landing .trace-reading-values strong {
   font-size: 27px;
@@ -334,8 +340,8 @@ html body .vision-landing .trace-reading-values .long-reading {
   font-size: 19px;
 }
 html body .vision-landing .trace-crop {
-  background: #f5f0e8;
-  border-color: #d9cbdc;
+  background: #fffdf77a;
+  border-color: transparent;
 }
 html body .vision-landing .trace-provenance,
 html body .vision-landing .trace-authenticity {
@@ -357,13 +363,16 @@ html body .vision-landing .spiral-lab {
   color: var(--ink);
 }
 .spiral-lab-grid {
-  gap: 5%;
-  grid-template-columns: 1.05fr 1fr;
+  gap: clamp(40px, 4.5vw, 64px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   border-color: #a18aa633;
 }
 .spiral-visual {
-  background: #e9e1f0;
-  border-radius: 3px;
+  min-height: 470px;
+  display: grid;
+  align-content: center;
+  background: radial-gradient(ellipse at center, #ded3e880, transparent 72%);
+  border-radius: 0;
   overflow: hidden;
 }
 .research-xylophone {
@@ -398,10 +407,12 @@ html body .vision-landing .spiral-lab {
   font-size: 14px;
 }
 .spiral-datasets button {
-  background: #fbf6f147;
+  background: transparent;
   border-color: #b8a1c03d;
   color: #88718e;
-  padding: 12px;
+  padding: 12px 0;
+  border: 0;
+  border-bottom: 1px solid #b8a1c04d;
 }
 .spiral-datasets button small {
   font-size: 11px;
@@ -411,9 +422,9 @@ html body .vision-landing .spiral-lab {
   font-size: 13px;
 }
 .spiral-datasets button[aria-pressed="true"] {
-  color: #5b3f6a;
-  background: #fdf8f3bf;
-  border-color: #af8fbc;
+  color: #4a3557;
+  background: transparent;
+  border-color: #80608d;
 }
 .spiral-measure-heading h3 {
   font-size: 26px;
@@ -440,8 +451,11 @@ html body .vision-landing .spiral-lab {
   font-size: 12px;
 }
 .spiral-values strong {
-  font-size: clamp(34px, 3vw, 48px);
+  font-size: clamp(36px, 3.3vw, 52px);
   color: #4b3b55;
+  font-variant-numeric: tabular-nums;
+  font-weight: 450;
+  letter-spacing: -.05em;
 }
 .spiral-values > div:last-child strong {
   color: #94719e;
@@ -497,7 +511,7 @@ html body .vision-landing .spiral-lab {
   font-size: 14px;
 }
 html body .vision-landing .closing-path a {
-  background: #fcf8f0;
+  background: transparent;
   border-color: var(--line);
   color: #5d4968;
 }
@@ -718,6 +732,7 @@ html body .app-shell .decision-title {
   html body .vision-landing .trace-reading-values .long-reading {
     font-size: 17px;
   }
+  .spiral-visual { min-height: 390px; }
   .research-xylophone {
     height: 390px;
   }
@@ -871,11 +886,13 @@ html body .app-shell .results-table :is(td, th) {
 }
 .research-domain-toggle {
   margin: 0 0 14px;
-  padding: 4px;
-  background: #ffffff50;
-  border: 1px solid #79658b30;
+  padding: 0;
+  background: transparent;
+  border: 0;
   width: fit-content;
-  border-radius: 30px;
+  border-radius: 0;
+  gap: 18px;
+  margin-bottom: 12px;
 }
 .research-domain-toggle button,
 .specimen-samples button {
@@ -890,9 +907,11 @@ html body .app-shell .results-table :is(td, th) {
   cursor: pointer;
 }
 .research-domain-toggle button[aria-pressed="true"] {
-  background: #54445f;
-  color: #fffaf2;
-  box-shadow: 0 2px 5px #54445f15;
+  background: transparent;
+  color: #4e385c;
+  box-shadow: none;
+  border-bottom: 2px solid #80608d;
+  border-radius: 0;
 }
 .spiral-datasets button[hidden] {
   display: none;

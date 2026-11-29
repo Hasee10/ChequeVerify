@@ -19,7 +19,7 @@ const decisions = {
   accept: {
     title: "Amounts agree",
     symbol: "=",
-    description: "Both recognised fields parse to the same value.",
+    description: "Both readings parse to the same value.",
   },
   flag: {
     title: "Amounts differ",
@@ -30,7 +30,7 @@ const decisions = {
     title: "Needs human review",
     symbol: "?",
     description:
-      "The written reading cannot be parsed. The comparison stays unresolved.",
+      "The written reading is unparseable. Human review is required.",
   },
 };
 
@@ -97,14 +97,11 @@ export function WorkflowSection({ capture }: { capture: CaptureState }) {
         <div>
           <p className="section-label">THE WORKFLOW / FOLLOW THE EVIDENCE</p>
           <h2 id="workflow-title">
-            From a handwritten field
-            <br />
-            <span>to a traceable result.</span>
+            From pixels <span>to a decision.</span>
           </h2>
         </div>
         <p>
-          Two selected fields. Their original pixels, unedited readings, and
-          parsed values—connected to one inspectable decision.
+          Original fields, raw readings and parsed values, kept together.
         </p>
       </div>
       <div className="trace-toolbar">
@@ -135,8 +132,8 @@ export function WorkflowSection({ capture }: { capture: CaptureState }) {
                 <span>01 / SELECT</span>
                 <ScanLine size={18} aria-hidden="true" />
               </div>
-              <h3 id="trace-input-title">Keep the pixels.</h3>
-              <p>Original regions, taken from the saved input.</p>
+              <h3 id="trace-input-title">Original image.</h3>
+              <p>Selected fields from the saved input.</p>
               <div className="trace-crop-stack">
                 <WorkflowCrop
                   key={`${selected}-numeric`}
@@ -160,8 +157,8 @@ export function WorkflowSection({ capture }: { capture: CaptureState }) {
                 <span>02 / RECOGNISE & PARSE</span>
                 <CaseSensitive size={19} aria-hidden="true" />
               </div>
-              <h3 id="trace-reading-title">Make the reading explicit.</h3>
-              <p>Raw model text stays beside the parsed value.</p>
+              <h3 id="trace-reading-title">Recognition.</h3>
+              <p>Model text beside its parsed value.</p>
               <div className="trace-readings" aria-live="polite">
                 {(["numeric", "written"] as const).map((field) => (
                   <div className={`trace-reading ${field}`} key={field}>

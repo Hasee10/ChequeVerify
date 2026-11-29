@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from "react";
+import { lazy, Suspense, useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, ArrowDownRight, ArrowUp, MoveRight } from "lucide-react";
 import type { CaptureState } from "../../hooks/useSavedCapture";
@@ -164,7 +164,17 @@ export function CerSculpture({
   );
 }
 
-export function ResearchEvidence({ capture }: { capture: CaptureState }) {
+export function ResearchEvidence({ capture, active = true }: { capture: CaptureState; active?: boolean }) {
+  const visualHost = useRef<HTMLDivElement>(null);
+  const [visualReady, setVisualReady] = useState(false);
+  useEffect(() => {
+    if (!active) { setVisualReady(false); return; }
+    const observer = new IntersectionObserver(([entry]) => {
+      if(entry.isIntersecting) { setVisualReady(true); observer.disconnect(); }
+    }, {rootMargin: "160px"});
+    if(visualHost.current) observer.observe(visualHost.current);
+    return () => observer.disconnect();
+  }, [active]);
   const [selected, setSelected] = useState<string>(researchDatasets[0].id);
   const benchmark = capture.responses.benchmark as BenchmarkResult | undefined;
   const definition = researchDatasets.find((d) => d.id === selected)!;
@@ -204,20 +214,20 @@ export function ResearchEvidence({ capture }: { capture: CaptureState }) {
       {benchmark && metrics ? (
         <>
           <div className="spiral-lab-grid">
-            <div className="spiral-visual">
+            <div className="spiral-visual" ref={visualHost}>
               <Suspense
                 fallback={
                   <div className="spiral-loading">
-                    Opening the glass xylophone…
+                    Loading the research exhibit…
                   </div>
                 }
               >
-                <ResearchSpiral
+                {visualReady && <ResearchSpiral
                   selected={researchDatasets.findIndex(
                     (d) => d.id === selected,
                   )}
                   onSelect={(index) => setSelected(researchDatasets[index].id)}
-                />
+                />}
               </Suspense>
             </div>
             <div className="spiral-readout">
@@ -338,10 +348,10 @@ export function ResearchEvidence({ capture }: { capture: CaptureState }) {
                 </div>
                 <p className="spiral-verdict">
                   {metrics.cer.proposed > metrics.cer.baseline
-                    ? "CER increased here. Scale does not improve every dataset."
+                    ? "CER increased in this dataset."
                     : synthetic
-                      ? "Synthetic gain; real handwriting performance is not established."
-                      : "Subset improvement; the overall genuine-handwriting change was not statistically significant."}
+                      ? "Gain on synthetic fields; cheque performance is not established."
+                      : "Subset improvement only; see the genuine-handwriting limitation below."}
                 </p>
               </div>
             </div>
@@ -385,8 +395,7 @@ export function ResearchEvidence({ capture }: { capture: CaptureState }) {
           </div>
           <div className="spiral-footer">
             <span>
-              Saved locked-test results · same frozen LoGo-HTR · no evaluation
-              runs here
+              Saved locked-test results · frozen LoGo-HTR
             </span>
             <Link to="/benchmarks">
               All metrics & limitations <ArrowUpRight size={15} />

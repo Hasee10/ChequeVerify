@@ -127,9 +127,9 @@ export function Introduction() {
           aria-labelledby="hero-title"
         >
           <div className="wave-visual" aria-hidden="true">
-            <Suspense fallback={null}>
+            {entered && <Suspense fallback={null}>
               <WaveGridScene />
-            </Suspense>
+            </Suspense>}
           </div>
           <div className="hero-copy">
             <p className="vision-kicker">CHEQUE AMOUNT RECOGNITION</p>
@@ -139,8 +139,7 @@ export function Introduction() {
               <span>Keep the evidence.</span>
             </h1>
             <p className="vision-description">
-              Two handwritten amounts. One visible comparison. Read the figures
-              and words, inspect the evidence, then make the final call.
+              Recognise figures and words. Compare their values, with evidence in view.
             </p>
             <div className="vision-actions">
               <Link to="/verify" className="vision-primary">
@@ -151,7 +150,7 @@ export function Introduction() {
               </a>
             </div>
           </div>
-          <VisionSpecimen capture={capture} />
+          <VisionSpecimen capture={capture} active={entered} />
         </section>
         <WorkflowSection capture={capture} />
         <section
@@ -164,8 +163,7 @@ export function Introduction() {
             <p className="vision-kicker">THE FIELD REPORT</p>
             <h2 id="notes-title">A closer look at what the model sees.</h2>
             <p>
-              Nine pages. Original inputs, real model outputs, and the research
-              behind the comparison.
+              Nine pages of original inputs, saved readings and research.
             </p>
           </div>
           <div className="book-column">
@@ -180,7 +178,7 @@ export function Introduction() {
             )}
           </div>
         </section>
-        <ResearchEvidence capture={capture} />
+        <ResearchEvidence capture={capture} active={entered} />
         <section className="landing-closing">
           <div className="closing-copy">
             <p className="vision-kicker">EXPLORE THE WORKSPACE</p>
@@ -192,9 +190,7 @@ export function Introduction() {
               <span>The reason behind it.</span>
             </h2>
             <p>
-              Follow a recorded example from its original pixels to the final
-              comparison. Inspect each field, compare both methods, or make a
-              fresh request.
+              Follow a recorded result from its source image to the comparison.
             </p>
             <Link to="/verify" className="vision-primary">
               Inspect a real result <span aria-hidden="true">↗</span>
@@ -202,24 +198,13 @@ export function Introduction() {
           </div>
           <div className="closing-path">
             <Link to="/verify">
-              <span>01 / INSPECT</span>
-              <h3>Keep the source in sight.</h3>
-              <p>
-                Original image, selected fields, and the comparison decision.
-              </p>
-              <b aria-hidden="true">↗</b>
+              <span>01</span><div><h3>Cheque verification</h3><p>Compare figures and words.</p></div><b aria-hidden="true">↗</b>
             </Link>
             <Link to="/recognize">
-              <span>02 / COMPARE</span>
-              <h3>Understand the reading.</h3>
-              <p>Baseline and ATHN results from the same input.</p>
-              <b aria-hidden="true">↗</b>
+              <span>02</span><div><h3>Amount recognition</h3><p>Inspect both recognition methods.</p></div><b aria-hidden="true">↗</b>
             </Link>
             <Link to="/benchmarks">
-              <span>03 / QUESTION</span>
-              <h3>Read beyond the numbers.</h3>
-              <p>Frozen research results, with their limits alongside them.</p>
-              <b aria-hidden="true">↗</b>
+              <span>03</span><div><h3>Research evidence</h3><p>Explore the measured results.</p></div><b aria-hidden="true">↗</b>
             </Link>
             <p>
               Agreement checks values. It does not establish cheque
@@ -245,9 +230,9 @@ export function Introduction() {
               <p>
                 Two amounts.
                 <br />
-                One inspectable comparison.
+                One visible comparison.
               </p>
-              <span>Computer vision, with the evidence in view.</span>
+              <span>Original pixels. Recorded readings.</span>
             </div>
           </div>
           <div className="footer-link-grid">

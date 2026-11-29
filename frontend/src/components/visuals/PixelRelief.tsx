@@ -16,29 +16,31 @@ export default function PixelRelief({ src }: { src: string }) {
     renderer.setPixelRatio(Math.min(devicePixelRatio, 1.25));
     renderer.setClearColor(0, 0);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = .88;
+    renderer.toneMappingExposure = .9;
     el.appendChild(renderer.domElement);
     const scene = new THREE.Scene();
     const camera = new THREE.OrthographicCamera(-5.5, 5.5, 3.3, -3.3, .1, 100);
-    camera.position.set(2.2, -5.2, 13);
-    camera.lookAt(0, 0, 0);
-    scene.add(new THREE.HemisphereLight("#fffdf3", "#b7c4b5", 1.7));
-    const key = new THREE.DirectionalLight("#fff7e8", 1.8);
-    key.position.set(-4, 2, 9); scene.add(key);
-    const fill = new THREE.DirectionalLight("#e4e1ec", .8);
-    fill.position.set(5, -3, 6); scene.add(fill);
+    // Three-quarter view: the top, front and right walls of each column show.
+    camera.position.set(2.7, -7.7, 8.3);
+    camera.lookAt(0, .2, .25);
+    // Sage ground bounce keeps shaded walls green, never black.
+    scene.add(new THREE.HemisphereLight("#fffcf2", "#93a690", 1.05));
+    const key = new THREE.DirectionalLight("#fff4e2", 2.5);
+    key.position.set(-4.5, -5, 7.5); scene.add(key);
+    const fill = new THREE.DirectionalLight("#dcd6ea", .55);
+    fill.position.set(7, 1, 3); scene.add(fill);
     const group = new THREE.Group(); group.rotation.z = -.035; scene.add(group);
-    const boardGeometry = new RoundedBoxGeometry(1, 1, .035, 1, .012);
-    const boardMaterial = new THREE.MeshStandardMaterial({color: "#f1f0e6", roughness: .87});
-    const board = new THREE.Mesh(boardGeometry, boardMaterial); board.position.z = -.024;
+    const boardGeometry = new RoundedBoxGeometry(1, 1, .05, 1, .016);
+    const boardMaterial = new THREE.MeshStandardMaterial({color: "#e4e3d2", roughness: .9});
+    const board = new THREE.Mesh(boardGeometry, boardMaterial); board.position.z = -.03;
     group.add(board);
-    const material = new THREE.MeshStandardMaterial({color: "#ffffff", roughness: .76, metalness: 0});
+    const material = new THREE.MeshStandardMaterial({color: "#ffffff", roughness: .72, metalness: 0});
     let geometry: THREE.BufferGeometry | undefined, mesh: THREE.InstancedMesh | undefined;
     // A single soft contact wash; no extra render passes or shadow maps.
     const shadowCanvas = document.createElement("canvas"); shadowCanvas.width = shadowCanvas.height = 64;
     const context = shadowCanvas.getContext("2d")!;
     const gradient = context.createRadialGradient(32, 32, 10, 32, 32, 32);
-    gradient.addColorStop(0, "rgba(48,72,52,.12)"); gradient.addColorStop(1, "rgba(48,72,52,0)");
+    gradient.addColorStop(0, "rgba(48,72,52,.16)"); gradient.addColorStop(1, "rgba(48,72,52,0)");
     context.fillStyle = gradient; context.fillRect(0, 0, 64, 64);
     const shadowTexture = new THREE.CanvasTexture(shadowCanvas);
     const shadowGeometry = new THREE.PlaneGeometry(1, 1);
@@ -61,18 +63,21 @@ export default function PixelRelief({ src }: { src: string }) {
         // silhouette is visible; dense scans reuse a 12-triangle box instead.
         geometry = samples.length <= 5000 ? new RoundedBoxGeometry(1, 1, 1, 1, .025) : new THREE.BoxGeometry(1, 1, 1);
         mesh = new THREE.InstancedMesh(geometry, material, samples.length);
-        const unit = Math.min(8.7 / canvas.width, 3.65 / canvas.height);
+        const unit = Math.min(9.2 / canvas.width, 4.6 / canvas.height);
         const paperWidth = canvas.width * unit, paperHeight = canvas.height * unit;
-        board.scale.set(paperWidth + .18, paperHeight + .18, 1);
-        shadow.scale.set(paperWidth + .9, paperHeight + .8, 1);
+        board.scale.set(paperWidth + .14, paperHeight + .14, 1);
+        shadow.scale.set(paperWidth + 1.1, paperHeight + 1, 1);
+        // Small seams separate cells where a cell spans several screen pixels.
+        const cell = unit * (samples.length <= 5000 ? .93 : .998);
         const object = new THREE.Object3D(), color = new THREE.Color();
-        const ivory = new THREE.Color("#e5e8d8"), forest = new THREE.Color("#124a31");
+        const ivory = new THREE.Color("#efecdc"), sage = new THREE.Color("#8eaa86"), forest = new THREE.Color("#0c3a26");
         samples.forEach(({x, y, ink}, index) => {
-          const height = .003 + ink * .30;
+          // Height stays linear in ink; colour runs ivory → sage → forest.
+          const height = .004 + ink * .62;
           object.position.set((x + .5 - canvas.width / 2) * unit, (canvas.height / 2 - y - .5) * unit, height / 2);
-          object.scale.set(unit * .998, unit * .998, height); object.updateMatrix();
+          object.scale.set(cell, cell, height); object.updateMatrix();
           mesh!.setMatrixAt(index, object.matrix);
-          mesh!.setColorAt(index, color.copy(ivory).lerp(forest, ink));
+          mesh!.setColorAt(index, ink < .5 ? color.copy(ivory).lerp(sage, ink * 2) : color.copy(sage).lerp(forest, ink * 2 - 1));
         });
         mesh.instanceMatrix.setUsage(THREE.StaticDrawUsage); mesh.computeBoundingSphere(); group.add(mesh);
         el.dataset.ready = "true"; el.dataset.pixels = String(samples.length);
@@ -102,7 +107,7 @@ export default function PixelRelief({ src }: { src: string }) {
     function resize() {
       const {width, height} = el.getBoundingClientRect(); if (!width || !height) return;
       renderer.setSize(width, height);
-      const halfWidth = Math.max(5.3, 2.65 * width / height);
+      const halfWidth = Math.max(5.6, 2.55 * width / height);
       camera.left = -halfWidth; camera.right = halfWidth;
       camera.top = halfWidth * height / width; camera.bottom = -camera.top;
       camera.updateProjectionMatrix(); restart();

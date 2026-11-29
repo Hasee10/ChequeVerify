@@ -853,6 +853,7 @@ input {
     linear-gradient(90deg, #000 55%, transparent),
     linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent);
   mask-composite: intersect;
+  content: none;
 }
 .vision-landing .wave-hero .hero-copy h1 {
   font-size: clamp(3rem, 4.8vw, 5.8rem);
@@ -1087,10 +1088,11 @@ input {
 }
 .vision-landing .landing-closing {
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: 10%;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(40px, 4.5vw, 64px);
   padding-block: 100px;
   background: #eef0e5;
+  padding: 72px var(--landing-gutter);
 }
 .vision-landing .landing-closing h2 {
   font-size: clamp(2.7rem, 4.2vw, 4.7rem);
@@ -1111,10 +1113,13 @@ input {
   min-width: 260px;
 }
 .closing-path > a {
-  display: block;
+  display: grid;
   position: relative;
   border-top: 1px solid #b7c4b1;
-  padding: 24px 36px 24px 0;
+  padding: 23px 0;
+  grid-template-columns: 30px minmax(0, 1fr) 24px;
+  gap: 18px;
+  align-items: center;
 }
 .closing-path a > span {
   font-size: 0.61rem;
@@ -1122,10 +1127,10 @@ input {
   color: #678262;
 }
 .closing-path h3 {
-  font-size: 1.35rem;
-  font-weight: 550;
+  font-size: clamp(23px, 1.9vw, 30px);
+  font-weight: 450;
   letter-spacing: -0.035em;
-  margin: 9px 0;
+  margin: 0 0 7px;
 }
 .closing-path a p,
 .closing-path > p {
@@ -1134,12 +1139,14 @@ input {
   color: #5a715f;
 }
 .closing-path b {
-  position: absolute;
+  position: static;
   top: 50%;
   right: 5px;
   font-size: 22px;
   font-weight: 400;
   transition: transform 0.2s;
+  transform: none;
+  justify-self: end;
 }
 .closing-path a:hover b {
   transform: translate(3px, -3px);

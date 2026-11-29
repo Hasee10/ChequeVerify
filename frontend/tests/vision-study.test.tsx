@@ -42,8 +42,8 @@ describe("CV landing studies use recorded evidence", () => {
         <WorkflowSection capture={capture} />
       </MemoryRouter>,
     );
-    expect(html).toContain("Keep the pixels.");
-    expect(html).toContain("Make the reading explicit.");
+    expect(html).toContain("Original image.");
+    expect(html).toContain("Recognition.");
     expect(html).toContain("Amounts agree");
     expect(html).toContain("1.00");
     expect(html).toContain("one");

@@ -23,6 +23,7 @@ export default function ResearchXylophone({
     try {
       renderer = new THREE.WebGLRenderer({
         antialias: true,
+        alpha: true,
         powerPreference: "low-power",
       });
     } catch {
@@ -34,18 +35,7 @@ export default function ResearchXylophone({
     renderer.toneMappingExposure = 1.2;
     el.appendChild(renderer.domElement);
     const scene = new THREE.Scene();
-    const backdrop = document.createElement("canvas");
-    backdrop.width = backdrop.height = 256;
-    const ctx = backdrop.getContext("2d")!,
-      gradient = ctx.createLinearGradient(0, 0, 256, 256);
-    gradient.addColorStop(0, "#f3eced");
-    gradient.addColorStop(0.5, "#e9e1f0");
-    gradient.addColorStop(1, "#b2a0cf");
-    ctx.fillStyle = gradient;
-    ctx.fillRect(0, 0, 256, 256);
-    const background = new THREE.CanvasTexture(backdrop);
-    background.colorSpace = THREE.SRGBColorSpace;
-    scene.background = background;
+    renderer.setClearColor(0, 0);
     const pmrem = new THREE.PMREMGenerator(renderer),
       room = new RoomEnvironment();
     const environment = pmrem.fromScene(room, 0.04);
@@ -263,7 +253,7 @@ export default function ResearchXylophone({
       geometry.dispose();
       material.dispose();
       environment.dispose();
-      background.dispose();
+
       mesh.dispose();
       renderer.dispose();
       renderer.domElement.remove();

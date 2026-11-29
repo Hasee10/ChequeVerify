@@ -44,7 +44,7 @@ def start(index, label, title, dark=False):
     image = Image.new("RGB", (1200, 1600), "#12392e" if dark else PAPER)
     draw = ImageDraw.Draw(image)
     foreground, secondary = ("#edf2e4", "#afc6a7") if dark else (INK, MUTED)
-    place(Image.open(PUBLIC / ("brand/wordmark-dark.png" if dark else "brand/wordmark.png")), (80, 45, 430, 113))
+    text(80, 60, "ChequeVerify", 34, foreground, 650)
     text(980, 67, f"{index:02d} / 09", 26, secondary)
     draw.line((80, 127, 1120, 127), fill="#688769" if dark else LINE, width=2)
     text(80, 174, label, 28, secondary, 650)
@@ -80,7 +80,7 @@ def place(source, box):
 
 # Cover: the new solid 3D identity, with generous margins and little copy.
 start(1, "THE FIELD REPORT", ["Read beyond", "the handwriting."], True)
-place(Image.open(PUBLIC / "brand/emblem-dimensional-dark.png"), (120, 440, 1080, 1320))
+place(Image.open(PUBLIC / "field-report/legacy-emblem.png"), (120, 440, 1080, 1320))
 text(80, 1340, "Original inputs. Visible reasoning.", 43, "#edf2e4", 500)
 footer("Computer Vision / Fall 2026 / Development examples + frozen research", True)
 save(1)
