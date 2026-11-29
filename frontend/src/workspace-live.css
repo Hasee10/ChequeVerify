@@ -276,29 +276,30 @@ html body .app-shell .sidebar-bottom {
 @media (max-width: 640px) {
   .dash-guide-tips { grid-template-columns: 1fr; gap: 10px; }
 }
+/* Pip floats free in the bottom-right corner: no container behind it. */
 .assistant-dock {
   display: block;
   position: fixed;
-  right: 22px;
-  bottom: 22px;
+  right: 24px;
+  bottom: 24px;
   z-index: 85;
+  pointer-events: none;
 }
 .assistant-dock > .guide-trigger {
-  border: 1px solid #d4c0df;
-  border-radius: 50%;
-  width: 62px;
-  height: 62px;
-  background: #4c3c56;
-  box-shadow: 0 5px 22px #38204035;
+  pointer-events: auto;
+  padding: 0;
+  border-radius: 28px;
   justify-content: center;
+  cursor: pointer;
+  transition: transform .25s cubic-bezier(.16, 1, .3, 1);
 }
+.assistant-dock > .guide-trigger:hover { transform: translateY(-2px); }
+.assistant-dock > .guide-trigger:focus-visible { outline: 2px solid #7d5f8c; outline-offset: 2px; }
 .assistant-dock .guide-trigger > span:not(.guide-character) {
   display: none;
 }
-.assistant-dock .guide-character {
-  width: 58px;
-  height: 65px;
-}
+/* Room below the last content so it can always scroll clear of Pip. */
+.app-shell .workspace { padding-bottom: 120px; }
 html body .app-shell .polish-card {
   border-radius: 13px;
   border-color: #ded3e3;
@@ -1808,22 +1809,22 @@ html body .app-shell .dash-launch .button {
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 640px) {
   .assistant-dock {
-    right: 16px;
-    bottom: 16px;
+    right: 12px;
+    bottom: 12px;
   }
   .assistant-dock .guide-panel {
     left: auto;
-    right: 16px;
-    bottom: 90px;
+    right: 12px;
+    bottom: 120px;
   }
 }
 
 /* A real ceramic 3D character, presented without a flat circular badge. */
 .assistant-dock > .guide-trigger {
-  width: 80px;
-  height: 88px;
+  width: 112px;
+  height: 132px;
   background: transparent;
   border: 0;
   border-radius: 0;
@@ -1832,10 +1833,14 @@ html body .app-shell .dash-launch .button {
 }
 .assistant-dock .guide-character {
   display: block;
-  width: 80px;
-  height: 88px;
+  width: 112px;
+  height: 132px;
   flex: none;
-  filter: drop-shadow(0 5px 6px #50356518);
+  filter: drop-shadow(0 8px 10px #2f463a1c);
+}
+@media (max-width: 640px) {
+  .assistant-dock > .guide-trigger,
+  .assistant-dock .guide-character { width: 82px; height: 98px; }
 }
 .guide-model {
   display: block;
@@ -1859,11 +1864,27 @@ html body .app-shell .dash-launch .button {
 .guide-model[data-ready="true"] .guide-model-fallback {
   display: none;
 }
+/* The guidance bubble rises from Pip, with a small tail pointing at it. */
 .assistant-dock .guide-panel {
-  bottom: 124px;
+  pointer-events: auto;
+  right: 24px;
+  bottom: 170px;
+  width: 340px;
+  overflow: visible;
 }
-@media (max-width: 900px) {
-  .assistant-dock .guide-panel {
-    bottom: 118px;
-  }
+.assistant-dock .guide-panel > header { border-radius: 18px 18px 0 0; }
+.assistant-dock .guide-panel::after {
+  content: "";
+  position: absolute;
+  right: 48px;
+  bottom: -9px;
+  width: 16px;
+  height: 16px;
+  background: #fffbf5;
+  border-right: 1px solid #d7c8e1;
+  border-bottom: 1px solid #d7c8e1;
+  transform: rotate(45deg);
+}
+@media (max-width: 640px) {
+  .assistant-dock .guide-panel::after { right: 30px; }
 }

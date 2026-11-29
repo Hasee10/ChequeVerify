@@ -4,14 +4,26 @@ import { Link, useLocation } from "react-router-dom";
 import { useSessionRuns } from "../../lib/sessionRuns";
 
 const Character3D = lazy(() => import("./GuideCharacter3D"));
-export function GuideCharacter() {
+export function GuideCharacter({ greet = 0 }: { greet?: number }) {
   return (
     <span className="guide-character" aria-hidden="true">
       <Suspense fallback={<span className="guide-model-fallback">✦</span>}>
-        <Character3D />
+        <Character3D greet={greet} />
       </Suspense>
     </span>
   );
+}
+// What Pip says first on each workspace page (local text only).
+export function guideIntro(pathname: string) {
+  if (pathname === "/")
+    return "Hi, I'm Pip. This page follows one crop from its pixels to a decision. Ask me about ATHN, the three recorded cases, or what agreement does and does not prove.";
+  if (pathname === "/benchmarks")
+    return "Need a hand reading these results? I can explain CER, the heatmap, and the limits of the study.";
+  if (pathname === "/verify")
+    return "Add a figures crop and a words crop. I'll help you read the comparison. Remember: agreement checks values, not authenticity.";
+  if (pathname === "/recognize")
+    return "Pick a DEV sample or upload a consented field crop, then compare the baseline and ATHN on identical pixels.";
+  return "Welcome back. Start with one field in the Live lab, or compare two amounts in Cheque verification. I can explain any result.";
 }
 // Pip's short, local guidance for the dashboard. Frontend only: no model,
 // chat service or backend call is involved.
@@ -91,6 +103,13 @@ export function WorkspaceAssistant() {
   useEffect(() => {
     if (open) input.current?.focus();
   }, [open]);
+  // Pip waves when it first appears and again on each workspace page change.
+  const [greet, setGreet] = useState(0), seenPath = useRef(location.pathname);
+  useEffect(() => {
+    if (seenPath.current === location.pathname) return;
+    seenPath.current = location.pathname;
+    setGreet((g) => g + 1);
+  }, [location.pathname]);
   useEffect(() => {
     log.current?.scrollTo({ top: log.current.scrollHeight });
   }, [messages]);
@@ -117,7 +136,7 @@ export function WorkspaceAssistant() {
         aria-expanded={open}
         aria-controls={panelId}
       >
-        <GuideCharacter />
+        <GuideCharacter greet={greet} />
         <span>
           <strong>Pip, your field guide</strong>
           <small>A little help, closer to the evidence.</small>
@@ -137,7 +156,7 @@ export function WorkspaceAssistant() {
           <header>
             <div>
               <strong>Pip / Field guide</strong>
-              <small>Local help · Groq connection later</small>
+              <small>Local guidance · no AI service involved</small>
             </div>
             <button onClick={close} aria-label="Close field guide panel">
               <X size={18} />
@@ -150,9 +169,7 @@ export function WorkspaceAssistant() {
             aria-live="polite"
           >
             <p className="guide-bubble">
-              {location.pathname === "/benchmarks"
-                ? "Need a hand reading these results? I can explain CER, the heatmap, and the limits of the study."
-                : "Let's follow the evidence. I can help you run a field, compare methods, or understand an unresolved amount."}{" "}
+              {guideIntro(location.pathname)}{" "}
               {runs.length
                 ? `${runs.length} live requests recorded in this tab.`
                 : "Your live session is ready to start."}

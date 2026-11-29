@@ -7,6 +7,7 @@ import { WorkflowSection } from "../components/visuals/LandingStudy";
 import { VisionSpecimen } from "../components/visuals/VisionSpecimen";
 import { ResearchEvidence } from "../components/visuals/ResearchEvidence";
 import { useSavedCapture } from "../hooks/useSavedCapture";
+import { WorkspaceAssistant } from "../components/ui/WorkspaceAssistant";
 const WaveGridScene = lazy(() => import("../components/visuals/WaveGridScene"));
 const ResearchBook = lazy(() => import("../components/visuals/ResearchBook"));
 export function Introduction() {
@@ -308,6 +309,13 @@ export function Introduction() {
           </div>
         </footer>
       </main>
+      {/* Pip, the same field guide as in the workspace; shown once the
+          opening has finished so it never covers the introduction. */}
+      {entered && (
+        <div className="assistant-dock landing-assistant">
+          <WorkspaceAssistant />
+        </div>
+      )}
     </>
   );
 }
