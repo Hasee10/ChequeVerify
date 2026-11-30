@@ -7,11 +7,11 @@ A cheque states its amount twice, in figures and in words. Verification reads bo
 
 ## verify.input-modes | Three ways to provide the input
 sources: FE_LAB § label: "Full cheque"; FE_LAB § label: "Two field crops"; FE_LAB § label: "Sample library"; API § Send exactly one of two input forms
-Full cheque: upload one cheque image and draw a box around each amount field. Two field crops: upload a separate image for the figures and for the words. Sample library: choose one of the recorded constructed sheets and send it with its saved boxes. All three call the same verification endpoint; the full-cheque mode sends the image with your two boxes, and the crops mode sends the two images.
+Full cheque: upload one cheque image; a box is suggested around each amount field, and you check, adjust or redraw both. Two field crops: upload a separate image for the figures and for the words. Sample library: choose one of the recorded constructed sheets and send it with its saved boxes. All three call the same verification endpoint; the full-cheque mode sends the image with your two boxes, and the crops mode sends the two images.
 
 ## verify.steps | The steps and when Compare is enabled
 sources: FE_LAB § Verification steps; FE_LAB § Draw both boxes: the amount in figures and the amount in words.
-The step tracker shows the progression: upload a cheque, draw both fields, compare amounts. Compare amounts stays disabled until the inputs are valid and the backend and model are ready; the message under the controls says what is still missing, such as an image, a box, or a box that is too small.
+The step tracker shows the progression: upload a cheque, draw both fields (boxes placed by the suggestion count), compare amounts. Compare amounts stays disabled until the inputs are valid and the backend and model are ready; the message under the controls says what is still missing, such as an image, a box, or a box that is too small.
 
 ## verify.decisions | The three decisions
 sources: API § | `accept` | both values parse and are equal |; API § | `flag` | both values parse and differ |; API § | `review` | either value is `null`

@@ -1,0 +1,14 @@
+{
+ "measured_at": "2026-12-01",
+ "where": "built-in Chrome pane on https://cheque-verify-beta.vercel.app/recognize, fetch() to the Azure backend; from the development laptop over a home connection to indiasouthcentral",
+ "input": "synthetic 260x90 PNG drawn in a canvas with the digits 4725 (fresh upload, not a stored sample); read as 4725 in every run",
+ "first_connection_ms": {"tcp_connect": 223, "of_which_tls": 114, "time_to_first_byte": 110, "total": 393},
+ "warm_health_round_trip_ms": {"median": 116, "min": 114, "max": 128, "ttfb": 112},
+ "before_fix": {"note": "global rate-limit zone without nodelay paced model calls to one per second",
+                "recognize_ms": [{"browser": 406, "server": 252}, {"browser": 993, "server": 276}, {"browser": 973, "server": 247}, {"browser": 995, "server": 244}]},
+ "after_fix": {"note": "nodelay on the global zone; per-address and global limits still enforced",
+               "recognize_ms": [{"mode": "baseline", "browser": 588, "server": 242}, {"mode": "proposed", "browser": 364, "server": 243},
+                                {"mode": "baseline", "browser": 362, "server": 243}, {"mode": "proposed", "browser": 366, "server": 243},
+                                {"mode": "baseline", "browser": 363, "server": 241}, {"mode": "proposed", "browser": 363, "server": 243}],
+               "warm_overhead_ms": "about 120 (one round trip); first request about 345 (new connection)"}
+}

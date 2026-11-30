@@ -1,0 +1,17 @@
+{
+ "machine": "Azure Standard_D2as_v4 (2 vCPU AMD, 8 GiB, not burstable), indiasouthcentral, Ubuntu 24.04.5 LTS x86-64, Python 3.11.18 (deadsnakes)",
+ "measured_at": "2026-11-30 (UTC)",
+ "deployed_commit": "f96c647c81d79b6216fa0fe963cc81d28dec45fe",
+ "setup_env": "SETUP COMPLETE: guard all 1174 frozen files match; upstream 9eaea5fe unmodified; checkpoint sha256 25db3a51...c432; backend tests 20 passed + 7 passed",
+ "runtime_packages": "44, identical to requirements-runtime.txt (pip check clean)",
+ "measure_load": {"import_s": 0.14, "engine_load_s": 2.42, "model_load_s_reported": 1.49, "peak_rss_mb": 435},
+ "cold_start_seconds_until_model_loaded_over_https": {"service_restart": 6.9, "after_vm_reboot_from_reboot_command": 27, "note": "measured from the laptop; includes polling over the network"},
+ "memory": {"after_load_mb": 372, "systemd_memory_peak_after_benchmark_mb": 934},
+ "disk": {"runtime_dir": "1.2 GB", "root_fs_used": "5.6 GB of 30 GB"},
+ "laptop_to_azure_health_round_trip_ms_median": 404.3,
+ "round_trip_note": "each bench.py request opens a new TCP and TLS connection, so this includes handshakes; browsers reuse connections",
+ "prices_2026_11_30": {"source": "prices.azure.com retail API, indiasouthcentral, pay-as-you-go",
+                       "vm_D2as_v4_linux_usd_per_hour": 0.0909, "vm_usd_per_730h_month": 66.36,
+                       "standard_ssd_E4_32GiB_usd_per_month": 2.64, "standard_static_public_ip_usd_per_hour": 0.005,
+                       "running_total_usd_per_month": 72.65, "deallocated_usd_per_month": 6.29}
+}

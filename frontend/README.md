@@ -8,7 +8,7 @@ authentic, and the project does not detect fraud or check signatures.
 | part | where | job |
 |---|---|---|
 | Website (`frontend/`) | Vite + React; Vercel in production | landing page; workspace with upload, box drawing, recognition, verification, dashboard and research console; Pip's chat panel |
-| CV backend (`backend/`, frozen) | FastAPI on the laptop (`127.0.0.1:8000`), optionally exposed through an ngrok HTTPS tunnel | `/health`, `/api/model-info`, `/api/recognize`, `/api/verify`, `/api/benchmark`. Runs the LoGo-HTR checkpoint and ATHN on CPU. |
+| CV backend (`backend/`, frozen) | FastAPI on an Azure VM behind nginx and HTTPS (production); `127.0.0.1:8000` on the laptop for development | `/health`, `/api/model-info`, `/api/recognize`, `/api/verify`, `/api/benchmark`. Runs the LoGo-HTR checkpoint and ATHN on CPU. |
 | Pip service (`frontend/api/pip.py`, `frontend/assistant/`) | Vercel Python function in production; `py -3.11 -m pipkb serve` locally on port 8100 | `POST /api/pip`: project-knowledge retrieval, Groq answer, validation and cited JSON. It never receives images. |
 
 ## What works
@@ -86,10 +86,10 @@ recognition on the public site needs the laptop backend reachable over HTTPS:
    header automatically when the address is an ngrok domain.
 3. Set `VITE_API_BASE_URL=https://<your-free-static-domain>` in Vercel and redeploy (it is read at build time).
 
-**Current deployment:** these steps are optional and are not set up. The public site serves the landing page
-and Pip; the workspace and the research console (which loads `/api/benchmark`) report the backend as
-unreachable there, so live recognition, verification and the benchmark are demonstrated from the laptop (`npm run dev` with the backend on `127.0.0.1:8000`). The
-full flow was tested once through a temporary ngrok address (`recordings/acceptance/`, git-ignored).
+**Current deployment (2026-12-01):** the CV backend runs on an Azure for Students VM behind nginx and HTTPS at
+`https://chequeverify-api.indiasouthcentral.cloudapp.azure.com`, and Vercel Production has
+`VITE_API_BASE_URL` set to that address. Setup, gateway rules, costs and measurements:
+[`deployment/azure/README.md`](deployment/azure/README.md). The ngrok steps above remain an emergency fallback.
 
 Image uploads go straight from the browser to the backend, never through the Pip function.
 

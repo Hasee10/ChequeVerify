@@ -20,7 +20,7 @@ This is an academic prototype for the Computer Vision course (FAST-NUCES, Fall 2
 | M9-A: backend | verified | FastAPI service in `backend/` with recognise, verify and saved-benchmark endpoints; 20 unit tests and 7 integration tests (real checkpoint) pass |
 | M10-A: backend integration and handover | verified | 16/16 live HTTP checks, also from a fresh clone (`artifacts/FINAL_BACKEND_HANDOVER/`); start with `HANDOVER.md` |
 | M9-B: frontend | verified (local) | Workspace with full-cheque upload with automatically suggested amount boxes that the user checks and adjusts, two-crop and single-field recognition (Baseline, ATHN, both), dashboard and export, research console, and Pip with cited Groq answers. See `frontend/README.md` |
-| M10-B: full application integration | verified locally | Live end-to-end runs against the real backend with fresh samples (`frontend/samples/live_results.json`); 18-item acceptance run once through a temporary tunnel. Pip `/api/pip` works on Vercel; the public site does not connect to the backend (no tunnel by decision), so live recognition is demonstrated from the laptop |
+| M10-B: full application integration | verified in production | The public site (Vercel) runs live recognition on the frozen backend deployed to an Azure VM over HTTPS; production acceptance recorded in `frontend/recordings/acceptance/` (not in Git). Deployment, costs and measurements: `frontend/deployment/azure/README.md` |
 | Report and presentation | not started | |
 
 Each milestone has its evidence in `artifacts/<milestone>/` (summary JSON, commands, logs, hashes). `PROJECT_TRACKER.md` holds the running log, and `ROADMAP.md` describes every phase, its deliverables and the rules for contributors.

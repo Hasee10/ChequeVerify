@@ -1,0 +1,37 @@
+[Unit]
+Description=ChequeVerify frozen recognition backend (FastAPI, LoGo-HTR on CPU)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=chequeverify
+Group=chequeverify
+WorkingDirectory=/opt/chequeverify/runtime
+# The only backend setting changed for deployment (CLAUDE.md): the allowed browser origin.
+Environment=CV_CORS_ORIGINS=__ORIGIN__
+Environment=PYTHONUNBUFFERED=1
+# Writable scratch for library caches (the home directory is hidden by ProtectHome).
+Environment=HOME=/tmp
+ExecStart=/opt/chequeverify/runtime/.venv/bin/python -X utf8 -m uvicorn backend.app:app --host 127.0.0.1 --port 8000 --workers 1 --no-server-header
+Restart=on-failure
+RestartSec=5
+TimeoutStartSec=180
+
+# Hardening: read-only code and model, no privilege escalation, private /tmp.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+ReadOnlyPaths=/opt/chequeverify/runtime
+# Peak measured on the laptop was 876 MB; this cap leaves room and protects nginx and sshd.
+MemoryMax=3G
+
+[Install]
+WantedBy=multi-user.target
