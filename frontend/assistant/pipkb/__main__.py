@@ -20,6 +20,10 @@ def generated() -> dict:
 
 def main(argv: list[str]) -> int:
     command = argv[1] if len(argv) > 1 else "check"
+    if command == "eval-answers":
+        from .evaluate_answers import main as run_answers
+        run_answers(argv[2] if len(argv) > 2 else "dev", "--final" in argv)
+        return 0
     if command == "serve":
         from .serve import run
         run()

@@ -3,7 +3,7 @@
   "functions": {
     "api/pip.py": {
       "includeFiles": "assistant/{pipkb,knowledge,facts,actions}/**",
-      "maxDuration": 30
+      "maxDuration": 25
     }
   },
   "rewrites": [

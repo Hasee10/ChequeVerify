@@ -1,6 +1,12 @@
 # PIP-00: Pip as a grounded ChequeVerify copilot
 
-Status: **proposal for review** (29 Nov 2026). Nothing here is implemented. No dependency is installed, no Groq call exists, and no frontend, backend, checkpoint, ATHN or research file was changed for this milestone.
+Status (30 Nov 2026): **implemented** as described, with these differences:
+- The service runs as a Vercel Python function (`frontend/api/pip.py`) rather than only a local service.
+- Retrieval is BM25; embeddings remain optional (PIP-02 report).
+- Exact research values are rendered from the facts registry, not written by the model.
+
+The current state is documented in `frontend/assistant/README.md` and `frontend/README.md`. The text below is
+the original plan of 29 Nov 2026.
 
 Pip today is a 3D character with fixed local guidance. This plan turns it into an assistant that answers questions about the application, the method, the frozen results and the user's own current session, and that names its source for every project-specific claim. It is not a general chatbot. When the evidence is missing, Pip says so.
 

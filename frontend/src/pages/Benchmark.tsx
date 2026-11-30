@@ -392,13 +392,13 @@ export function Benchmark() {
         </div>
         <div className="ws-head-meta">
           <span className="capture-chip">{live ? "Live API · saved metrics file" : "Saved API capture"}</span>
-          <button className="button ghost" disabled={busy} onClick={() => void refresh()}>
+          <button className="button ghost" data-pip-target="benchmarks.refresh" disabled={busy} onClick={() => void refresh()}>
             <RefreshCw size={14} aria-hidden="true" /> {busy ? "Reading metrics…" : "Refresh from backend"}
           </button>
         </div>
       </header>
       {error && <div className="error-list" role="alert">{error} The earlier capture remains shown.</div>}
-      <div className="ws-tabs" role="tablist" aria-label="Research console">
+      <div className="ws-tabs" role="tablist" aria-label="Research console" data-pip-target="benchmarks.tabs">
         {tabs.map((t) => (
           <button key={t.id} role="tab" id={`tab-${t.id}`} aria-selected={tab === t.id} aria-controls={`panel-${t.id}`} onClick={() => setTab(t.id)}>
             {t.label}

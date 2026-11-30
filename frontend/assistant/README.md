@@ -1,9 +1,13 @@
-# Pip assistant: knowledge foundation (PIP-01)
+# Pip assistant: knowledge, retrieval and cited answers
 
-Server-side material for Pip, the workspace guide. Nothing here is bundled into the browser app. The
-Vite dev server refuses to serve this folder (`server.fs.deny` in `frontend/vite.config.ts`). There is
-no model call, no Groq connection, no embedding and no chat UI yet; see `../docs/PIP_ARCHITECTURE.md`
-for the plan.
+Server-side code and data for Pip, the workspace guide. It provides:
+- the knowledge base (PIP-01);
+- BM25 retrieval (PIP-02);
+- cited Groq answers through `POST /api/pip`, with validation, a local fallback, workspace context,
+  follow-up history and clickable guidance actions.
+
+Nothing here is bundled into the browser app, and the Vite dev server refuses to serve this folder. The
+original plan is in `../docs/PIP_ARCHITECTURE.md`.
 
 ## Layout
 | path | what | edited by |

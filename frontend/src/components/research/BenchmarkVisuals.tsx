@@ -204,6 +204,7 @@ export function BenchmarkVisuals({ data }: { data: BenchmarkResult }) {
       <aside
         className="compact-research-limits"
         aria-label="Research limitations"
+        data-pip-target="benchmarks.limitations"
       >
         <strong>Read the limits with the results.</strong>
         <ul>

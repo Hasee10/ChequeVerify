@@ -1,9 +1,9 @@
 # Field selection and cropping
 category: fields
 
-## fields.no-detection | You select the fields; nothing is detected automatically
-sources: API § The server does not detect fields itself.; FE_LAB § No automatic field detection.
-Neither the backend nor the workspace finds the amount fields on a cheque. In full-cheque mode you draw one box around the amount in figures and one around the amount in words. Pip cannot locate them for you either.
+## fields.no-detection | The workspace suggests the boxes; you check them
+sources: API § The server does not detect fields itself.; FE_LAB § Both boxes are suggested from the layout and the ink; FE_ROI § Suggest boxes
+The recognition model and the backend do not find the amount fields. In full-cheque mode the workspace suggests both boxes when the image loads, and again when you press Suggest boxes. The suggestion runs in the browser from where cheque layouts usually put the amount fields and from the ink on the image; it is not the recognition model and not a learned detector. It is often wrong on unfamiliar layouts: on held-out synthetic cheques both boxes were usable about six times in ten, and it has not been measured on real cheques. Always check and adjust both boxes before pressing Compare; nothing runs until you do. Pip cannot see the image and cannot place the boxes.
 
 ## fields.drawing | Drawing and adjusting the boxes
 sources: FE_ROI § drag to draw the; FE_ROI § Shift and arrows resize it.; FE_ROI § Redraw

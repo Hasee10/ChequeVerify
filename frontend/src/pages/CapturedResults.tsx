@@ -47,7 +47,7 @@ export function CapturedResults({
           </p>
           <h1>{kind === "verification" ? "Cheque verification" : "Amount recognition"}</h1>
         </div>
-        <div className="workspace-view-tabs" role="group" aria-label="Workspace view">
+        <div className="workspace-view-tabs" role="group" aria-label="Workspace view" data-pip-target="lab.view-tabs">
           <button aria-pressed={view === "live"} onClick={() => setView("live")}>
             Live lab
           </button>

@@ -15,6 +15,7 @@ import { Brand } from "../ui/Brand";
 import { WorkspaceAssistant } from "../ui/WorkspaceAssistant";
 import { useModelStatus } from "../../hooks/useModelStatus";
 import { useSavedCapture } from "../../hooks/useSavedCapture";
+import { publishStatus } from "../../lib/pipContext";
 export const navigation = [
   { to: "/dashboard", label: "Dashboard", icon: Activity },
   { to: "/verify", label: "Cheque verification", icon: Scan },
@@ -68,6 +69,8 @@ export function AppLayout() {
   useEffect(() => {
     document.title = `${title} | ChequeVerify`;
   }, [title]);
+  // Pip reads the same two indicators the header shows.
+  useEffect(() => publishStatus(backendState, modelState), [backendState, modelState]);
   return (
     <div className={`app-shell${collapsed ? " sidebar-collapsed" : ""}`}>
       <a className="skip-link" href="#main-content">
@@ -80,6 +83,7 @@ export function AppLayout() {
           </Link>
           <button
             className="sidebar-collapse"
+            data-pip-target="nav.sidebar-toggle"
             onClick={() => {
               setCollapsed(!collapsed);
               try {
@@ -136,6 +140,7 @@ export function AppLayout() {
             </span>
             <button
               className="header-recheck"
+              data-pip-target="header.recheck"
               onClick={() => void status.refresh()}
               disabled={status.loading}
               aria-label="Check the backend connection again"
@@ -147,6 +152,7 @@ export function AppLayout() {
           <button
             ref={toggle}
             className="mobile-toggle"
+            data-pip-target="nav.mobile-menu"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? "Close navigation" : "Open navigation"}

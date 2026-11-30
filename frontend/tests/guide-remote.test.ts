@@ -21,7 +21,12 @@ describe("Pip's remote guide", () => {
       return new Response(JSON.stringify(reply), { status: 200 });
     }) as typeof fetch);
     const r = await guide.ask("What was the CER?", { pathname: "/benchmarks" });
-    expect(sent).toEqual({ question: "What was the CER?", context: { route: "/benchmarks" } });
+    const body = sent as { question: string; context: { route: string; resultShared: boolean }; history: unknown[]; allow_external: boolean };
+    expect(body.question).toBe("What was the CER?");
+    expect(body.context.route).toBe("/benchmarks");
+    expect(body.context.resultShared).toBe(false);
+    expect(body.history).toEqual([]);
+    expect(body.allow_external).toBe(true);
     expect(r.source).toBe("server");
     expect(r.mode).toBe("groq");
     expect(r.facts?.[0].value).toBe(1.0135);

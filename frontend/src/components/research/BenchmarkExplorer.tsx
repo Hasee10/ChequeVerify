@@ -197,6 +197,7 @@ export function RecognitionExplorer({ data }: { data: BenchmarkResult }) {
               Measure
               <select
                 aria-label="Chart measure"
+                data-pip-target="benchmarks.measure"
                 value={metric}
                 onChange={(e) => setMetric(e.target.value as typeof metric)}
               >
@@ -209,6 +210,7 @@ export function RecognitionExplorer({ data }: { data: BenchmarkResult }) {
               Subset source
               <select
                 aria-label="Chart subset source"
+                data-pip-target="benchmarks.subset-source"
                 value={domain}
                 onChange={(e) => {
                   setDomain(e.target.value);
@@ -356,6 +358,7 @@ export function DecisionExplorer({ data }: { data: BenchmarkResult }) {
               Pair source
               <select
                 aria-label="Pair source"
+                data-pip-target="benchmarks.pair-source"
                 value={cohort}
                 onChange={(e) => setCohort(e.target.value)}
               >
@@ -365,7 +368,7 @@ export function DecisionExplorer({ data }: { data: BenchmarkResult }) {
                 <option value="syn_all_SYNTHETIC">All synthetic pairs</option>
               </select>
             </label>
-            <div className="segmented" role="group" aria-label="Pair method">
+            <div className="segmented" role="group" aria-label="Pair method" data-pip-target="benchmarks.pair-method">
               {(["baseline", "proposed"] as const).map((m) => (
                 <button
                   key={m}
@@ -391,7 +394,7 @@ export function DecisionExplorer({ data }: { data: BenchmarkResult }) {
             <h3>Outcome matrix</h3>
             <ConfusionHeatmap metrics={pair} />
             {/* Colour = kind of outcome; depth = how many pairs. */}
-            <ul className="matrix-key" aria-label="Outcome matrix colour key">
+            <ul className="matrix-key" aria-label="Outcome matrix colour key" data-pip-target="benchmarks.matrix-key">
               <li><i className="correct" /> Correct automatic decision</li>
               <li><i className="incorrect" /> Incorrect automatic decision (dashed border)</li>
               <li><i className="review" /> Sent to human review</li>

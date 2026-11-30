@@ -4,8 +4,11 @@
  *   locally). The server retrieves project evidence, asks Groq with a key only the server holds,
  *   validates the answer and returns it with its sources. No key is ever placed in frontend code,
  *   VITE_* variables or Git.
- * - localGuide is fixed keyword text, used whenever the endpoint is unavailable.
+ * - localGuide is fixed keyword text, used whenever the endpoint is unavailable or the user chose
+ *   local guidance only.
  */
+import { buildPipContext } from "./pipContext";
+import { validateAction, type PipAction } from "./pipActions";
 export interface GuideSource { ref: string; entry: string; title: string; path: string; section: string }
 export interface GuideFact {
   ref: string;
@@ -27,13 +30,30 @@ export interface GuideReply {
   facts?: GuideFact[];
   route?: string;
   disposition?: string;
+  /** Validated against the allowlist; each runs only when the user clicks it. */
+  actions?: PipAction[];
+  /** Why the server answered without the AI model, if it did. */
+  fallbackReason?: string | null;
+}
+export interface GuideTurn { role: "user" | "pip"; text: string }
+export interface GuideAskContext {
+  pathname: string;
+  /** Earlier turns (sent as data for follow-ups; bounded and trimmed here). */
+  history?: GuideTurn[];
+  /** The user pressed "Share this result": send its decision and reason codes. */
+  shareResult?: boolean;
+  /** false = the user chose local guidance only; nothing is sent to the AI service. */
+  allowExternal?: boolean;
 }
 export interface GuideService {
   id: string;
   /** Shown next to every reply so its origin is never ambiguous. */
   label: string;
-  ask(question: string, context: { pathname: string }): Promise<GuideReply>;
+  ask(question: string, context: GuideAskContext): Promise<GuideReply>;
 }
+/** The browser waits at most this long; the server's own budget (18 s) and Vercel's limit (25 s) sit inside it. */
+export const GUIDE_TIMEOUT_MS = 24000;
+const MAX_TURNS = 6, MAX_TURN_CHARS = 400;
 
 /** What Pip says first on each page (local text only). */
 export function guideIntro(pathname: string) {
@@ -84,7 +104,7 @@ export function factProvenance(kind: GuideFact["kind"]) {
   }[kind];
 }
 
-export function createRemoteGuide(endpoint = "/api/pip", fetcher: typeof fetch = fetch, timeoutMs = 25000): GuideService {
+export function createRemoteGuide(endpoint = "/api/pip", fetcher: typeof fetch = fetch, timeoutMs = GUIDE_TIMEOUT_MS): GuideService {
   return {
     id: "remote",
     label: "Cited answers",
@@ -95,7 +115,12 @@ export function createRemoteGuide(endpoint = "/api/pip", fetcher: typeof fetch =
         const response = await fetcher(endpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ question, context: { route: context.pathname } }),
+          body: JSON.stringify({
+            question,
+            context: buildPipContext(context.pathname, Boolean(context.shareResult)),
+            history: (context.history ?? []).slice(-MAX_TURNS).map((h) => ({ role: h.role, text: h.text.slice(0, MAX_TURN_CHARS) })),
+            allow_external: context.allowExternal !== false,
+          }),
           signal: controller.signal,
         });
         const body = await response.json();
@@ -109,6 +134,8 @@ export function createRemoteGuide(endpoint = "/api/pip", fetcher: typeof fetch =
           facts: Array.isArray(body.facts) ? body.facts : [],
           route: body.route,
           disposition: body.disposition,
+          actions: (Array.isArray(body.actions) ? body.actions : []).map(validateAction).filter((a: PipAction | null): a is PipAction => a !== null),
+          fallbackReason: body.validation?.fallback_reason ?? null,
         };
       } catch {
         const local = await localGuide.ask(question, context);

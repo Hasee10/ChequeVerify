@@ -75,10 +75,19 @@ function backendError(v: unknown): BackendError | null {
     ? (e as unknown as BackendError)
     : null;
 }
+/** ngrok's free tunnels answer browser requests with an HTML warning page unless this header is present. */
+export function tunnelHeaders(baseUrl: string): Record<string, string> {
+  try {
+    return /(^|\.)ngrok(-free)?\.(app|dev|io)$/.test(new URL(baseUrl).hostname) ? { "ngrok-skip-browser-warning": "true" } : {};
+  } catch {
+    return {};
+  }
+}
 export function createApiClient(
   baseUrl = API_BASE_URL,
   fetcher: typeof fetch = fetch,
 ) {
+  const extraHeaders = tunnelHeaders(baseUrl);
   async function get<T>(
     path: string,
     validate: (v: unknown) => v is T,
@@ -91,7 +100,7 @@ export function createApiClient(
       response = await fetcher(`${baseUrl.replace(/\/+$/, "")}${path}`, {
         ...init,
         signal,
-        headers: { Accept: "application/json" },
+        headers: { Accept: "application/json", ...extraHeaders },
       });
     } catch (e) {
       if (signal?.aborted || (e instanceof Error && e.name === "AbortError"))

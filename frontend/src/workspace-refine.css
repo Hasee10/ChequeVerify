@@ -301,3 +301,26 @@ html body .guide-panel .guide-facts strong { font-variant-numeric: tabular-nums;
 html body .guide-panel .guide-reply > .guide-source { margin-top: 0; }
 html body .guide-panel .guide-note { font-size: 11px; color: #8a6a4a; }
 html body .guide-panel .guide-thinking { color: #806c8c; font-style: italic; }
+
+/* Pip: consent, sharing, actions, tours and highlighted controls. Same panel palette. */
+html body .guide-panel .guide-consent, html body .guide-panel .guide-tour {
+  margin: 0 18px 10px; padding: 12px 14px; border-radius: 12px; background: #f6f0f8; font-size: 12.5px; line-height: 1.5; color: #4b3a55;
+}
+html body .guide-panel .guide-consent p { margin: 0 0 10px; }
+html body .guide-panel .guide-consent div, html body .guide-panel .guide-tour div { display: flex; flex-wrap: wrap; gap: 6px; }
+html body .guide-panel .guide-tour { display: grid; gap: 6px; border-left: 3px solid #6f5480; }
+html body .guide-panel .guide-consent button, html body .guide-panel .guide-tour button, html body .guide-panel .guide-actions button {
+  font: inherit; font-size: 12px; padding: 6px 10px; border-radius: 8px; border: 1px solid #d9cbe0; background: #fff; color: #4b3559; cursor: pointer;
+}
+html body .guide-panel .guide-consent button:first-child, html body .guide-panel .guide-tour button:first-child { background: #6f5480; color: #fff; border-color: #6f5480; }
+html body .guide-panel .guide-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+html body .guide-panel .guide-actions button:hover { background: #efe6f3; }
+html body .guide-panel .guide-privacy, html body .guide-panel .guide-share { margin: 0 18px 8px; font-size: 11.5px; color: #806c8c; }
+html body .guide-panel .guide-privacy button, html body .guide-panel .guide-share button {
+  font: inherit; font-size: 11.5px; padding: 0; border: 0; background: none; color: #6f5480; text-decoration: underline; cursor: pointer;
+}
+.pip-highlight { outline: 3px solid #a88cbb !important; outline-offset: 4px; border-radius: 10px; animation: pip-pulse 1.4s ease-in-out 3; }
+@keyframes pip-pulse { 0%, 100% { outline-color: #a88cbb; } 50% { outline-color: #6f5480; } }
+@media (prefers-reduced-motion: reduce) { .pip-highlight { animation: none; } }
+
+.ws-suggest-note { margin: 6px 0 0; padding: 6px 10px; border-radius: 8px; font-size: 12.5px; background: color-mix(in srgb, var(--accent, #4f7cff) 10%, transparent); }

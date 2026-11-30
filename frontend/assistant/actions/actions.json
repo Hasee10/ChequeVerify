@@ -52,6 +52,7 @@
   {"id": "verify.upload", "route": "verify", "locator": {"text": "Upload a cheque image"}, "file": "frontend/src/components/results/LiveLab.tsx", "sensitive": "upload", "purpose": "Where to choose a cheque image; Pip never uploads"},
   {"id": "verify.box-toggle", "route": "verify", "locator": {"aria-label": "Box to draw"}, "file": "frontend/src/components/results/ChequeRoiEditor.tsx", "purpose": "Choose the figures or words box"},
   {"id": "verify.zoom", "route": "verify", "locator": {"aria-label": "Zoom in"}, "file": "frontend/src/components/results/ChequeRoiEditor.tsx", "purpose": "Zoom to place small boxes"},
+  {"id": "verify.suggest", "route": "verify", "locator": {"text": "Suggest boxes"}, "file": "frontend/src/components/results/ChequeRoiEditor.tsx", "purpose": "Suggest both boxes again from the layout and the ink"},
   {"id": "verify.sample", "route": "verify", "locator": {"aria-label": "Verification sample"}, "file": "frontend/src/components/results/LiveLab.tsx", "purpose": "Choose a recorded sheet"},
   {"id": "verify.run", "route": "verify", "locator": {"text": "Compare amounts"}, "file": "frontend/src/components/results/LiveLab.tsx", "sensitive": "run_inference", "purpose": "Where to start a comparison; Pip never starts it"},
   {"id": "recognize.sample", "route": "recognize", "locator": {"aria-label": "Development sample"}, "file": "frontend/src/components/results/LiveLab.tsx", "purpose": "Choose a development sample"},

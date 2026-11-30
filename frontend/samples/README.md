@@ -40,7 +40,7 @@ expected values next to them.
 |---|---|---|
 | `cvl-strings-eval.zip`, `cvl-strings-train.zip` | CVL Digit Strings: 6,698 + 1,262 PNGs of handwritten digit strings. The ground truth is the first filename field. | CC-BY-NC-4.0 (Zenodo 1492173): non-commercial use only |
 | `test-00000-of-00001.parquet` | GNHK test set: 172 full handwritten pages with word polygons and text | GNHK is CC-BY-4.0; this parquet copy's publisher is not documented in the file |
-| `train-00000-of-00001.parquet` | A mixed document question-answering set (3,500 rows). About 1,370 rows are synthetic bank-template cheques; the rest are unrelated documents. | Not documented in the file |
+| `train-00000-of-00001.parquet` | `arunchincheti/cheques_data`, train split (Hugging Face, revision `cd99026`): a mixed document question-answering set (3,500 rows). About 1,370 rows are synthetic bank-template cheques; the rest are unrelated documents. | Apache-2.0 (declared on the dataset card) |
 
 The project's own GNHK archive was already cached at `data/public/gnhk/cache/test_data.zip`
 (286 MB), so nothing was downloaded.
@@ -52,10 +52,14 @@ The project's own GNHK archive was already cached at `data/public/gnhk/cache/tes
 - **GNHK:** A. W. C. Lee, J. Chung, M. Lee, *GNHK: A Dataset for English Handwriting in the Wild*, ICDAR 2021.
   **CC-BY-4.0.** Files: `genuine_handwriting/`, `handwritten_words/`, `handwritten_digits/GNHK_*`, the genuine
   pairs and `difficult/full_page_as_one_field.jpg`.
-- **Synthetic cheques:** font-rendered bank templates from the mixed train parquet. Its licence is not stated
-  in the file. The same templates appear in the Hugging Face set `arunchincheti/cheques_data`, which declares
-  Apache-2.0, but this file's provenance is unconfirmed. Files: `synthetic_cheques/`, `numeric_amount_crops/`,
-  `written_amount_crops/`, `SYNPAIR_*` and two of the `difficult/` files.
+- **Synthetic cheques:** Hugging Face dataset `arunchincheti/cheques_data`, train split, revision
+  `cd9902644033cc2114a240743d94309e5ac26bd2`. **Apache-2.0** (declared on the dataset card); redistribution is
+  permitted with attribution. Provenance was verified on 30 Nov 2026: the local file's SHA-256
+  (`f7ca07a8408f1da5b888630687ad8b40c0f9711ac6b026bef31082a41885ef36`) and size (459,659,252 bytes) equal the
+  Hub's `data/train-00000-of-00001.parquet`, the same dataset and revision as our frozen synthetic benchmark.
+  The card does not document how the cheque templates were made. The names and account numbers on the images
+  are fictional. Files: `synthetic_cheques/`, `numeric_amount_crops/`, `written_amount_crops/`, `SYNPAIR_*` and
+  two of the `difficult/` files.
 
 These samples are for this course project's demonstration only.
 

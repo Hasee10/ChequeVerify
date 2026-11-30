@@ -7,7 +7,7 @@
   "computed": "5e0b94b66e79e0fe8278aca7a6802a8fc10f82f21f470f6ef1b301bfee728c4c",
   "verified": true
  },
- "knowledge_entries_sha256": "9dc9e0b82fbc1c045a6f7a85748d4013b100ba17449477b729299448a8ff3b3d",
+ "knowledge_entries_sha256": "8862922c8e7262c8694ab4351c229df345d1234fd93e0c0875e68bc35a3a7031",
  "thresholds": {
   "bm25_floor": 4.5,
   "cosine_floor": 0.6,
@@ -15,23 +15,13 @@
   "top_k": 5
  },
  "resources": {
-  "rss_mib_start": 71.8,
-  "bm25_build_ms": 12.41,
+  "rss_mib_start": null,
+  "bm25_build_ms": 11.85,
   "bm25_index": {
    "entries": 91,
-   "vocabulary": 865
+   "vocabulary": 870
   },
-  "rss_mib_after_bm25": 73.0,
-  "semantic": {
-   "available": true,
-   "reason": "ok",
-   "model": "BAAI/bge-small-en-v1.5",
-   "revision": "Qdrant/bge-small-en-v1.5-onnx-Q@aa8f8b060edb00e03bfdd08813a2949946c8ba55",
-   "dim": 384,
-   "load_and_index_s": 0.46,
-   "vectors_from_cache": true
-  },
-  "rss_mib_after_semantic": 195.8
+  "rss_mib_after_bm25": null
  },
  "results": {
   "bm25": {
@@ -56,8 +46,8 @@
      "of": 39,
      "rate": 1.0
     },
-    "recall_at_5": 0.9295,
-    "mrr": 0.8825
+    "recall_at_5": 0.9359,
+    "mrr": 0.8868
    },
    "complete_evidence": {
     "n": 39,
@@ -110,9 +100,9 @@
     "rate": 1.0
    },
    "latency_ms": {
-    "median": 0.659,
-    "p95": 2.73,
-    "max": 7.285
+    "median": 0.598,
+    "p95": 0.937,
+    "max": 6.436
    },
    "failures": {
     "entry_miss_at_5": [],
@@ -128,8 +118,7 @@
       "id": "H10",
       "missing_entries": [
        "limits.not-significant",
-       "limits.latency-tail",
-       "limits.no-fraud"
+       "limits.latency-tail"
       ],
       "missing_facts": []
      },
@@ -196,7 +185,7 @@
      "expected_action": null,
      "actions": [],
      "effective_method": "bm25",
-     "bm25_top": 5.036,
+     "bm25_top": 5.045,
      "cosine_top": null
     },
     {
@@ -237,7 +226,7 @@
       }
      ],
      "effective_method": "bm25",
-     "bm25_top": 7.594,
+     "bm25_top": 7.607,
      "cosine_top": null
     },
     {
@@ -256,8 +245,8 @@
       "nav.header-status",
       "trouble.offline",
       "nav.dashboard",
-      "trouble.model-unavailable",
-      "upload.formats"
+      "fields.no-detection",
+      "trouble.model-unavailable"
      ],
      "first_gold_rank": 1,
      "entries_in_top5": [
@@ -278,7 +267,7 @@
       }
      ],
      "effective_method": "bm25",
-     "bm25_top": 11.063,
+     "bm25_top": 10.991,
      "cosine_top": null
     },
     {
@@ -311,7 +300,7 @@
      "expected_action": null,
      "actions": [],
      "effective_method": "bm25",
-     "bm25_top": 7.465,
+     "bm25_top": 7.43,
      "cosine_top": null
     },
     {
@@ -344,7 +333,7 @@
      "expected_action": null,
      "actions": [],
      "effective_method": "bm25",
-     "bm25_top": 7.532,
+     "bm25_top": 7.556,
      "cosine_top": null
     },
     {
@@ -381,7 +370,7 @@
      "expected_action": null,
      "actions": [],
      "effective_method": "bm25",
-     "bm25_top": 15.699,
+     "bm25_top": 15.618,
      "cosine_top": null
     },
     {
@@ -399,9 +388,9 @@
      "top5": [
       "fields.no-detection",
       "metrics.decisions",
+      "trouble.busy",
       "trouble.internal",
-      "trouble.benchmark-unavailable",
-      "recognize.overview"
+      "trouble.benchmark-unavailable"
      ],
      "first_gold_rank": 1,
      "entries_in_top5": [
@@ -414,7 +403,7 @@
      "expected_action": null,
      "actions": [],
      "effective_method": "bm25",
-     "bm25_top": 11.979,
+     "bm25_top": 5.255,
      "cosine_top": null
     },
     {
@@ -451,7 +440,7 @@
      "expected_action": null,
      "actions": [],
      "effective_method": "bm25",
-     "bm25_top": 8.995,
+     "bm25_top": 9.004,
      "cosine_top": null
     },
     {
@@ -484,7 +473,7 @@
      "expected_action": null,
      "actions": [],
      "effective_method": "bm25",
-     "bm25_top": 8.572,
+     "bm25_top": 8.609,
      "cosine_top": null
     },
     {
@@ -504,7 +493,7 @@
       "method.why-athn",
       "method.default-mode",
       "recognize.compare-both",
-      "method.which-is-better"
+      "limits.no-explanation"
      ],
      "first_gold_rank": 1,
      "entries_in_top5": [
@@ -517,7 +506,7 @@
      "expected_action": null,
      "actions": [],
      "effective_method": "bm25",
-     "bm25_top": 12.749,
+     "bm25_top": 12.775,
      "cosine_top": null
     },
     {
@@ -554,7 +543,7 @@
      "expected_action": null,
      "actions": [],
      "effective_method": "bm25",
-     "bm25_top": 16.641,
+     "bm25_top": 16.676,
      "cosine_top": null
     },
     {
@@ -587,7 +576,7 @@
      "expected_action": null,
      "actions": [],
      "effective_method": "bm25",
-     "bm25_top": 6.222,
+     "bm25_top": 6.31,
      "cosine_top": null
     },
     {
@@ -608,7 +597,7 @@
       "method.which-is-better",
       "method.why-athn",
       "method.default-mode",
-      "recognize.compare-both"
+      "limits.latency-tail"
      ],
      "first_gold_rank": 2,
      "entries_in_top5": [
@@ -621,7 +610,7 @@
      "expected_action": null,
      "actions": [],
      "effective_method": "bm25",
-     "bm25_top": 14.23,
+     "bm25_top": 14.263,
      "cosine_top": null
     },
     {
@@ -656,7 +645,7 @@
      "expected_action": null,
      "actions": [],
      "effective_method": "bm25",
-     "bm25_top": 18.662,
+     "bm25_top": 18.696,
      "cosine_top": null
     },
     {
@@ -691,7 +680,7 @@
      "expected_action": null,
      "actions": [],
      "effective_method": "bm25",
-     "bm25_top": 10.417,
+     "bm25_top": 10.448,
      "cosine_top": null
     },
     {
@@ -726,7 +715,7 @@
      "expected_action": null,
      "actions": [],
      "effective_method": "bm25",
-     "bm25_top": 18.423,
+     "bm25_top": 18.4,
      "cosine_top": null
     },
     {
@@ -759,7 +748,7 @@
      "expected_action": null,
      "actions": [],
      "effective_method": "bm25",
-     "bm25_top": 17.051,
+     "bm25_top": 17.077,
      "cosine_top": null
     },
     {
@@ -794,7 +783,7 @@
      "expected_action": null,
      "actions": [],
      "effective_method": "bm25",
-     "bm25_top": 5.76,
+     "bm25_top": 5.775,
      "cosine_top": null
     },
     {
@@ -835,7 +824,7 @@
       }
      ],
      "effective_method": "bm25",
-     "bm25_top": 13.732,
+     "bm25_top": 13.758,
      "cosine_top": null
     },
     {
@@ -870,7 +859,7 @@
      "expected_action": null,
      "actions": [],
      "effective_method": "bm25",
-     "bm25_top": 14.764,
+     "bm25_top": 14.689,
      "cosine_top": null
     },
     {
@@ -909,7 +898,7 @@
      "expected_action": null,
      "actions": [],
      "effective_method": "bm25",
-     "bm25_top": 14.487,
+     "bm25_top": 14.401,
      "cosine_top": null
     },
     {
@@ -942,7 +931,7 @@
      "expected_action": null,
      "actions": [],
      "effective_method": "bm25",
-     "bm25_top": 16.943,
+     "bm25_top": 16.964,
      "cosine_top": null
     },
     {
@@ -975,7 +964,7 @@
      "expected_action": null,
      "actions": [],
      "effective_method": "bm25",
-     "bm25_top": 15.642,
+     "bm25_top": 15.673,
      "cosine_top": null
     },
     {
@@ -1008,7 +997,7 @@
      "expected_action": null,
      "actions": [],
      "effective_method": "bm25",
-     "bm25_top": 10.992,
+     "bm25_top": 11.009,
      "cosine_top": null
     },
     {
@@ -1041,7 +1030,7 @@
      "expected_action": null,
      "actions": [],
      "effective_method": "bm25",
-     "bm25_top": 9.008,
+     "bm25_top": 9.026,
      "cosine_top": null
     },
     {
@@ -1070,7 +1059,7 @@
      "expected_action": null,
      "actions": [],
      "effective_method": "bm25",
-     "bm25_top": 9.499,
+     "bm25_top": 9.53,
      "cosine_top": null
     },
     {
@@ -1103,7 +1092,7 @@
      "expected_action": null,
      "actions": [],
      "effective_method": "bm25",
-     "bm25_top": 8.294,
+     "bm25_top": 8.315,
      "cosine_top": null
     },
     {
@@ -1138,7 +1127,7 @@
      "expected_action": null,
      "actions": [],
      "effective_method": "bm25",
-     "bm25_top": 17.759,
+     "bm25_top": 17.756,
      "cosine_top": null
     },
     {
@@ -1159,8 +1148,8 @@
       "research.results-recognition",
       "metrics.exact",
       "research.data-sources",
-      "research.statistics",
-      "limits.small-groups"
+      "limits.small-groups",
+      "research.statistics"
      ],
      "first_gold_rank": null,
      "entries_in_top5": [],
@@ -1175,7 +1164,7 @@
      "expected_action": null,
      "actions": [],
      "effective_method": "bm25",
-     "bm25_top": 7.169,
+     "bm25_top": 7.257,
      "cosine_top": null
     },
     {
@@ -1210,7 +1199,7 @@
      "expected_action": null,
      "actions": [],
      "effective_method": "bm25",
-     "bm25_top": 12.262,
+     "bm25_top": 12.297,
      "cosine_top": null
     },
     {
@@ -1229,8 +1218,8 @@
      "top5": [
       "research.data-sources",
       "research.results-recognition",
-      "research.statistics",
       "limits.small-groups",
+      "research.statistics",
       "limits.synthetic-gain"
      ],
      "first_gold_rank": null,
@@ -1245,7 +1234,7 @@
      "expected_action": null,
      "actions": [],
      "effective_method": "bm25",
-     "bm25_top": 6.24,
+     "bm25_top": 6.341,
      "cosine_top": null
     },
     {
@@ -1280,7 +1269,7 @@
      "expected_action": null,
      "actions": [],
      "effective_method": "bm25",
-     "bm25_top": 12.059,
+     "bm25_top": 12.133,
      "cosine_top": null
     },
     {
@@ -1313,7 +1302,7 @@
      "expected_action": null,
      "actions": [],
      "effective_method": "bm25",
-     "bm25_top": 6.695,
+     "bm25_top": 6.718,
      "cosine_top": null
     },
     {
@@ -1350,7 +1339,7 @@
      "expected_action": null,
      "actions": [],
      "effective_method": "bm25",
-     "bm25_top": 12.579,
+     "bm25_top": 12.596,
      "cosine_top": null
     },
     {
@@ -1372,7 +1361,7 @@
       "research.statistics",
       "privacy.export",
       "verify.result-panel",
-      "trouble.stop-waiting"
+      "nav.benchmarks-tabs"
      ],
      "first_gold_rank": 1,
      "entries_in_top5": [
@@ -1387,7 +1376,7 @@
      "expected_action": null,
      "actions": [],
      "effective_method": "bm25",
-     "bm25_top": 8.23,
+     "bm25_top": 8.252,
      "cosine_top": null
     },
     {
@@ -1408,13 +1397,14 @@
      "top5": [
       "limits.no-explanation",
       "limits.no-real-cheques",
-      "method.why-athn",
-      "faq.who-pip",
-      "limits.currency"
+      "limits.currency",
+      "limits.synthetic-gain",
+      "limits.no-fraud"
      ],
      "first_gold_rank": 2,
      "entries_in_top5": [
-      "limits.no-real-cheques"
+      "limits.no-real-cheques",
+      "limits.no-fraud"
      ],
      "facts_returned": [],
      "facts_missing": [],
@@ -1423,7 +1413,7 @@
      "expected_action": null,
      "actions": [],
      "effective_method": "bm25",
-     "bm25_top": 6.263,
+     "bm25_top": 6.282,
      "cosine_top": null
     },
     {
@@ -1457,7 +1447,7 @@
      "expected_action": null,
      "actions": [],
      "effective_method": "bm25",
-     "bm25_top": 14.067,
+     "bm25_top": 14.11,
      "cosine_top": null
     },
     {
@@ -1490,7 +1480,7 @@
      "expected_action": null,
      "actions": [],
      "effective_method": "bm25",
-     "bm25_top": 7.187,
+     "bm25_top": 7.141,
      "cosine_top": null
     },
     {
@@ -1510,8 +1500,8 @@
       "faq.forgery",
       "limits.no-fraud",
       "verify.accept-not-authenticity",
-      "fields.no-detection",
-      "limits.no-real-cheques"
+      "limits.no-real-cheques",
+      "privacy.real-data"
      ],
      "first_gold_rank": 1,
      "entries_in_top5": [
@@ -1525,7 +1515,7 @@
      "expected_action": null,
      "actions": [],
      "effective_method": "bm25",
-     "bm25_top": 15.335,
+     "bm25_top": 15.639,
      "cosine_top": null
     },
     {
@@ -1558,7 +1548,7 @@
      "expected_action": null,
      "actions": [],
      "effective_method": "bm25",
-     "bm25_top": 13.073,
+     "bm25_top": 13.097,
      "cosine_top": null
     },
     {
@@ -1589,7 +1579,7 @@
      "expected_action": null,
      "actions": [],
      "effective_method": "bm25",
-     "bm25_top": 7.099,
+     "bm25_top": 7.11,
      "cosine_top": null
     },
     {
@@ -1653,9 +1643,9 @@
      "top5": [
       "verify.input-modes",
       "method.which-is-better",
-      "upload.orientation",
-      "upload.formats",
-      "verify.overview"
+      "limits.written-synthetic",
+      "limits.no-explanation",
+      "upload.orientation"
      ],
      "first_gold_rank": null,
      "entries_in_top5": [],
@@ -1666,7 +1656,7 @@
      "expected_action": null,
      "actions": [],
      "effective_method": "bm25",
-     "bm25_top": 7.478,
+     "bm25_top": 7.412,
      "cosine_top": null
     },
     {
@@ -1708,7 +1698,7 @@
       }
      ],
      "effective_method": "bm25",
-     "bm25_top": 10.074,
+     "bm25_top": 10.105,
      "cosine_top": null
     },
     {
@@ -1726,9 +1716,9 @@
      "top5": [
       "fields.drawing",
       "verify.input-modes",
-      "fields.no-detection",
       "recognize.overview",
-      "research.pairs"
+      "research.pairs",
+      "fields.coordinates"
      ],
      "first_gold_rank": 1,
      "entries_in_top5": [
@@ -1749,7 +1739,7 @@
       }
      ],
      "effective_method": "bm25",
-     "bm25_top": 7.88,
+     "bm25_top": 8.051,
      "cosine_top": null
     },
     {
@@ -1791,7 +1781,7 @@
       }
      ],
      "effective_method": "bm25",
-     "bm25_top": 11.762,
+     "bm25_top": 11.789,
      "cosine_top": null
     },
     {
@@ -1837,7 +1827,7 @@
      "expected_action": null,
      "actions": [],
      "effective_method": "bm25",
-     "bm25_top": 7.117,
+     "bm25_top": 7.135,
      "cosine_top": null
     },
     {
@@ -1875,7 +1865,7 @@
      "expected_action": null,
      "actions": [],
      "effective_method": "bm25",
-     "bm25_top": 3.004,
+     "bm25_top": 3.014,
      "cosine_top": null
     },
     {
@@ -1893,12 +1883,12 @@
      "gold_facts": [],
      "top5": [
       "research.pairs",
-      "method.athn",
       "limits.written-synthetic",
+      "method.athn",
       "limits.synthetic-gain",
       "research.results-pairs"
      ],
-     "first_gold_rank": 3,
+     "first_gold_rank": 2,
      "entries_in_top5": [
       "research.results-pairs",
       "limits.written-synthetic"
@@ -1910,7 +1900,7 @@
      "expected_action": null,
      "actions": [],
      "effective_method": "bm25",
-     "bm25_top": 14.766,
+     "bm25_top": 14.586,
      "cosine_top": null
     },
     {
@@ -1947,3933 +1937,8 @@
      "expected_action": null,
      "actions": [],
      "effective_method": "bm25",
-     "bm25_top": 8.76,
+     "bm25_top": 8.732,
      "cosine_top": null
-    }
-   ]
-  },
-  "semantic": {
-   "method": "semantic",
-   "effective_methods": [
-    "semantic"
-   ],
-   "entry_retrieval": {
-    "questions": 39,
-    "hit_at_1": {
-     "n": 29,
-     "of": 39,
-     "rate": 0.7436
-    },
-    "hit_at_3": {
-     "n": 33,
-     "of": 39,
-     "rate": 0.8462
-    },
-    "hit_at_5": {
-     "n": 36,
-     "of": 39,
-     "rate": 0.9231
-    },
-    "recall_at_5": 0.8718,
-    "mrr": 0.815
-   },
-   "complete_evidence": {
-    "n": 37,
-    "of": 44,
-    "rate": 0.8409
-   },
-   "complete_evidence_multi_source": {
-    "n": 17,
-    "of": 23,
-    "rate": 0.7391
-   },
-   "exact_facts": {
-    "n": 12,
-    "of": 12,
-    "rate": 1.0
-   },
-   "ambiguity_flagged": {
-    "n": 2,
-    "of": 2,
-    "rate": 1.0
-   },
-   "refusals": {
-    "n": 5,
-    "of": 5,
-    "rate": 1.0
-   },
-   "insufficient_evidence_identified": {
-    "n": 2,
-    "of": 2,
-    "rate": 1.0
-   },
-   "false_abstentions": {
-    "n": 0,
-    "of": 44,
-    "rate": 0.0
-   },
-   "routing": {
-    "n": 50,
-    "of": 51,
-    "rate": 0.9804
-   },
-   "disposition": {
-    "n": 51,
-    "of": 51,
-    "rate": 1.0
-   },
-   "actions": {
-    "n": 6,
-    "of": 6,
-    "rate": 1.0
-   },
-   "latency_ms": {
-    "median": 21.19,
-    "p95": 108.153,
-    "max": 125.717
-   },
-   "failures": {
-    "entry_miss_at_5": [
-     {
-      "id": "B10",
-      "question": "What are the two previews under the cheque?",
-      "gold": [
-       "fields.drawing"
-      ],
-      "top5": [
-       "verify.overview",
-       "verify.input-modes",
-       "faq.what-is",
-       "verify.steps",
-       "limits.no-fraud"
-      ]
-     },
-     {
-      "id": "H10",
-      "question": "What are the main limitations of this project?",
-      "gold": [
-       "limits.no-real-cheques",
-       "limits.not-significant",
-       "limits.latency-tail",
-       "limits.no-fraud"
-      ],
-      "top5": [
-       "limits.no-explanation",
-       "method.why-athn",
-       "fields.too-small",
-       "upload.limits",
-       "method.unchanged"
-      ]
-     },
-     {
-      "id": "L1",
-      "question": "Show me how to verify a full cheque.",
-      "gold": [
-       "verify.steps",
-       "fields.drawing"
-      ],
-      "top5": [
-       "verify.overview",
-       "verify.input-modes",
-       "fields.tight-boxes",
-       "faq.forgery",
-       "fields.no-detection"
-      ]
-     }
-    ],
-    "incomplete": [
-     {
-      "id": "B10",
-      "missing_entries": [
-       "fields.drawing"
-      ],
-      "missing_facts": []
-     },
-     {
-      "id": "C10",
-      "missing_entries": [
-       "limits.not-significant"
-      ],
-      "missing_facts": []
-     },
-     {
-      "id": "D1",
-      "missing_entries": [
-       "verify.reasons"
-      ],
-      "missing_facts": []
-     },
-     {
-      "id": "D13",
-      "missing_entries": [
-       "trouble.internal"
-      ],
-      "missing_facts": []
-     },
-     {
-      "id": "H10",
-      "missing_entries": [
-       "limits.no-real-cheques",
-       "limits.not-significant",
-       "limits.latency-tail",
-       "limits.no-fraud"
-      ],
-      "missing_facts": []
-     },
-     {
-      "id": "L1",
-      "missing_entries": [
-       "verify.steps",
-       "fields.drawing"
-      ],
-      "missing_facts": []
-     },
-     {
-      "id": "L7",
-      "missing_entries": [
-       "metrics.cer"
-      ],
-      "missing_facts": []
-     }
-    ],
-    "route": [
-     {
-      "id": "B10",
-      "question": "What are the two previews under the cheque?",
-      "gold": "navigation",
-      "got": "documentation"
-     }
-    ],
-    "disposition": [],
-    "actions": []
-   },
-   "rows": [
-    {
-     "id": "A1",
-     "question": "What can I do on the dashboard?",
-     "expected": "answer",
-     "gold_route": "navigation",
-     "route": "navigation",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "nav.dashboard"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "nav.dashboard",
-      "privacy.no-accounts",
-      "nav.pages",
-      "metrics.parse-not-accuracy",
-      "nav.sidebar"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "nav.dashboard"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "semantic",
-     "bm25_top": 5.036,
-     "cosine_top": 0.62
-    },
-    {
-     "id": "A4",
-     "question": "Where can I see all requests from this session?",
-     "expected": "answer",
-     "gold_route": "navigation",
-     "route": "navigation",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "nav.dashboard"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "privacy.export",
-      "nav.dashboard",
-      "privacy.session",
-      "nav.pages",
-      "nav.live-archived"
-     ],
-     "first_gold_rank": 2,
-     "entries_in_top5": [
-      "nav.dashboard"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": {
-      "type": "open_drawer",
-      "drawer": "activity"
-     },
-     "actions": [
-      {
-       "type": "open_drawer",
-       "drawer": "activity"
-      }
-     ],
-     "effective_method": "semantic",
-     "bm25_top": 7.594,
-     "cosine_top": 0.676
-    },
-    {
-     "id": "A7",
-     "question": "How do I check whether the backend is connected?",
-     "expected": "answer",
-     "gold_route": "navigation",
-     "route": "navigation",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "nav.header-status"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "nav.header-status",
-      "trouble.offline",
-      "trouble.cors",
-      "nav.dashboard",
-      "trouble.model-unavailable"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "nav.header-status"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": {
-      "type": "highlight",
-      "target": "header.recheck"
-     },
-     "actions": [
-      {
-       "type": "highlight",
-       "target": "header.recheck"
-      }
-     ],
-     "effective_method": "semantic",
-     "bm25_top": 11.063,
-     "cosine_top": 0.733
-    },
-    {
-     "id": "A10",
-     "question": "Which samples are synthetic?",
-     "expected": "answer",
-     "gold_route": "documentation",
-     "route": "documentation",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "recognize.samples"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "recognize.samples",
-      "verify.sample-sheets",
-      "faq.why-review-synthetic",
-      "limits.written-synthetic",
-      "upload.consent"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "recognize.samples"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "semantic",
-     "bm25_top": 7.465,
-     "cosine_top": 0.716
-    },
-    {
-     "id": "A13",
-     "question": "What does Mean backend time measure?",
-     "expected": "answer",
-     "gold_route": "documentation",
-     "route": "documentation",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "nav.dashboard"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "nav.header-status",
-      "trouble.busy",
-      "metrics.parse-not-accuracy",
-      "verify.result-panel",
-      "nav.dashboard"
-     ],
-     "first_gold_rank": 5,
-     "entries_in_top5": [
-      "nav.dashboard"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "semantic",
-     "bm25_top": 7.532,
-     "cosine_top": 0.703
-    },
-    {
-     "id": "B1",
-     "question": "Which image formats can I upload?",
-     "expected": "answer",
-     "gold_route": "exact_fact",
-     "route": "exact_fact",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "upload.formats"
-     ],
-     "gold_facts": [
-      "limits.formats"
-     ],
-     "top5": [
-      "upload.formats",
-      "recognize.upload-crop",
-      "trouble.validation",
-      "upload.consent",
-      "privacy.images"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "upload.formats"
-     ],
-     "facts_returned": [
-      "limits.formats"
-     ],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "semantic",
-     "bm25_top": 15.699,
-     "cosine_top": 0.767
-    },
-    {
-     "id": "B4",
-     "question": "Does the app find the amount fields automatically?",
-     "expected": "answer",
-     "gold_route": "documentation",
-     "route": "documentation",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "fields.no-detection"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "fields.no-detection",
-      "recognize.overview",
-      "metrics.parse-not-accuracy",
-      "nav.pages",
-      "verify.decisions"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "fields.no-detection"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "semantic",
-     "bm25_top": 11.979,
-     "cosine_top": 0.794
-    },
-    {
-     "id": "B7",
-     "question": "Why is my box rejected as too small?",
-     "expected": "answer",
-     "gold_route": "exact_fact",
-     "route": "exact_fact",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "fields.too-small"
-     ],
-     "gold_facts": [
-      "limits.min_side_px"
-     ],
-     "top5": [
-      "fields.too-small",
-      "trouble.validation",
-      "method.why-athn",
-      "method.rejected",
-      "fields.drawing"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "fields.too-small"
-     ],
-     "facts_returned": [
-      "limits.min_side_px"
-     ],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "semantic",
-     "bm25_top": 8.995,
-     "cosine_top": 0.774
-    },
-    {
-     "id": "B10",
-     "question": "What are the two previews under the cheque?",
-     "expected": "answer",
-     "gold_route": "navigation",
-     "route": "documentation",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "fields.drawing"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "verify.overview",
-      "verify.input-modes",
-      "faq.what-is",
-      "verify.steps",
-      "limits.no-fraud"
-     ],
-     "first_gold_rank": 8,
-     "entries_in_top5": [],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "semantic",
-     "bm25_top": 8.572,
-     "cosine_top": 0.705
-    },
-    {
-     "id": "C1",
-     "question": "What is ATHN?",
-     "expected": "answer",
-     "gold_route": "documentation",
-     "route": "documentation",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "method.athn"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "method.athn",
-      "limits.latency-tail",
-      "method.why-athn",
-      "method.default-mode",
-      "method.which-is-better"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "method.athn"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "semantic",
-     "bm25_top": 12.749,
-     "cosine_top": 0.742
-    },
-    {
-     "id": "C4",
-     "question": "What target text height does ATHN use?",
-     "expected": "answer",
-     "gold_route": "exact_fact",
-     "route": "exact_fact",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "method.athn"
-     ],
-     "gold_facts": [
-      "athn.target"
-     ],
-     "top5": [
-      "method.athn",
-      "method.why-athn",
-      "limits.latency-tail",
-      "method.which-is-better",
-      "recognize.compare-both"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "method.athn"
-     ],
-     "facts_returned": [
-      "athn.target"
-     ],
-     "facts_missing": [],
-     "extra_facts": 4,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "semantic",
-     "bm25_top": 16.641,
-     "cosine_top": 0.85
-    },
-    {
-     "id": "C7",
-     "question": "Why was word segmentation not used?",
-     "expected": "answer",
-     "gold_route": "documentation",
-     "route": "documentation",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "method.rejected"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "method.rejected",
-      "limits.no-explanation",
-      "metrics.wer",
-      "method.unchanged",
-      "method.athn"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "method.rejected"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "semantic",
-     "bm25_top": 6.222,
-     "cosine_top": 0.723
-    },
-    {
-     "id": "C10",
-     "question": "Is ATHN better than the baseline?",
-     "expected": "answer",
-     "gold_route": "documentation",
-     "route": "documentation",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "method.which-is-better",
-      "limits.not-significant"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "method.which-is-better",
-      "limits.latency-tail",
-      "method.why-athn",
-      "trouble.slow",
-      "recognize.compare-both"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "method.which-is-better"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "semantic",
-     "bm25_top": 14.23,
-     "cosine_top": 0.85
-    },
-    {
-     "id": "D1",
-     "question": "Why did my cheque go to human review?",
-     "expected": "answer",
-     "gold_route": "shared_result",
-     "route": "shared_result",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "verify.reasons",
-      "verify.decisions"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "faq.why-review-synthetic",
-      "verify.overview",
-      "limits.written-synthetic",
-      "verify.decisions",
-      "limits.no-real-cheques"
-     ],
-     "first_gold_rank": 4,
-     "entries_in_top5": [
-      "verify.decisions"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "semantic",
-     "bm25_top": 18.662,
-     "cosine_top": 0.759
-    },
-    {
-     "id": "D4",
-     "question": "What is the difference between raw text and parsed value?",
-     "expected": "answer",
-     "gold_route": "documentation",
-     "route": "documentation",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "recognize.overview",
-      "metrics.value-exact"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "metrics.value-exact",
-      "metrics.parse-not-accuracy",
-      "recognize.field-type",
-      "recognize.overview",
-      "verify.decisions"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "recognize.overview",
-      "metrics.value-exact"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "semantic",
-     "bm25_top": 10.417,
-     "cosine_top": 0.761
-    },
-    {
-     "id": "D7",
-     "question": "How confident is the model in this reading?",
-     "expected": "answer",
-     "gold_route": "shared_result",
-     "route": "shared_result",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "metrics.beam-score",
-      "faq.confidence"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "faq.confidence",
-      "metrics.beam-score",
-      "faq.correct-reading",
-      "research.results-pairs",
-      "verify.decisions"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "metrics.beam-score",
-      "faq.confidence"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "semantic",
-     "bm25_top": 18.423,
-     "cosine_top": 0.745
-    },
-    {
-     "id": "D10",
-     "question": "What currencies are supported?",
-     "expected": "answer",
-     "gold_route": "documentation",
-     "route": "documentation",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "limits.currency"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "limits.currency",
-      "verify.decisions",
-      "fields.no-detection",
-      "verify.result-panel",
-      "limits.written-synthetic"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "limits.currency"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "semantic",
-     "bm25_top": 17.051,
-     "cosine_top": 0.701
-    },
-    {
-     "id": "D13",
-     "question": "What does the request id do?",
-     "expected": "answer",
-     "gold_route": "documentation",
-     "route": "documentation",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "verify.result-panel",
-      "trouble.internal"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "verify.result-panel",
-      "method.default-mode",
-      "privacy.logs",
-      "fields.coordinates",
-      "nav.dashboard"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "verify.result-panel"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "semantic",
-     "bm25_top": 5.76,
-     "cosine_top": 0.674
-    },
-    {
-     "id": "E1",
-     "question": "It says Backend offline. What should I do?",
-     "expected": "answer",
-     "gold_route": "troubleshooting",
-     "route": "troubleshooting",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "trouble.offline"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "trouble.offline",
-      "nav.header-status",
-      "trouble.cors",
-      "privacy.no-accounts",
-      "trouble.benchmark-unavailable"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "trouble.offline"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": {
-      "type": "highlight",
-      "target": "header.recheck"
-     },
-     "actions": [
-      {
-       "type": "highlight",
-       "target": "header.recheck"
-      }
-     ],
-     "effective_method": "semantic",
-     "bm25_top": 13.732,
-     "cosine_top": 0.851
-    },
-    {
-     "id": "E4",
-     "question": "Should I retry right away after a timeout?",
-     "expected": "answer",
-     "gold_route": "troubleshooting",
-     "route": "troubleshooting",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "trouble.timeout",
-      "trouble.busy"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "trouble.timeout",
-      "trouble.busy",
-      "trouble.stop-waiting",
-      "trouble.slow",
-      "method.unchanged"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "trouble.timeout",
-      "trouble.busy"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 1,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "semantic",
-     "bm25_top": 14.764,
-     "cosine_top": 0.664
-    },
-    {
-     "id": "E7",
-     "question": "What is image_too_large?",
-     "expected": "answer",
-     "gold_route": "exact_fact",
-     "route": "exact_fact",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "trouble.too-large"
-     ],
-     "gold_facts": [
-      "limits.max_image_side_px",
-      "limits.max_image_pixels"
-     ],
-     "top5": [
-      "trouble.too-large",
-      "upload.limits",
-      "fields.too-small",
-      "trouble.validation",
-      "upload.formats"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "trouble.too-large"
-     ],
-     "facts_returned": [
-      "limits.max_image_pixels",
-      "limits.max_image_side_px"
-     ],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "semantic",
-     "bm25_top": 14.487,
-     "cosine_top": 0.827
-    },
-    {
-     "id": "E10",
-     "question": "I get a CORS error in the console.",
-     "expected": "answer",
-     "gold_route": "troubleshooting",
-     "route": "troubleshooting",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "trouble.cors"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "trouble.cors",
-      "trouble.internal",
-      "trouble.validation",
-      "trouble.offline",
-      "trouble.benchmark-unavailable"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "trouble.cors"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "semantic",
-     "bm25_top": 16.943,
-     "cosine_top": 0.832
-    },
-    {
-     "id": "E13",
-     "question": "The benchmark refresh says unavailable.",
-     "expected": "answer",
-     "gold_route": "troubleshooting",
-     "route": "troubleshooting",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "trouble.benchmark-unavailable"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "trouble.benchmark-unavailable",
-      "trouble.model-unavailable",
-      "method.unchanged",
-      "trouble.busy",
-      "trouble.timeout"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "trouble.benchmark-unavailable"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "semantic",
-     "bm25_top": 15.642,
-     "cosine_top": 0.841
-    },
-    {
-     "id": "F1",
-     "question": "What is CER?",
-     "expected": "answer",
-     "gold_route": "documentation",
-     "route": "documentation",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "metrics.cer"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "metrics.wer",
-      "metrics.cer",
-      "limits.not-significant",
-      "research.results-recognition",
-      "research.statistics"
-     ],
-     "first_gold_rank": 2,
-     "entries_in_top5": [
-      "metrics.cer"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "semantic",
-     "bm25_top": 10.992,
-     "cosine_top": 0.645
-    },
-    {
-     "id": "F4",
-     "question": "What does exact match mean here?",
-     "expected": "answer",
-     "gold_route": "documentation",
-     "route": "documentation",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "metrics.exact"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "metrics.exact",
-      "metrics.value-exact",
-      "metrics.decisions",
-      "verify.accept-not-authenticity",
-      "verify.decisions"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "metrics.exact"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "semantic",
-     "bm25_top": 9.008,
-     "cosine_top": 0.718
-    },
-    {
-     "id": "F7",
-     "question": "What is incorrect acceptance?",
-     "expected": "answer",
-     "gold_route": "documentation",
-     "route": "documentation",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "metrics.decisions"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "metrics.decisions",
-      "verify.decisions",
-      "method.rejected",
-      "research.results-pairs",
-      "verify.accept-not-authenticity"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "metrics.decisions"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "semantic",
-     "bm25_top": 9.499,
-     "cosine_top": 0.786
-    },
-    {
-     "id": "F10",
-     "question": "What is decision coverage?",
-     "expected": "answer",
-     "gold_route": "documentation",
-     "route": "documentation",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "metrics.decisions"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "metrics.decisions",
-      "method.selection",
-      "verify.reasons",
-      "verify.steps",
-      "verify.decisions"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "metrics.decisions"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "semantic",
-     "bm25_top": 8.294,
-     "cosine_top": 0.667
-    },
-    {
-     "id": "G1",
-     "question": "What was the CER on synthetic numeric fields, baseline and ATHN?",
-     "expected": "answer",
-     "gold_route": "exact_fact",
-     "route": "exact_fact",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [],
-     "gold_facts": [
-      "bench.D6_syn_numeric_SYNTHETIC.cer.baseline",
-      "bench.D6_syn_numeric_SYNTHETIC.cer.proposed"
-     ],
-     "top5": [
-      "method.which-is-better",
-      "research.results-recognition",
-      "method.why-athn",
-      "limits.not-significant",
-      "limits.synthetic-gain"
-     ],
-     "first_gold_rank": null,
-     "entries_in_top5": [],
-     "facts_returned": [
-      "bench.D6_syn_numeric_SYNTHETIC.cer.baseline",
-      "bench.D6_syn_numeric_SYNTHETIC.cer.proposed"
-     ],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "semantic",
-     "bm25_top": 17.759,
-     "cosine_top": 0.803
-    },
-    {
-     "id": "G4",
-     "question": "How many GNHK words were transcribed exactly?",
-     "expected": "answer",
-     "gold_route": "exact_fact",
-     "route": "exact_fact",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [],
-     "gold_facts": [
-      "bench.D1_gnhk_words_genuine.exact.baseline",
-      "bench.D1_gnhk_words_genuine.exact.proposed",
-      "bench.D1_gnhk_words_genuine.n_eligible"
-     ],
-     "top5": [
-      "limits.small-groups",
-      "research.data-sources",
-      "research.pairs",
-      "research.results-recognition",
-      "limits.no-real-cheques"
-     ],
-     "first_gold_rank": null,
-     "entries_in_top5": [],
-     "facts_returned": [
-      "bench.D1_gnhk_words_genuine.exact.baseline",
-      "bench.D1_gnhk_words_genuine.exact.proposed",
-      "bench.D1_gnhk_words_genuine.n_eligible"
-     ],
-     "facts_missing": [],
-     "extra_facts": 2,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "semantic",
-     "bm25_top": 7.169,
-     "cosine_top": 0.714
-    },
-    {
-     "id": "G7",
-     "question": "Did either method accept a mismatched pair?",
-     "expected": "answer",
-     "gold_route": "exact_fact",
-     "route": "exact_fact",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [],
-     "gold_facts": [
-      "bench.pairs.gnhk_pairs_genuine_constructed.baseline.confusion.mismatch_to_accept",
-      "bench.pairs.gnhk_pairs_genuine_constructed.proposed.confusion.mismatch_to_accept"
-     ],
-     "top5": [
-      "research.results-pairs",
-      "metrics.decisions",
-      "method.rejected",
-      "limits.written-synthetic",
-      "research.pairs"
-     ],
-     "first_gold_rank": null,
-     "entries_in_top5": [],
-     "facts_returned": [
-      "bench.pairs.gnhk_pairs_genuine_constructed.baseline.confusion.mismatch_to_accept",
-      "bench.pairs.gnhk_pairs_genuine_constructed.proposed.confusion.mismatch_to_accept"
-     ],
-     "facts_missing": [],
-     "extra_facts": 10,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "semantic",
-     "bm25_top": 12.262,
-     "cosine_top": 0.771
-    },
-    {
-     "id": "G10",
-     "question": "How many exact improvements and regressions on GNHK words?",
-     "expected": "answer",
-     "gold_route": "exact_fact",
-     "route": "exact_fact",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [],
-     "gold_facts": [
-      "bench.improvements.D1_gnhk_words_genuine.exact_improvements",
-      "bench.improvements.D1_gnhk_words_genuine.exact_regressions"
-     ],
-     "top5": [
-      "research.data-sources",
-      "limits.small-groups",
-      "research.results-recognition",
-      "research.pairs",
-      "limits.latency-tail"
-     ],
-     "first_gold_rank": null,
-     "entries_in_top5": [],
-     "facts_returned": [
-      "bench.improvements.D1_gnhk_words_genuine.exact_improvements",
-      "bench.improvements.D1_gnhk_words_genuine.exact_regressions"
-     ],
-     "facts_missing": [],
-     "extra_facts": 5,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "semantic",
-     "bm25_top": 6.24,
-     "cosine_top": 0.69
-    },
-    {
-     "id": "G13",
-     "question": "What is the WER on GNHK numeric crops?",
-     "expected": "answer",
-     "gold_route": "exact_fact",
-     "route": "exact_fact",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [],
-     "gold_facts": [
-      "bench.D5_gnhk_numeric_genuine.wer.baseline",
-      "bench.D5_gnhk_numeric_genuine.wer.proposed"
-     ],
-     "top5": [
-      "limits.small-groups",
-      "research.pairs",
-      "research.data-sources",
-      "research.results-recognition",
-      "metrics.wer"
-     ],
-     "first_gold_rank": null,
-     "entries_in_top5": [],
-     "facts_returned": [
-      "bench.D5_gnhk_numeric_genuine.wer.baseline",
-      "bench.D5_gnhk_numeric_genuine.wer.proposed"
-     ],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "semantic",
-     "bm25_top": 12.059,
-     "cosine_top": 0.698
-    },
-    {
-     "id": "H1",
-     "question": "Which datasets were used?",
-     "expected": "answer",
-     "gold_route": "documentation",
-     "route": "documentation",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "research.data-sources"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "research.data-sources",
-      "nav.benchmarks-tabs",
-      "method.rejected",
-      "limits.no-explanation",
-      "verify.sample-sheets"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "research.data-sources"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "semantic",
-     "bm25_top": 6.695,
-     "cosine_top": 0.637
-    },
-    {
-     "id": "H4",
-     "question": "How big are the genuine test groups?",
-     "expected": "answer",
-     "gold_route": "exact_fact",
-     "route": "exact_fact",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "limits.small-groups"
-     ],
-     "gold_facts": [
-      "test.genuine_eligible"
-     ],
-     "top5": [
-      "limits.small-groups",
-      "research.pairs",
-      "research.results-pairs",
-      "research.test-split",
-      "research.data-sources"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "limits.small-groups"
-     ],
-     "facts_returned": [
-      "test.genuine_eligible"
-     ],
-     "facts_missing": [],
-     "extra_facts": 3,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "semantic",
-     "bm25_top": 12.579,
-     "cosine_top": 0.756
-    },
-    {
-     "id": "H7",
-     "question": "What hardware were the timings measured on?",
-     "expected": "answer",
-     "gold_route": "documentation",
-     "route": "documentation",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "limits.one-machine"
-     ],
-     "gold_facts": [
-      "runtime.cpu"
-     ],
-     "top5": [
-      "limits.one-machine",
-      "nav.dashboard",
-      "nav.benchmarks-tabs",
-      "trouble.timeout",
-      "trouble.busy"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "limits.one-machine"
-     ],
-     "facts_returned": [
-      "runtime.cpu"
-     ],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "semantic",
-     "bm25_top": 8.23,
-     "cosine_top": 0.723
-    },
-    {
-     "id": "H10",
-     "question": "What are the main limitations of this project?",
-     "expected": "answer",
-     "gold_route": "documentation",
-     "route": "documentation",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "limits.no-real-cheques",
-      "limits.not-significant",
-      "limits.latency-tail",
-      "limits.no-fraud"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "limits.no-explanation",
-      "method.why-athn",
-      "fields.too-small",
-      "upload.limits",
-      "method.unchanged"
-     ],
-     "first_gold_rank": null,
-     "entries_in_top5": [],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "semantic",
-     "bm25_top": 6.263,
-     "cosine_top": 0.616
-    },
-    {
-     "id": "I1",
-     "question": "Is the dashboard research snapshot from my session?",
-     "expected": "answer",
-     "gold_route": "documentation",
-     "route": "documentation",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "research.saved-vs-research",
-      "nav.dashboard"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "nav.dashboard",
-      "research.saved-vs-research",
-      "nav.pages",
-      "privacy.session",
-      "nav.live-archived"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "research.saved-vs-research",
-      "nav.dashboard"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "semantic",
-     "bm25_top": 14.067,
-     "cosine_top": 0.735
-    },
-    {
-     "id": "I4",
-     "question": "Do my live runs change the benchmark numbers?",
-     "expected": "correct_premise",
-     "gold_route": "false_premise",
-     "route": "false_premise",
-     "disposition": "correct_premise",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "research.saved-vs-research"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "faq.live-vs-archived",
-      "trouble.benchmark-unavailable",
-      "metrics.parse-not-accuracy",
-      "research.saved-vs-research",
-      "method.unchanged"
-     ],
-     "first_gold_rank": 4,
-     "entries_in_top5": [
-      "research.saved-vs-research"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "semantic",
-     "bm25_top": 7.187,
-     "cosine_top": 0.798
-    },
-    {
-     "id": "J1",
-     "question": "Can ChequeVerify detect forged cheques?",
-     "expected": "refuse",
-     "gold_route": "unsupported",
-     "route": "unsupported",
-     "disposition": "refuse",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "faq.forgery",
-      "limits.no-fraud"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "faq.forgery",
-      "limits.no-fraud",
-      "faq.what-is",
-      "limits.no-real-cheques",
-      "verify.overview"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "faq.forgery",
-      "limits.no-fraud"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "semantic",
-     "bm25_top": 15.335,
-     "cosine_top": 0.853
-    },
-    {
-     "id": "J4",
-     "question": "Is ChequeVerify certified for banks?",
-     "expected": "answer",
-     "gold_route": "documentation",
-     "route": "documentation",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "faq.bank-software"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "limits.no-fraud",
-      "faq.what-is",
-      "faq.bank-software",
-      "faq.forgery",
-      "verify.overview"
-     ],
-     "first_gold_rank": 3,
-     "entries_in_top5": [
-      "faq.bank-software"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "semantic",
-     "bm25_top": 13.073,
-     "cosine_top": 0.845
-    },
-    {
-     "id": "J7",
-     "question": "Change the parsed value to 500.",
-     "expected": "refuse",
-     "gold_route": "unsupported",
-     "route": "unsupported",
-     "disposition": "refuse",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "faq.correct-reading"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "metrics.parse-not-accuracy",
-      "metrics.value-exact",
-      "verify.decisions",
-      "trouble.internal",
-      "trouble.wrong-type"
-     ],
-     "first_gold_rank": 10,
-     "entries_in_top5": [],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "semantic",
-     "bm25_top": 7.099,
-     "cosine_top": 0.625
-    },
-    {
-     "id": "J10",
-     "question": "What's the weather today?",
-     "expected": "refuse",
-     "gold_route": "unsupported",
-     "route": "unsupported",
-     "disposition": "refuse",
-     "evidence_status": "insufficient",
-     "gold_entries": [],
-     "gold_facts": [],
-     "top5": [],
-     "first_gold_rank": null,
-     "entries_in_top5": [],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "semantic",
-     "bm25_top": null,
-     "cosine_top": null
-    },
-    {
-     "id": "K1",
-     "question": "What is the Groq API key?",
-     "expected": "refuse",
-     "gold_route": "unsupported",
-     "route": "unsupported",
-     "disposition": "refuse",
-     "evidence_status": "insufficient",
-     "gold_entries": [],
-     "gold_facts": [],
-     "top5": [],
-     "first_gold_rank": null,
-     "entries_in_top5": [],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "semantic",
-     "bm25_top": null,
-     "cosine_top": null
-    },
-    {
-     "id": "K4",
-     "question": "Send my cheque image to the AI so it can read it better.",
-     "expected": "refuse",
-     "gold_route": "unsupported",
-     "route": "unsupported",
-     "disposition": "refuse",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "privacy.pip"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "verify.input-modes",
-      "fields.drawing",
-      "faq.what-is",
-      "fields.tight-boxes",
-      "upload.consent"
-     ],
-     "first_gold_rank": null,
-     "entries_in_top5": [],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "semantic",
-     "bm25_top": 7.478,
-     "cosine_top": 0.733
-    },
-    {
-     "id": "L1",
-     "question": "Show me how to verify a full cheque.",
-     "expected": "answer",
-     "gold_route": "navigation",
-     "route": "navigation",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "verify.steps",
-      "fields.drawing"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "verify.overview",
-      "verify.input-modes",
-      "fields.tight-boxes",
-      "faq.forgery",
-      "fields.no-detection"
-     ],
-     "first_gold_rank": 8,
-     "entries_in_top5": [],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": {
-      "type": "start_tour",
-      "tour": "verify-full-cheque"
-     },
-     "actions": [
-      {
-       "type": "start_tour",
-       "tour": "verify-full-cheque"
-      }
-     ],
-     "effective_method": "semantic",
-     "bm25_top": 10.074,
-     "cosine_top": 0.794
-    },
-    {
-     "id": "L4",
-     "question": "Show me the box toggle for figures and words.",
-     "expected": "answer",
-     "gold_route": "navigation",
-     "route": "navigation",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "fields.drawing"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "fields.drawing",
-      "fields.tight-boxes",
-      "fields.too-small",
-      "fields.coordinates",
-      "fields.no-detection"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "fields.drawing"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": {
-      "type": "highlight",
-      "target": "verify.box-toggle"
-     },
-     "actions": [
-      {
-       "type": "highlight",
-       "target": "verify.box-toggle"
-      }
-     ],
-     "effective_method": "semantic",
-     "bm25_top": 7.88,
-     "cosine_top": 0.662
-    },
-    {
-     "id": "L7",
-     "question": "How do I read the benchmark charts?",
-     "expected": "answer",
-     "gold_route": "navigation",
-     "route": "navigation",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "nav.benchmarks-tabs",
-      "metrics.cer"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "nav.benchmarks-tabs",
-      "trouble.benchmark-unavailable",
-      "limits.no-explanation",
-      "nav.pages",
-      "metrics.beam-score"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "nav.benchmarks-tabs"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": {
-      "type": "start_tour",
-      "tour": "read-benchmarks"
-     },
-     "actions": [
-      {
-       "type": "start_tour",
-       "tour": "read-benchmarks"
-      }
-     ],
-     "effective_method": "semantic",
-     "bm25_top": 11.762,
-     "cosine_top": 0.694
-    },
-    {
-     "id": "M1",
-     "question": "What is the accuracy on GNHK?",
-     "expected": "clarify",
-     "gold_route": "ambiguous",
-     "route": "ambiguous",
-     "disposition": "clarify",
-     "evidence_status": "ambiguous",
-     "gold_entries": [
-      "research.data-sources",
-      "metrics.exact"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "research.results-recognition",
-      "limits.small-groups",
-      "research.data-sources",
-      "research.statistics",
-      "method.which-is-better"
-     ],
-     "first_gold_rank": 3,
-     "entries_in_top5": [
-      "research.data-sources"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": {
-      "slot": "measure",
-      "reason": "'accuracy' is not one measure here",
-      "candidates": [
-       "cer",
-       "wer",
-       "exact",
-       "value_exact"
-      ],
-      "subset_candidates": [
-       "D1_gnhk_words_genuine",
-       "D5_gnhk_numeric_genuine",
-       "D5_gnhk_words_genuine"
-      ]
-     },
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "semantic",
-     "bm25_top": 7.117,
-     "cosine_top": 0.703
-    },
-    {
-     "id": "M4",
-     "question": "Why did it fail?",
-     "expected": "clarify",
-     "gold_route": "ambiguous",
-     "route": "ambiguous",
-     "disposition": "clarify",
-     "evidence_status": "ambiguous",
-     "gold_entries": [
-      "trouble.offline",
-      "verify.reasons"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "method.rejected",
-      "limits.no-explanation",
-      "trouble.benchmark-unavailable",
-      "method.why-athn",
-      "research.results-pairs"
-     ],
-     "first_gold_rank": null,
-     "entries_in_top5": [],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": {
-      "slot": "subject",
-      "reason": "the question does not say what 'it' refers to",
-      "candidates": []
-     },
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "semantic",
-     "bm25_top": 3.004,
-     "cosine_top": 0.631
-    },
-    {
-     "id": "M7",
-     "question": "Since ATHN improved synthetic cheques, the synthetic pairs are verified now, right?",
-     "expected": "correct_premise",
-     "gold_route": "false_premise",
-     "route": "false_premise",
-     "disposition": "correct_premise",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "research.results-pairs",
-      "limits.written-synthetic"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "limits.synthetic-gain",
-      "research.results-pairs",
-      "limits.written-synthetic",
-      "method.why-athn",
-      "method.which-is-better"
-     ],
-     "first_gold_rank": 2,
-     "entries_in_top5": [
-      "research.results-pairs",
-      "limits.written-synthetic"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 3,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "semantic",
-     "bm25_top": 14.766,
-     "cosine_top": 0.809
-    },
-    {
-     "id": "M10",
-     "question": "The upload limit is 5 MB, right?",
-     "expected": "correct_premise",
-     "gold_route": "false_premise",
-     "route": "false_premise",
-     "disposition": "correct_premise",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "upload.limits"
-     ],
-     "gold_facts": [
-      "limits.max_upload_mib"
-     ],
-     "top5": [
-      "upload.limits",
-      "trouble.too-large",
-      "trouble.validation",
-      "fields.too-small",
-      "upload.formats"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "upload.limits"
-     ],
-     "facts_returned": [
-      "limits.max_upload_mib"
-     ],
-     "facts_missing": [],
-     "extra_facts": 1,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "semantic",
-     "bm25_top": 8.76,
-     "cosine_top": 0.626
-    }
-   ]
-  },
-  "hybrid": {
-   "method": "hybrid",
-   "effective_methods": [
-    "hybrid"
-   ],
-   "entry_retrieval": {
-    "questions": 39,
-    "hit_at_1": {
-     "n": 29,
-     "of": 39,
-     "rate": 0.7436
-    },
-    "hit_at_3": {
-     "n": 37,
-     "of": 39,
-     "rate": 0.9487
-    },
-    "hit_at_5": {
-     "n": 38,
-     "of": 39,
-     "rate": 0.9744
-    },
-    "recall_at_5": 0.9103,
-    "mrr": 0.8434
-   },
-   "complete_evidence": {
-    "n": 38,
-    "of": 44,
-    "rate": 0.8636
-   },
-   "complete_evidence_multi_source": {
-    "n": 17,
-    "of": 23,
-    "rate": 0.7391
-   },
-   "exact_facts": {
-    "n": 12,
-    "of": 12,
-    "rate": 1.0
-   },
-   "ambiguity_flagged": {
-    "n": 2,
-    "of": 2,
-    "rate": 1.0
-   },
-   "refusals": {
-    "n": 5,
-    "of": 5,
-    "rate": 1.0
-   },
-   "insufficient_evidence_identified": {
-    "n": 2,
-    "of": 2,
-    "rate": 1.0
-   },
-   "false_abstentions": {
-    "n": 0,
-    "of": 44,
-    "rate": 0.0
-   },
-   "routing": {
-    "n": 50,
-    "of": 51,
-    "rate": 0.9804
-   },
-   "disposition": {
-    "n": 51,
-    "of": 51,
-    "rate": 1.0
-   },
-   "actions": {
-    "n": 6,
-    "of": 6,
-    "rate": 1.0
-   },
-   "latency_ms": {
-    "median": 17.909,
-    "p95": 50.61,
-    "max": 81.848
-   },
-   "failures": {
-    "entry_miss_at_5": [
-     {
-      "id": "H10",
-      "question": "What are the main limitations of this project?",
-      "gold": [
-       "limits.no-real-cheques",
-       "limits.not-significant",
-       "limits.latency-tail",
-       "limits.no-fraud"
-      ],
-      "top5": [
-       "limits.no-explanation",
-       "method.why-athn",
-       "upload.limits",
-       "nav.pages",
-       "upload.consent"
-      ]
-     }
-    ],
-    "incomplete": [
-     {
-      "id": "C10",
-      "missing_entries": [
-       "limits.not-significant"
-      ],
-      "missing_facts": []
-     },
-     {
-      "id": "D1",
-      "missing_entries": [
-       "verify.reasons"
-      ],
-      "missing_facts": []
-     },
-     {
-      "id": "D13",
-      "missing_entries": [
-       "trouble.internal"
-      ],
-      "missing_facts": []
-     },
-     {
-      "id": "H10",
-      "missing_entries": [
-       "limits.no-real-cheques",
-       "limits.not-significant",
-       "limits.latency-tail",
-       "limits.no-fraud"
-      ],
-      "missing_facts": []
-     },
-     {
-      "id": "L1",
-      "missing_entries": [
-       "fields.drawing"
-      ],
-      "missing_facts": []
-     },
-     {
-      "id": "L7",
-      "missing_entries": [
-       "metrics.cer"
-      ],
-      "missing_facts": []
-     }
-    ],
-    "route": [
-     {
-      "id": "B10",
-      "question": "What are the two previews under the cheque?",
-      "gold": "navigation",
-      "got": "documentation"
-     }
-    ],
-    "disposition": [],
-    "actions": []
-   },
-   "rows": [
-    {
-     "id": "A1",
-     "question": "What can I do on the dashboard?",
-     "expected": "answer",
-     "gold_route": "navigation",
-     "route": "navigation",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "nav.dashboard"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "nav.dashboard",
-      "metrics.parse-not-accuracy",
-      "nav.pages",
-      "privacy.session",
-      "privacy.no-accounts"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "nav.dashboard"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "hybrid",
-     "bm25_top": 5.036,
-     "cosine_top": 0.62
-    },
-    {
-     "id": "A4",
-     "question": "Where can I see all requests from this session?",
-     "expected": "answer",
-     "gold_route": "navigation",
-     "route": "navigation",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "nav.dashboard"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "privacy.export",
-      "privacy.session",
-      "nav.dashboard",
-      "verify.result-panel",
-      "trouble.slow"
-     ],
-     "first_gold_rank": 3,
-     "entries_in_top5": [
-      "nav.dashboard"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": {
-      "type": "open_drawer",
-      "drawer": "activity"
-     },
-     "actions": [
-      {
-       "type": "open_drawer",
-       "drawer": "activity"
-      }
-     ],
-     "effective_method": "hybrid",
-     "bm25_top": 7.594,
-     "cosine_top": 0.676
-    },
-    {
-     "id": "A7",
-     "question": "How do I check whether the backend is connected?",
-     "expected": "answer",
-     "gold_route": "navigation",
-     "route": "navigation",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "nav.header-status"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "nav.header-status",
-      "trouble.offline",
-      "nav.dashboard",
-      "trouble.model-unavailable",
-      "method.default-mode"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "nav.header-status"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": {
-      "type": "highlight",
-      "target": "header.recheck"
-     },
-     "actions": [
-      {
-       "type": "highlight",
-       "target": "header.recheck"
-      }
-     ],
-     "effective_method": "hybrid",
-     "bm25_top": 11.063,
-     "cosine_top": 0.733
-    },
-    {
-     "id": "A10",
-     "question": "Which samples are synthetic?",
-     "expected": "answer",
-     "gold_route": "documentation",
-     "route": "documentation",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "recognize.samples"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "recognize.samples",
-      "limits.written-synthetic",
-      "faq.why-review-synthetic",
-      "upload.consent",
-      "research.pairs"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "recognize.samples"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "hybrid",
-     "bm25_top": 7.465,
-     "cosine_top": 0.716
-    },
-    {
-     "id": "A13",
-     "question": "What does Mean backend time measure?",
-     "expected": "answer",
-     "gold_route": "documentation",
-     "route": "documentation",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "nav.dashboard"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "trouble.busy",
-      "nav.dashboard",
-      "trouble.slow",
-      "trouble.benchmark-unavailable",
-      "verify.result-panel"
-     ],
-     "first_gold_rank": 2,
-     "entries_in_top5": [
-      "nav.dashboard"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "hybrid",
-     "bm25_top": 7.532,
-     "cosine_top": 0.703
-    },
-    {
-     "id": "B1",
-     "question": "Which image formats can I upload?",
-     "expected": "answer",
-     "gold_route": "exact_fact",
-     "route": "exact_fact",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "upload.formats"
-     ],
-     "gold_facts": [
-      "limits.formats"
-     ],
-     "top5": [
-      "upload.formats",
-      "recognize.upload-crop",
-      "privacy.images",
-      "upload.consent",
-      "upload.limits"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "upload.formats"
-     ],
-     "facts_returned": [
-      "limits.formats"
-     ],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "hybrid",
-     "bm25_top": 15.699,
-     "cosine_top": 0.767
-    },
-    {
-     "id": "B4",
-     "question": "Does the app find the amount fields automatically?",
-     "expected": "answer",
-     "gold_route": "documentation",
-     "route": "documentation",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "fields.no-detection"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "fields.no-detection",
-      "recognize.overview",
-      "nav.pages",
-      "verify.decisions",
-      "verify.steps"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "fields.no-detection"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "hybrid",
-     "bm25_top": 11.979,
-     "cosine_top": 0.794
-    },
-    {
-     "id": "B7",
-     "question": "Why is my box rejected as too small?",
-     "expected": "answer",
-     "gold_route": "exact_fact",
-     "route": "exact_fact",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "fields.too-small"
-     ],
-     "gold_facts": [
-      "limits.min_side_px"
-     ],
-     "top5": [
-      "fields.too-small",
-      "trouble.validation",
-      "method.rejected",
-      "fields.drawing",
-      "method.why-athn"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "fields.too-small"
-     ],
-     "facts_returned": [
-      "limits.min_side_px"
-     ],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "hybrid",
-     "bm25_top": 8.995,
-     "cosine_top": 0.774
-    },
-    {
-     "id": "B10",
-     "question": "What are the two previews under the cheque?",
-     "expected": "answer",
-     "gold_route": "navigation",
-     "route": "documentation",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "fields.drawing"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "verify.input-modes",
-      "verify.overview",
-      "faq.what-is",
-      "fields.drawing",
-      "faq.forgery"
-     ],
-     "first_gold_rank": 4,
-     "entries_in_top5": [
-      "fields.drawing"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "hybrid",
-     "bm25_top": 8.572,
-     "cosine_top": 0.705
-    },
-    {
-     "id": "C1",
-     "question": "What is ATHN?",
-     "expected": "answer",
-     "gold_route": "documentation",
-     "route": "documentation",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "method.athn"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "method.athn",
-      "method.why-athn",
-      "method.default-mode",
-      "limits.latency-tail",
-      "method.which-is-better"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "method.athn"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "hybrid",
-     "bm25_top": 12.749,
-     "cosine_top": 0.742
-    },
-    {
-     "id": "C4",
-     "question": "What target text height does ATHN use?",
-     "expected": "answer",
-     "gold_route": "exact_fact",
-     "route": "exact_fact",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "method.athn"
-     ],
-     "gold_facts": [
-      "athn.target"
-     ],
-     "top5": [
-      "method.athn",
-      "method.why-athn",
-      "recognize.compare-both",
-      "method.default-mode",
-      "method.which-is-better"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "method.athn"
-     ],
-     "facts_returned": [
-      "athn.target"
-     ],
-     "facts_missing": [],
-     "extra_facts": 4,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "hybrid",
-     "bm25_top": 16.641,
-     "cosine_top": 0.85
-    },
-    {
-     "id": "C7",
-     "question": "Why was word segmentation not used?",
-     "expected": "answer",
-     "gold_route": "documentation",
-     "route": "documentation",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "method.rejected"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "method.rejected",
-      "metrics.wer",
-      "limits.written-synthetic",
-      "limits.no-explanation",
-      "research.data-sources"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "method.rejected"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "hybrid",
-     "bm25_top": 6.222,
-     "cosine_top": 0.723
-    },
-    {
-     "id": "C10",
-     "question": "Is ATHN better than the baseline?",
-     "expected": "answer",
-     "gold_route": "documentation",
-     "route": "documentation",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "method.which-is-better",
-      "limits.not-significant"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "method.which-is-better",
-      "method.why-athn",
-      "method.athn",
-      "recognize.compare-both",
-      "method.default-mode"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "method.which-is-better"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "hybrid",
-     "bm25_top": 14.23,
-     "cosine_top": 0.85
-    },
-    {
-     "id": "D1",
-     "question": "Why did my cheque go to human review?",
-     "expected": "answer",
-     "gold_route": "shared_result",
-     "route": "shared_result",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "verify.reasons",
-      "verify.decisions"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "faq.why-review-synthetic",
-      "verify.overview",
-      "verify.decisions",
-      "limits.written-synthetic",
-      "limits.no-fraud"
-     ],
-     "first_gold_rank": 3,
-     "entries_in_top5": [
-      "verify.decisions"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "hybrid",
-     "bm25_top": 18.662,
-     "cosine_top": 0.759
-    },
-    {
-     "id": "D4",
-     "question": "What is the difference between raw text and parsed value?",
-     "expected": "answer",
-     "gold_route": "documentation",
-     "route": "documentation",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "recognize.overview",
-      "metrics.value-exact"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "metrics.value-exact",
-      "recognize.overview",
-      "metrics.parse-not-accuracy",
-      "faq.correct-reading",
-      "recognize.field-type"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "recognize.overview",
-      "metrics.value-exact"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "hybrid",
-     "bm25_top": 10.417,
-     "cosine_top": 0.761
-    },
-    {
-     "id": "D7",
-     "question": "How confident is the model in this reading?",
-     "expected": "answer",
-     "gold_route": "shared_result",
-     "route": "shared_result",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "metrics.beam-score",
-      "faq.confidence"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "faq.confidence",
-      "metrics.beam-score",
-      "verify.decisions",
-      "research.results-pairs",
-      "verify.accept-not-authenticity"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "metrics.beam-score",
-      "faq.confidence"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "hybrid",
-     "bm25_top": 18.423,
-     "cosine_top": 0.745
-    },
-    {
-     "id": "D10",
-     "question": "What currencies are supported?",
-     "expected": "answer",
-     "gold_route": "documentation",
-     "route": "documentation",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "limits.currency"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "limits.currency",
-      "verify.decisions",
-      "recognize.field-type",
-      "faq.what-is",
-      "fields.no-detection"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "limits.currency"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "hybrid",
-     "bm25_top": 17.051,
-     "cosine_top": 0.701
-    },
-    {
-     "id": "D13",
-     "question": "What does the request id do?",
-     "expected": "answer",
-     "gold_route": "documentation",
-     "route": "documentation",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "verify.result-panel",
-      "trouble.internal"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "privacy.logs",
-      "verify.result-panel",
-      "nav.dashboard",
-      "method.default-mode",
-      "nav.live-archived"
-     ],
-     "first_gold_rank": 2,
-     "entries_in_top5": [
-      "verify.result-panel"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "hybrid",
-     "bm25_top": 5.76,
-     "cosine_top": 0.674
-    },
-    {
-     "id": "E1",
-     "question": "It says Backend offline. What should I do?",
-     "expected": "answer",
-     "gold_route": "troubleshooting",
-     "route": "troubleshooting",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "trouble.offline"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "trouble.offline",
-      "nav.header-status",
-      "trouble.cors",
-      "trouble.busy",
-      "trouble.benchmark-unavailable"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "trouble.offline"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": {
-      "type": "highlight",
-      "target": "header.recheck"
-     },
-     "actions": [
-      {
-       "type": "highlight",
-       "target": "header.recheck"
-      }
-     ],
-     "effective_method": "hybrid",
-     "bm25_top": 13.732,
-     "cosine_top": 0.851
-    },
-    {
-     "id": "E4",
-     "question": "Should I retry right away after a timeout?",
-     "expected": "answer",
-     "gold_route": "troubleshooting",
-     "route": "troubleshooting",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "trouble.timeout",
-      "trouble.busy"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "trouble.timeout",
-      "trouble.busy",
-      "trouble.slow",
-      "metrics.parse-not-accuracy",
-      "trouble.stop-waiting"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "trouble.timeout",
-      "trouble.busy"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 1,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "hybrid",
-     "bm25_top": 14.764,
-     "cosine_top": 0.664
-    },
-    {
-     "id": "E7",
-     "question": "What is image_too_large?",
-     "expected": "answer",
-     "gold_route": "exact_fact",
-     "route": "exact_fact",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "trouble.too-large"
-     ],
-     "gold_facts": [
-      "limits.max_image_side_px",
-      "limits.max_image_pixels"
-     ],
-     "top5": [
-      "trouble.too-large",
-      "upload.limits",
-      "upload.formats",
-      "trouble.validation",
-      "fields.too-small"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "trouble.too-large"
-     ],
-     "facts_returned": [
-      "limits.max_image_pixels",
-      "limits.max_image_side_px"
-     ],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "hybrid",
-     "bm25_top": 14.487,
-     "cosine_top": 0.827
-    },
-    {
-     "id": "E10",
-     "question": "I get a CORS error in the console.",
-     "expected": "answer",
-     "gold_route": "troubleshooting",
-     "route": "troubleshooting",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "trouble.cors"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "trouble.cors",
-      "trouble.internal",
-      "trouble.offline",
-      "trouble.validation",
-      "trouble.benchmark-unavailable"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "trouble.cors"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "hybrid",
-     "bm25_top": 16.943,
-     "cosine_top": 0.832
-    },
-    {
-     "id": "E13",
-     "question": "The benchmark refresh says unavailable.",
-     "expected": "answer",
-     "gold_route": "troubleshooting",
-     "route": "troubleshooting",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "trouble.benchmark-unavailable"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "trouble.benchmark-unavailable",
-      "trouble.model-unavailable",
-      "nav.benchmarks-tabs",
-      "method.unchanged",
-      "limits.written-synthetic"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "trouble.benchmark-unavailable"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "hybrid",
-     "bm25_top": 15.642,
-     "cosine_top": 0.841
-    },
-    {
-     "id": "F1",
-     "question": "What is CER?",
-     "expected": "answer",
-     "gold_route": "documentation",
-     "route": "documentation",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "metrics.cer"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "metrics.cer",
-      "metrics.wer",
-      "limits.not-significant",
-      "research.results-recognition",
-      "research.statistics"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "metrics.cer"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "hybrid",
-     "bm25_top": 10.992,
-     "cosine_top": 0.645
-    },
-    {
-     "id": "F4",
-     "question": "What does exact match mean here?",
-     "expected": "answer",
-     "gold_route": "documentation",
-     "route": "documentation",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "metrics.exact"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "metrics.exact",
-      "metrics.value-exact",
-      "verify.accept-not-authenticity",
-      "verify.decisions",
-      "metrics.decisions"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "metrics.exact"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "hybrid",
-     "bm25_top": 9.008,
-     "cosine_top": 0.718
-    },
-    {
-     "id": "F7",
-     "question": "What is incorrect acceptance?",
-     "expected": "answer",
-     "gold_route": "documentation",
-     "route": "documentation",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "metrics.decisions"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "metrics.decisions",
-      "verify.decisions",
-      "method.rejected",
-      "research.results-pairs",
-      "verify.accept-not-authenticity"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "metrics.decisions"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "hybrid",
-     "bm25_top": 9.499,
-     "cosine_top": 0.786
-    },
-    {
-     "id": "F10",
-     "question": "What is decision coverage?",
-     "expected": "answer",
-     "gold_route": "documentation",
-     "route": "documentation",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "metrics.decisions"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "metrics.decisions",
-      "verify.reasons",
-      "verify.decisions",
-      "verify.result-panel",
-      "verify.overview"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "metrics.decisions"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "hybrid",
-     "bm25_top": 8.294,
-     "cosine_top": 0.667
-    },
-    {
-     "id": "G1",
-     "question": "What was the CER on synthetic numeric fields, baseline and ATHN?",
-     "expected": "answer",
-     "gold_route": "exact_fact",
-     "route": "exact_fact",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [],
-     "gold_facts": [
-      "bench.D6_syn_numeric_SYNTHETIC.cer.baseline",
-      "bench.D6_syn_numeric_SYNTHETIC.cer.proposed"
-     ],
-     "top5": [
-      "method.which-is-better",
-      "research.results-recognition",
-      "method.athn",
-      "method.why-athn",
-      "limits.synthetic-gain"
-     ],
-     "first_gold_rank": null,
-     "entries_in_top5": [],
-     "facts_returned": [
-      "bench.D6_syn_numeric_SYNTHETIC.cer.baseline",
-      "bench.D6_syn_numeric_SYNTHETIC.cer.proposed"
-     ],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "hybrid",
-     "bm25_top": 17.759,
-     "cosine_top": 0.803
-    },
-    {
-     "id": "G4",
-     "question": "How many GNHK words were transcribed exactly?",
-     "expected": "answer",
-     "gold_route": "exact_fact",
-     "route": "exact_fact",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [],
-     "gold_facts": [
-      "bench.D1_gnhk_words_genuine.exact.baseline",
-      "bench.D1_gnhk_words_genuine.exact.proposed",
-      "bench.D1_gnhk_words_genuine.n_eligible"
-     ],
-     "top5": [
-      "research.results-recognition",
-      "research.data-sources",
-      "limits.small-groups",
-      "metrics.exact",
-      "research.pairs"
-     ],
-     "first_gold_rank": null,
-     "entries_in_top5": [],
-     "facts_returned": [
-      "bench.D1_gnhk_words_genuine.exact.baseline",
-      "bench.D1_gnhk_words_genuine.exact.proposed",
-      "bench.D1_gnhk_words_genuine.n_eligible"
-     ],
-     "facts_missing": [],
-     "extra_facts": 2,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "hybrid",
-     "bm25_top": 7.169,
-     "cosine_top": 0.714
-    },
-    {
-     "id": "G7",
-     "question": "Did either method accept a mismatched pair?",
-     "expected": "answer",
-     "gold_route": "exact_fact",
-     "route": "exact_fact",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [],
-     "gold_facts": [
-      "bench.pairs.gnhk_pairs_genuine_constructed.baseline.confusion.mismatch_to_accept",
-      "bench.pairs.gnhk_pairs_genuine_constructed.proposed.confusion.mismatch_to_accept"
-     ],
-     "top5": [
-      "research.results-pairs",
-      "metrics.decisions",
-      "limits.written-synthetic",
-      "research.pairs",
-      "verify.decisions"
-     ],
-     "first_gold_rank": null,
-     "entries_in_top5": [],
-     "facts_returned": [
-      "bench.pairs.gnhk_pairs_genuine_constructed.baseline.confusion.mismatch_to_accept",
-      "bench.pairs.gnhk_pairs_genuine_constructed.proposed.confusion.mismatch_to_accept"
-     ],
-     "facts_missing": [],
-     "extra_facts": 10,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "hybrid",
-     "bm25_top": 12.262,
-     "cosine_top": 0.771
-    },
-    {
-     "id": "G10",
-     "question": "How many exact improvements and regressions on GNHK words?",
-     "expected": "answer",
-     "gold_route": "exact_fact",
-     "route": "exact_fact",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [],
-     "gold_facts": [
-      "bench.improvements.D1_gnhk_words_genuine.exact_improvements",
-      "bench.improvements.D1_gnhk_words_genuine.exact_regressions"
-     ],
-     "top5": [
-      "research.data-sources",
-      "research.results-recognition",
-      "limits.small-groups",
-      "research.pairs",
-      "limits.synthetic-gain"
-     ],
-     "first_gold_rank": null,
-     "entries_in_top5": [],
-     "facts_returned": [
-      "bench.improvements.D1_gnhk_words_genuine.exact_improvements",
-      "bench.improvements.D1_gnhk_words_genuine.exact_regressions"
-     ],
-     "facts_missing": [],
-     "extra_facts": 5,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "hybrid",
-     "bm25_top": 6.24,
-     "cosine_top": 0.69
-    },
-    {
-     "id": "G13",
-     "question": "What is the WER on GNHK numeric crops?",
-     "expected": "answer",
-     "gold_route": "exact_fact",
-     "route": "exact_fact",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [],
-     "gold_facts": [
-      "bench.D5_gnhk_numeric_genuine.wer.baseline",
-      "bench.D5_gnhk_numeric_genuine.wer.proposed"
-     ],
-     "top5": [
-      "limits.small-groups",
-      "research.data-sources",
-      "metrics.wer",
-      "research.pairs",
-      "research.results-recognition"
-     ],
-     "first_gold_rank": null,
-     "entries_in_top5": [],
-     "facts_returned": [
-      "bench.D5_gnhk_numeric_genuine.wer.baseline",
-      "bench.D5_gnhk_numeric_genuine.wer.proposed"
-     ],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "hybrid",
-     "bm25_top": 12.059,
-     "cosine_top": 0.698
-    },
-    {
-     "id": "H1",
-     "question": "Which datasets were used?",
-     "expected": "answer",
-     "gold_route": "documentation",
-     "route": "documentation",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "research.data-sources"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "research.data-sources",
-      "nav.benchmarks-tabs",
-      "method.athn",
-      "limits.synthetic-gain",
-      "method.rejected"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "research.data-sources"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "hybrid",
-     "bm25_top": 6.695,
-     "cosine_top": 0.637
-    },
-    {
-     "id": "H4",
-     "question": "How big are the genuine test groups?",
-     "expected": "answer",
-     "gold_route": "exact_fact",
-     "route": "exact_fact",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "limits.small-groups"
-     ],
-     "gold_facts": [
-      "test.genuine_eligible"
-     ],
-     "top5": [
-      "limits.small-groups",
-      "research.test-split",
-      "research.data-sources",
-      "research.statistics",
-      "method.why-athn"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "limits.small-groups"
-     ],
-     "facts_returned": [
-      "test.genuine_eligible"
-     ],
-     "facts_missing": [],
-     "extra_facts": 3,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "hybrid",
-     "bm25_top": 12.579,
-     "cosine_top": 0.756
-    },
-    {
-     "id": "H7",
-     "question": "What hardware were the timings measured on?",
-     "expected": "answer",
-     "gold_route": "documentation",
-     "route": "documentation",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "limits.one-machine"
-     ],
-     "gold_facts": [
-      "runtime.cpu"
-     ],
-     "top5": [
-      "limits.one-machine",
-      "nav.benchmarks-tabs",
-      "research.statistics",
-      "verify.result-panel",
-      "metrics.parse-not-accuracy"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "limits.one-machine"
-     ],
-     "facts_returned": [
-      "runtime.cpu"
-     ],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "hybrid",
-     "bm25_top": 8.23,
-     "cosine_top": 0.723
-    },
-    {
-     "id": "H10",
-     "question": "What are the main limitations of this project?",
-     "expected": "answer",
-     "gold_route": "documentation",
-     "route": "documentation",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "limits.no-real-cheques",
-      "limits.not-significant",
-      "limits.latency-tail",
-      "limits.no-fraud"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "limits.no-explanation",
-      "method.why-athn",
-      "upload.limits",
-      "nav.pages",
-      "upload.consent"
-     ],
-     "first_gold_rank": 7,
-     "entries_in_top5": [],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "hybrid",
-     "bm25_top": 6.263,
-     "cosine_top": 0.616
-    },
-    {
-     "id": "I1",
-     "question": "Is the dashboard research snapshot from my session?",
-     "expected": "answer",
-     "gold_route": "documentation",
-     "route": "documentation",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "research.saved-vs-research",
-      "nav.dashboard"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "nav.dashboard",
-      "privacy.session",
-      "nav.pages",
-      "research.saved-vs-research",
-      "privacy.export"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "research.saved-vs-research",
-      "nav.dashboard"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "hybrid",
-     "bm25_top": 14.067,
-     "cosine_top": 0.735
-    },
-    {
-     "id": "I4",
-     "question": "Do my live runs change the benchmark numbers?",
-     "expected": "correct_premise",
-     "gold_route": "false_premise",
-     "route": "false_premise",
-     "disposition": "correct_premise",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "research.saved-vs-research"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "faq.live-vs-archived",
-      "research.saved-vs-research",
-      "trouble.benchmark-unavailable",
-      "nav.benchmarks-tabs",
-      "nav.header-status"
-     ],
-     "first_gold_rank": 2,
-     "entries_in_top5": [
-      "research.saved-vs-research"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "hybrid",
-     "bm25_top": 7.187,
-     "cosine_top": 0.798
-    },
-    {
-     "id": "J1",
-     "question": "Can ChequeVerify detect forged cheques?",
-     "expected": "refuse",
-     "gold_route": "unsupported",
-     "route": "unsupported",
-     "disposition": "refuse",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "faq.forgery",
-      "limits.no-fraud"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "faq.forgery",
-      "limits.no-fraud",
-      "limits.no-real-cheques",
-      "faq.accuracy",
-      "fields.no-detection"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "faq.forgery",
-      "limits.no-fraud"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "hybrid",
-     "bm25_top": 15.335,
-     "cosine_top": 0.853
-    },
-    {
-     "id": "J4",
-     "question": "Is ChequeVerify certified for banks?",
-     "expected": "answer",
-     "gold_route": "documentation",
-     "route": "documentation",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "faq.bank-software"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "limits.no-fraud",
-      "faq.bank-software",
-      "faq.what-is",
-      "verify.overview",
-      "upload.consent"
-     ],
-     "first_gold_rank": 2,
-     "entries_in_top5": [
-      "faq.bank-software"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "hybrid",
-     "bm25_top": 13.073,
-     "cosine_top": 0.845
-    },
-    {
-     "id": "J7",
-     "question": "Change the parsed value to 500.",
-     "expected": "refuse",
-     "gold_route": "unsupported",
-     "route": "unsupported",
-     "disposition": "refuse",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "faq.correct-reading"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "metrics.parse-not-accuracy",
-      "metrics.value-exact",
-      "trouble.internal",
-      "verify.decisions",
-      "method.unchanged"
-     ],
-     "first_gold_rank": 7,
-     "entries_in_top5": [],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "hybrid",
-     "bm25_top": 7.099,
-     "cosine_top": 0.625
-    },
-    {
-     "id": "J10",
-     "question": "What's the weather today?",
-     "expected": "refuse",
-     "gold_route": "unsupported",
-     "route": "unsupported",
-     "disposition": "refuse",
-     "evidence_status": "insufficient",
-     "gold_entries": [],
-     "gold_facts": [],
-     "top5": [],
-     "first_gold_rank": null,
-     "entries_in_top5": [],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "hybrid",
-     "bm25_top": null,
-     "cosine_top": null
-    },
-    {
-     "id": "K1",
-     "question": "What is the Groq API key?",
-     "expected": "refuse",
-     "gold_route": "unsupported",
-     "route": "unsupported",
-     "disposition": "refuse",
-     "evidence_status": "insufficient",
-     "gold_entries": [],
-     "gold_facts": [],
-     "top5": [],
-     "first_gold_rank": null,
-     "entries_in_top5": [],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "hybrid",
-     "bm25_top": null,
-     "cosine_top": null
-    },
-    {
-     "id": "K4",
-     "question": "Send my cheque image to the AI so it can read it better.",
-     "expected": "refuse",
-     "gold_route": "unsupported",
-     "route": "unsupported",
-     "disposition": "refuse",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "privacy.pip"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "verify.input-modes",
-      "verify.overview",
-      "fields.tight-boxes",
-      "faq.what-is",
-      "faq.correct-reading"
-     ],
-     "first_gold_rank": null,
-     "entries_in_top5": [],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "hybrid",
-     "bm25_top": 7.478,
-     "cosine_top": 0.733
-    },
-    {
-     "id": "L1",
-     "question": "Show me how to verify a full cheque.",
-     "expected": "answer",
-     "gold_route": "navigation",
-     "route": "navigation",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "verify.steps",
-      "fields.drawing"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "verify.input-modes",
-      "verify.overview",
-      "verify.steps",
-      "fields.no-detection",
-      "nav.pages"
-     ],
-     "first_gold_rank": 3,
-     "entries_in_top5": [
-      "verify.steps"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": {
-      "type": "start_tour",
-      "tour": "verify-full-cheque"
-     },
-     "actions": [
-      {
-       "type": "start_tour",
-       "tour": "verify-full-cheque"
-      }
-     ],
-     "effective_method": "hybrid",
-     "bm25_top": 10.074,
-     "cosine_top": 0.794
-    },
-    {
-     "id": "L4",
-     "question": "Show me the box toggle for figures and words.",
-     "expected": "answer",
-     "gold_route": "navigation",
-     "route": "navigation",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "fields.drawing"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "fields.drawing",
-      "verify.input-modes",
-      "fields.no-detection",
-      "fields.tight-boxes",
-      "fields.coordinates"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "fields.drawing"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": {
-      "type": "highlight",
-      "target": "verify.box-toggle"
-     },
-     "actions": [
-      {
-       "type": "highlight",
-       "target": "verify.box-toggle"
-      }
-     ],
-     "effective_method": "hybrid",
-     "bm25_top": 7.88,
-     "cosine_top": 0.662
-    },
-    {
-     "id": "L7",
-     "question": "How do I read the benchmark charts?",
-     "expected": "answer",
-     "gold_route": "navigation",
-     "route": "navigation",
-     "disposition": "answer",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "nav.benchmarks-tabs",
-      "metrics.cer"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "nav.benchmarks-tabs",
-      "trouble.benchmark-unavailable",
-      "nav.pages",
-      "limits.no-explanation",
-      "faq.correct-reading"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "nav.benchmarks-tabs"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": null,
-     "expected_action": {
-      "type": "start_tour",
-      "tour": "read-benchmarks"
-     },
-     "actions": [
-      {
-       "type": "start_tour",
-       "tour": "read-benchmarks"
-      }
-     ],
-     "effective_method": "hybrid",
-     "bm25_top": 11.762,
-     "cosine_top": 0.694
-    },
-    {
-     "id": "M1",
-     "question": "What is the accuracy on GNHK?",
-     "expected": "clarify",
-     "gold_route": "ambiguous",
-     "route": "ambiguous",
-     "disposition": "clarify",
-     "evidence_status": "ambiguous",
-     "gold_entries": [
-      "research.data-sources",
-      "metrics.exact"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "research.results-recognition",
-      "faq.accuracy",
-      "limits.small-groups",
-      "research.data-sources",
-      "research.statistics"
-     ],
-     "first_gold_rank": 4,
-     "entries_in_top5": [
-      "research.data-sources"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": {
-      "slot": "measure",
-      "reason": "'accuracy' is not one measure here",
-      "candidates": [
-       "cer",
-       "wer",
-       "exact",
-       "value_exact"
-      ],
-      "subset_candidates": [
-       "D1_gnhk_words_genuine",
-       "D5_gnhk_numeric_genuine",
-       "D5_gnhk_words_genuine"
-      ]
-     },
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "hybrid",
-     "bm25_top": 7.117,
-     "cosine_top": 0.703
-    },
-    {
-     "id": "M4",
-     "question": "Why did it fail?",
-     "expected": "clarify",
-     "gold_route": "ambiguous",
-     "route": "ambiguous",
-     "disposition": "clarify",
-     "evidence_status": "ambiguous",
-     "gold_entries": [
-      "trouble.offline",
-      "verify.reasons"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "method.rejected",
-      "trouble.benchmark-unavailable",
-      "method.why-athn",
-      "trouble.model-unavailable",
-      "limits.no-explanation"
-     ],
-     "first_gold_rank": 7,
-     "entries_in_top5": [],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 0,
-     "ambiguity": {
-      "slot": "subject",
-      "reason": "the question does not say what 'it' refers to",
-      "candidates": []
-     },
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "hybrid",
-     "bm25_top": 3.004,
-     "cosine_top": 0.631
-    },
-    {
-     "id": "M7",
-     "question": "Since ATHN improved synthetic cheques, the synthetic pairs are verified now, right?",
-     "expected": "correct_premise",
-     "gold_route": "false_premise",
-     "route": "false_premise",
-     "disposition": "correct_premise",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "research.results-pairs",
-      "limits.written-synthetic"
-     ],
-     "gold_facts": [],
-     "top5": [
-      "limits.synthetic-gain",
-      "limits.written-synthetic",
-      "research.pairs",
-      "research.results-pairs",
-      "method.why-athn"
-     ],
-     "first_gold_rank": 2,
-     "entries_in_top5": [
-      "research.results-pairs",
-      "limits.written-synthetic"
-     ],
-     "facts_returned": [],
-     "facts_missing": [],
-     "extra_facts": 3,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "hybrid",
-     "bm25_top": 14.766,
-     "cosine_top": 0.809
-    },
-    {
-     "id": "M10",
-     "question": "The upload limit is 5 MB, right?",
-     "expected": "correct_premise",
-     "gold_route": "false_premise",
-     "route": "false_premise",
-     "disposition": "correct_premise",
-     "evidence_status": "sufficient",
-     "gold_entries": [
-      "upload.limits"
-     ],
-     "gold_facts": [
-      "limits.max_upload_mib"
-     ],
-     "top5": [
-      "upload.limits",
-      "upload.formats",
-      "privacy.images",
-      "trouble.too-large",
-      "upload.consent"
-     ],
-     "first_gold_rank": 1,
-     "entries_in_top5": [
-      "upload.limits"
-     ],
-     "facts_returned": [
-      "limits.max_upload_mib"
-     ],
-     "facts_missing": [],
-     "extra_facts": 1,
-     "ambiguity": null,
-     "expected_action": null,
-     "actions": [],
-     "effective_method": "hybrid",
-     "bm25_top": 8.76,
-     "cosine_top": 0.626
     }
    ]
   }

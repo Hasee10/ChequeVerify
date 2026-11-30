@@ -73,6 +73,8 @@ def validate() -> list[str]:
             problems.append(f"target {t['id']}: locator must be a single aria-label or text")
         elif not _locator_found(t["locator"], t["file"]):
             problems.append(f"target {t['id']}: {t['locator']} not found in {t['file']}")
+        if '"' + t["id"] + '"' not in read_text(t["file"]):
+            problems.append(f"target {t['id']}: no stable data-pip-target identifier in {t['file']}")
         if t.get("sensitive") and t["sensitive"] not in forbidden:
             problems.append(f"target {t['id']}: sensitive kind {t['sensitive']!r} is not a forbidden action type")
     for d in reg["drawers"]:

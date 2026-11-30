@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
-import { Minus, Plus, RotateCcw, Scan } from "lucide-react";
+import { Minus, Plus, RotateCcw, Scan, WandSparkles } from "lucide-react";
+import { suggestFromBitmap } from "../../lib/fieldSuggest";
 
 /** Normalised [x0, y0, x1, y1] against the EXIF-rotated image, as the API expects. */
 export type Roi = [number, number, number, number];
@@ -76,9 +77,10 @@ export function ChequeRoiEditor({ file, rois, onChange, disabled }: {
   const stage = useRef<HTMLDivElement>(null), view = useRef<HTMLDivElement>(null);
   const drag = useRef<Drag | null>(null);
   const [draft, setDraft] = useState<Roi | null>(null);
+  const [suggestNote, setSuggestNote] = useState("");
   useEffect(() => {
     const next = URL.createObjectURL(file);
-    setUrl(next); setBitmap(null); setError(""); setZoom(1);
+    setUrl(next); setBitmap(null); setError(""); setZoom(1); setSuggestNote("");
     let cancelled = false;
     // The decoded bitmap follows EXIF orientation, like the server's crop.
     createImageBitmap(file, { imageOrientation: "from-image" })
@@ -87,6 +89,17 @@ export function ChequeRoiEditor({ file, rois, onChange, disabled }: {
     return () => { cancelled = true; URL.revokeObjectURL(next); };
   }, [file]);
   useEffect(() => () => bitmap?.close(), [bitmap]);
+  // Place suggested boxes once per new image, only when the user has not drawn any yet.
+  const suggest = (b: ImageBitmap) => {
+    const s = suggestFromBitmap(b);
+    const next = { ...(s.numeric ? { numeric: s.numeric } : {}), ...(s.written ? { written: s.written } : {}) };
+    const found = Object.keys(next).length;
+    setSuggestNote(found === 2 ? "Boxes suggested automatically. Check that each one holds only its amount, adjust if needed, then compare."
+      : found === 1 ? `Only the ${s.numeric ? "figures" : "words"} box could be suggested. Draw the other one.`
+      : "No boxes could be suggested for this image. Draw them by hand.");
+    if (found) onChange(next);
+  };
+  useEffect(() => { if (bitmap && !disabled && !rois.numeric && !rois.written) suggest(bitmap); }, [bitmap]); // eslint-disable-line
   useEffect(() => {
     const el = view.current;
     if (!el) return;
@@ -172,7 +185,7 @@ export function ChequeRoiEditor({ file, rois, onChange, disabled }: {
   return (
     <div className="ws-roi-editor">
       <div className="ws-roi-toolbar">
-        <div className="segmented" role="group" aria-label="Box to draw">
+        <div className="segmented" role="group" aria-label="Box to draw" data-pip-target="verify.box-toggle">
           {(["numeric", "written"] as const).map((f) => (
             <button key={f} aria-pressed={active === f} onClick={() => setActive(f)} disabled={disabled}>
               <Scan size={13} /> {f === "numeric" ? "Figures box" : "Words box"} {rois[f] ? "✓" : ""}
@@ -182,7 +195,11 @@ export function ChequeRoiEditor({ file, rois, onChange, disabled }: {
         <div className="ws-zoom" role="group" aria-label="Zoom">
           <button className="icon-button" onClick={() => setZoom((z) => Math.max(1, z / 2))} disabled={zoom <= 1} aria-label="Zoom out"><Minus size={14} /></button>
           <span>{zoom === 1 ? "Fit" : `${zoom}×`}</span>
-          <button className="icon-button" onClick={() => setZoom((z) => Math.min(8, z * 2))} disabled={zoom >= 8} aria-label="Zoom in"><Plus size={14} /></button>
+          <button className="icon-button" onClick={() => setZoom((z) => Math.min(8, z * 2))} disabled={zoom >= 8} aria-label="Zoom in" data-pip-target="verify.zoom"><Plus size={14} /></button>
+          <button className="button ghost" onClick={() => suggest(bitmap)} disabled={disabled} data-pip-target="verify.suggest"
+            title="Place both boxes from the cheque layout and the ink on the image. Always check them.">
+            <WandSparkles size={13} /> Suggest boxes
+          </button>
           <button className="button ghost" onClick={() => onChange({ ...rois, [active]: undefined })} disabled={disabled || !rois[active]}>
             <RotateCcw size={13} /> Redraw {active === "numeric" ? "figures" : "words"}
           </button>
@@ -203,8 +220,9 @@ export function ChequeRoiEditor({ file, rois, onChange, disabled }: {
           {draft && drag.current?.kind === "draw" && box(drag.current.field, draft, true)}
         </div>
       </div>
+      {suggestNote && <p className="ws-suggest-note" role="status">{suggestNote}</p>}
       <p className="ws-footnote">
-        {bitmap.width} × {bitmap.height} px after EXIF orientation · drag to draw the {active === "numeric" ? "figures" : "words"} box; drag a box to move it, its corners to resize. Keep each box tight to the handwriting: a few extra pixels of margin can change what the model reads. No automatic field detection.
+        {bitmap.width} × {bitmap.height} px after EXIF orientation · drag to draw the {active === "numeric" ? "figures" : "words"} box; drag a box to move it, its corners to resize. Keep each box tight to the handwriting: a few extra pixels of margin can change what the model reads. Suggested boxes come from the layout and the ink, not from the recognition model; on synthetic cheques both were usable about 6 times in 10, so always check them.
       </p>
       <div className="ws-roi-previews">
         <RoiPreview bitmap={bitmap} roi={rois.numeric} field="numeric" />

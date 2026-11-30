@@ -61,6 +61,19 @@ SHARED_REF = re.compile(r"\b(?:my|this|the current|that|the last)\s+(?:result|ch
                         r"verification|recognition|response)\b|\bexplain (?:my|this|the) (?:result|reading|decision)\b", re.I)
 HOW_TO = re.compile(r"^\s*(?:how (?:do|can|should) i|where (?:is|are|can|do)|can i|what can i)\b", re.I)
 DEICTIC = re.compile(r"\b(?:it|this|that)\b", re.I)
+# A short question that points back ("did it perform better?", "show me those results") is a follow-up.
+FOLLOW_UP = re.compile(r"\b(?:it|its|that|those|these|they|them|their|this one|the same)\b|^\s*(?:and|also|then|what about|how about)\b", re.I)
+# Questions about a whole category favour that category's entries (list-style questions).
+CATEGORY_INTENTS = [
+    (("limitations",), re.compile(r"\blimitations?\b|\bweakness|\bdrawbacks?\b|\bcaveats?\b|\bshortcomings?\b|\bcannot do\b", re.I)),
+    # Comparisons always need the significance caveat, which lives with the limitations.
+    (("research", "limitations"), re.compile(r"\bbetter\b|\bworse\b|\bimprov\w*|\bcompar\w*|\bperform\w*|\bversus\b|\bvs\.?\b", re.I)),
+]
+CATEGORY_BONUS = 2.5
+# A comparison of the two methods is always answered with the significance caveat in its evidence.
+METHOD_COMPARISON = re.compile(r"(?=.*\b(?:athn|baseline|proposed|method|methods|it)\b)(?=.*\b(?:better|worse|improv\w*|compar\w*|"
+                               r"outperform\w*|perform\w*|versus|vs\.?|significant\w*|equivalent)\b)", re.I | re.S)
+REQUIRED_CAVEAT = "limits.not-significant"
 # Words that say something went wrong without saying what.
 GENERIC = {"fail", "work", "happen", "wrong", "problem", "broken", "issue", "go", "break", "stop", "matter"}
 TROUBLE = re.compile(r"\berrors?\b|\boffline\b|time[d]? ?out|\bbusy\b|\bcors\b|\bunavailable\b|\bfail(?:ed|s|ure)?\b|\brejected\b|"
@@ -84,7 +97,7 @@ ACTION_RULES = [
     (re.compile(r"(?:verify|check) a (?:full |whole )?cheque|full[- ]cheque", re.I), {"type": "start_tour", "tour": "verify-full-cheque"}),
     (re.compile(r"compar\w* both|both methods|baseline (?:and|versus|vs\.?) athn on", re.I), {"type": "start_tour", "tour": "recognize-compare"}),
     (re.compile(r"benchmark charts?|read (?:the )?(?:benchmark|research)", re.I), {"type": "start_tour", "tour": "read-benchmarks"}),
-    (re.compile(r"research (?:results|benchmarks)|decision results|benchmark page", re.I), {"type": "navigate", "route": "benchmarks"}),
+    (re.compile(r"research (?:results|benchmarks)|decision results|benchmark page|show (?:me )?(?:those|the|these) (?:results|numbers|benchmarks)", re.I), {"type": "navigate", "route": "benchmarks"}),
     (re.compile(r"box toggle|(?:figures|words) (?:and|or) (?:figures|words) box", re.I), {"type": "highlight", "target": "verify.box-toggle"}),
     (re.compile(r"\bzoom\b", re.I), {"type": "highlight", "target": "verify.zoom"}),
     (re.compile(r"preparation selector|mode selector|choose (?:baseline|athn)", re.I), {"type": "highlight", "target": "lab.mode"}),
@@ -143,8 +156,21 @@ def sanitise_context(context: dict | None) -> dict:
             "parseStatus": [f.get("parseStatus") for f in r.get("fields", []) if f.get("parseStatus") in ("parsed", "unparseable")],
         }
     lab = context.get("lab")
-    if isinstance(lab, dict) and isinstance(lab.get("boxes"), dict):
-        out["boxes"] = {k: bool(v) for k, v in lab["boxes"].items() if k in ("figures", "words")}
+    if isinstance(lab, dict):
+        if isinstance(lab.get("boxes"), dict):
+            out["boxes"] = {k: bool(v) for k, v in lab["boxes"].items() if k in ("figures", "words")}
+        keep = {}
+        if lab.get("kind") in ("recognition", "verification"):
+            keep["kind"] = lab["kind"]
+        if lab.get("source") in ("sample", "upload", "cheque", "crops"):
+            keep["source"] = lab["source"]
+        if lab.get("mode") in ("baseline", "proposed", "both"):
+            keep["mode"] = lab["mode"]
+        for k in ("inputReady", "busy"):
+            if isinstance(lab.get(k), bool):
+                keep[k] = lab[k]
+        if keep:
+            out["lab"] = keep
     return out
 
 
@@ -188,8 +214,14 @@ class Retriever:
     # ---------------------------------------------------------------- ranking
     def rank_entries(self, query: str, method: str) -> tuple[list[tuple[str, float]], dict]:
         info: dict = {"method": method}
-        bm = self.bm25.search(query, k=20)
+        bm = self.bm25.search(query, k=40)
         info["bm25_top"] = round(bm[0][1], 3) if bm else 0.0
+        boosts = sorted({c for cats, p in CATEGORY_INTENTS if p.search(query) for c in cats})
+        if boosts and bm:
+            bm = sorted(((i, s + (CATEGORY_BONUS if self.entries[i]["category"] in boosts else 0.0)) for i, s in bm),
+                        key=lambda x: (-x[1], x[0]))
+            info["category_boost"] = boosts
+        bm = bm[:20]
         sem_ok = self.semantic is not None and self.semantic.available
         if method in ("semantic", "hybrid") and not sem_ok:
             info["fallback"] = "bm25"
@@ -212,9 +244,14 @@ class Retriever:
         return info["bm25_top"] >= BM25_FLOOR
 
     # ---------------------------------------------------------------- main entry
-    def retrieve(self, question: str, context: dict | None = None, method: str | None = None) -> RetrievalResponse:
+    def retrieve(self, question: str, context: dict | None = None, method: str | None = None,
+                 history: list[str] | None = None) -> RetrievalResponse:
+        """`history` holds the user's earlier questions (most recent last). It is data: it only widens the
+        retrieval query of a short follow-up and never changes routing rules or actions."""
         method = method or self.method
         q = re.sub(r"[\x00-\x1f\x7f]", " ", str(question))[:MAX_QUESTION].strip()
+        prior = [re.sub(r"[\x00-\x1f\x7f]", " ", str(h))[:400] for h in (history or []) if isinstance(h, str) and h.strip()]
+        follow_up = bool(prior) and len(tokens(q)) <= 7 and bool(FOLLOW_UP.search(q))
         ctx = sanitise_context(context)
         resp = RetrievalResponse(query=q, route="documentation", disposition="answer", evidence_status="sufficient")
         resp.flags = [name for name, p in FLAG_RULES if p.search(q)]
@@ -228,14 +265,16 @@ class Retriever:
             resp.retrieval.setdefault("method", method)
             return resp
 
-        query = q
+        query = f"{prior[-1]} {q}" if follow_up else q
         # Shared results add their reason codes and decision to the query (never raw text).
         shared_ref = bool(SHARED_REF.search(q)) and not HOW_TO.search(q)
         if shared_ref and ctx.get("resultShared"):
             r = ctx["result"]
             query = " ".join([q, r.get("decision") or ""] + r.get("reasons", []))
-        fact_result = self.facts.lookup(q)
+        fact_result = self.facts.lookup(f"{prior[-1]} {q}" if follow_up and not self.facts.lookup(q).facts else q)
         self._attach(resp, query, method)
+        if follow_up:
+            resp.reasons.append("follow_up_used_previous_question")
         sufficient = self.sufficient(resp.retrieval)
 
         # 2. Requests Pip must decline, with the documented limitation as evidence.
@@ -273,7 +312,7 @@ class Retriever:
             resp.ambiguity = fact_result.ambiguity
             return resp
         content = tokens(q)
-        if content and set(content) <= GENERIC and DEICTIC.search(q) and not ctx.get("lastError"):
+        if content and set(content) <= GENERIC and DEICTIC.search(q) and not ctx.get("lastError") and not follow_up:
             resp.route, resp.disposition, resp.evidence_status = "ambiguous", "clarify", "ambiguous"
             resp.ambiguity = {"slot": "subject", "reason": "the question does not say what 'it' refers to", "candidates": []}
             resp.missing_context.append("subject")
@@ -301,10 +340,14 @@ class Retriever:
     def _attach(self, resp: RetrievalResponse, query: str, method: str, add_query: str = ""):
         ranked, info = self.rank_entries(query + (" " + add_query if add_query else ""), method)
         info["ranking"] = [{"id": i, "score": round(s, 4)} for i, s in ranked[:10]]
+        extra = []
+        if METHOD_COMPARISON.search(query) and REQUIRED_CAVEAT in self.entries and REQUIRED_CAVEAT not in [i for i, _ in ranked[:TOP_K]]:
+            extra = [(REQUIRED_CAVEAT, 0.0)]             # added as extra evidence; never displaces a retrieved entry
+            info["required_caveat"] = REQUIRED_CAVEAT
         resp.retrieval = info
         resp.entries = []
         seen_sources = set()
-        for rank, (eid, score) in enumerate(ranked[:TOP_K], start=1):
+        for rank, (eid, score) in enumerate(ranked[:TOP_K] + extra, start=1):
             e = self.entries[eid]
             resp.entries.append({"id": eid, "rank": rank, "score": round(score, 4), "title": e["title"],
                                  "category": e["category"], "sources": e["sources"]})

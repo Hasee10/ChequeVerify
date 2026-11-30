@@ -80,6 +80,15 @@ export function Dashboard() {
   const benchmark = capture.responses.benchmark as BenchmarkResult | undefined;
   const [download, setDownload] = useState("");
   const [drawer, setDrawer] = useState<"activity" | "samples" | "provenance" | null>(null);
+  // Pip may ask to open a read-only drawer; nothing else.
+  useEffect(() => {
+    const open = (e: Event) => {
+      const d = (e as CustomEvent).detail?.drawer;
+      if (d === "samples" || d === "activity" || d === "provenance") setDrawer(d);
+    };
+    window.addEventListener("pip:open-drawer", open);
+    return () => window.removeEventListener("pip:open-drawer", open);
+  }, []);
   useEffect(() => {
     const next = URL.createObjectURL(
       new Blob([JSON.stringify(runs, null, 2)], { type: "application/json" }),
@@ -96,7 +105,7 @@ export function Dashboard() {
           <p className="eyebrow">CHEQUEVERIFY / OBSERVATION DESK</p>
           <h1>Your evidence. In focus.</h1>
         </div>
-        <section className="ws-kpis" aria-label="Live session indicators">
+        <section className="ws-kpis" aria-label="Live session indicators" data-pip-target="dashboard.kpis">
           <div>
             <span>Live requests</span>
             <strong>{stats.requests}</strong>
@@ -152,10 +161,10 @@ export function Dashboard() {
             ))}
           </ul>
           <div className="ws-launch-actions">
-            <Link className="button primary" to="/verify">
+            <Link className="button primary" to="/verify" data-pip-target="dashboard.verify">
               <ScanLine size={17} /> Verify a cheque
             </Link>
-            <Link className="button primary alt" to="/recognize">
+            <Link className="button primary alt" to="/recognize" data-pip-target="dashboard.recognise">
               <TextSearch size={17} /> Recognise a field
             </Link>
             <button className="button ghost" onClick={() => setDrawer("samples")}>
@@ -215,6 +224,7 @@ export function Dashboard() {
           <div className="ws-engine-actions">
             <button
               className="button secondary"
+              data-pip-target="dashboard.check-connection"
               disabled={system.loading}
               onClick={() => void system.refresh()}
             >
@@ -228,7 +238,7 @@ export function Dashboard() {
       </div>
 
       <div className="ws-row ws-row-activity">
-        <section className="ws-panel ws-activity" aria-labelledby="ws-activity-title">
+        <section className="ws-panel ws-activity" aria-labelledby="ws-activity-title" data-pip-target="dashboard.activity">
           <div className="ws-panel-head">
             <div>
               <p className="eyebrow">THIS TAB / LIVE ACTIVITY</p>
@@ -243,6 +253,7 @@ export function Dashboard() {
               <a
                 href={download}
                 download="chequeverify-session.json"
+                data-pip-target="dashboard.export"
                 className="button secondary"
                 aria-disabled={!runs.length}
                 onClick={(e) => { if (!runs.length) e.preventDefault(); }}
@@ -253,6 +264,7 @@ export function Dashboard() {
                 className="icon-button"
                 disabled={!runs.length}
                 aria-label="Clear session history"
+                data-pip-target="dashboard.clear"
                 title="Clear session history"
                 onClick={clearRuns}
               >
@@ -274,7 +286,7 @@ export function Dashboard() {
             Response metadata stays in this tab's session storage. Uploaded images are not saved.
           </p>
         </section>
-        <section className="ws-panel ws-research" aria-labelledby="ws-research-title">
+        <section className="ws-panel ws-research" aria-labelledby="ws-research-title" data-pip-target="dashboard.research">
           <div className="ws-panel-head">
             <div>
               <p className="eyebrow">FROZEN RESEARCH · SEPARATE FROM YOUR SESSION</p>

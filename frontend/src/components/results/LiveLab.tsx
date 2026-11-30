@@ -10,6 +10,7 @@ import { recordRun } from "../../lib/sessionRuns";
 import { FieldResultCard } from "./ResultDetails";
 import { ChequeRoiEditor, MIN_ROI_PX, roiField, roiToPixels, type Roi, type RoiField } from "./ChequeRoiEditor";
 import { Drawer } from "../ui/Drawer";
+import { publishLab, reasonCodes } from "../../lib/pipContext";
 
 /** Upload limits from the API contract: PNG/JPEG, 8 MiB per file. */
 export const MAX_UPLOAD_BYTES = 8 * 1024 * 1024;
@@ -29,11 +30,11 @@ function usePreview(file: File | null) {
   }, [file]);
   return url;
 }
-function UploadField({ label, file, onFile, disabled }: {
-  label: string; file: File | null; onFile: (f: File) => void; disabled: boolean;
+function UploadField({ label, file, onFile, disabled, pipTarget }: {
+  label: string; file: File | null; onFile: (f: File) => void; disabled: boolean; pipTarget?: string;
 }) {
   return (
-    <label className="lab-upload ws-upload">
+    <label className="lab-upload ws-upload" data-pip-target={pipTarget}>
       <UploadCloud size={18} />
       <strong>{label}</strong>
       <span>{file ? `${file.name} · ${(file.size / 1024).toFixed(0)} KB` : "PNG or JPEG · up to 8 MB"}</span>
@@ -265,6 +266,26 @@ export function LiveLab({ kind }: { kind: "recognition" | "verification" }) {
   const current = steps.findIndex((s) => !s.done);
   const methods = mode === "both" ? (["baseline", "proposed"] as const) : [mode];
   const both = responses.baseline && responses.proposed;
+  // Pip sees enumerations and codes only: never images, file names, raw text or amounts.
+  const errorInfo = error instanceof ApiError ? { status: error.status, code: error.code } : error ? { status: null, code: "client_error" } : null;
+  const resultInfo = kind === "verification"
+    ? verification && { requestId: verification.request_id, decision: verification.decision, reasons: reasonCodes(verification.reasons),
+        parseStatus: [verification.numeric.parse_status, verification.written.parse_status] }
+    : hasResult ? { requestId: (responses.baseline ?? responses.proposed)?.request_id ?? null, reasons: [],
+        parseStatus: (["baseline", "proposed"] as const).flatMap((m) => (responses[m] ? [responses[m]!.parse_status] : [])) } : null;
+  useEffect(() => {
+    publishLab({
+      kind, source, mode: kind === "verification" ? verifyMode : mode, inputReady: !problem, busy,
+      ...(source === "cheque" ? { boxes: { figures: Boolean(rois.numeric), words: Boolean(rois.written) } } : {}),
+      lastError: errorInfo, result: resultInfo || null,
+    });
+  });
+  useEffect(() => () => publishLab(null), []);
+  useEffect(() => {
+    const open = (e: Event) => { if ((e as CustomEvent).detail?.drawer === "sample-library" && kind === "recognition") setLibrary(true); };
+    window.addEventListener("pip:open-drawer", open);
+    return () => window.removeEventListener("pip:open-drawer", open);
+  }, [kind]);
   const sources: { id: Source; label: string }[] = kind === "recognition"
     ? [{ id: "sample", label: "Sample library" }, { id: "upload", label: "Upload a crop" }]
     : [{ id: "cheque", label: "Full cheque" }, { id: "crops", label: "Two field crops" }, { id: "sample", label: "Sample library" }];
@@ -273,7 +294,7 @@ export function LiveLab({ kind }: { kind: "recognition" | "verification" }) {
       <section className="ws-panel ws-lab-input" aria-labelledby={`${kind}-input-title`}>
         <div className="ws-panel-head">
           <h2 id={`${kind}-input-title`}>Input evidence</h2>
-          <div className="segmented" role="group" aria-label="Input source">
+          <div className="segmented" role="group" aria-label="Input source" data-pip-target="lab.input-source">
             {sources.map((v) => (
               <button key={v.id} aria-pressed={source === v.id} disabled={busy} onClick={() => { setSource(v.id); reset(); }}>
                 {v.label}
@@ -282,7 +303,7 @@ export function LiveLab({ kind }: { kind: "recognition" | "verification" }) {
           </div>
         </div>
         {steps.length > 0 && (
-          <ol className="ws-steps" aria-label="Verification steps">
+          <ol className="ws-steps" aria-label="Verification steps" data-pip-target="verify.steps">
             {steps.map((s, i) => (
               <li key={s.label} data-state={s.done ? "done" : i === current ? "current" : "todo"} aria-current={i === current ? "step" : undefined}>
                 <span aria-hidden="true">{s.done ? "✓" : i + 1}</span>
@@ -296,7 +317,7 @@ export function LiveLab({ kind }: { kind: "recognition" | "verification" }) {
           <div className="ws-sample-picker">
             <label>
               <span>Sample</span>
-              <select aria-label="Development sample" value={sample.id} disabled={busy}
+              <select data-pip-target="recognize.sample" aria-label="Development sample" value={sample.id} disabled={busy}
                 onChange={(e) => { const s = labSamples.find((x) => x.id === e.target.value)!; setSampleId(s.id); reset(); setMode(s.field_type === "written" ? "baseline" : "both"); }}>
                 {labSamples.map((s) => (
                   <option key={s.id} value={s.id}>
@@ -322,7 +343,7 @@ export function LiveLab({ kind }: { kind: "recognition" | "verification" }) {
         {kind === "verification" && source === "sample" && (
           <label className="ws-inline-select">
             <span>Recorded sheet</span>
-            <select aria-label="Verification sample" value={sheet?.id ?? ""} disabled={busy}
+            <select data-pip-target="verify.sample" aria-label="Verification sample" value={sheet?.id ?? ""} disabled={busy}
               onChange={(e) => { setSheetId(e.target.value); reset(); }}>
               {sheets.map((s) => (
                 <option key={s.id} value={s.id}>
@@ -341,7 +362,7 @@ export function LiveLab({ kind }: { kind: "recognition" | "verification" }) {
               </div>
             </>
           ) : (
-            <UploadField label="Upload a cheque image" file={null} onFile={(f) => chooseFile(f, "cheque")} disabled={busy} />
+            <UploadField pipTarget="verify.upload" label="Upload a cheque image" file={null} onFile={(f) => chooseFile(f, "cheque")} disabled={busy} />
           )
         )}
 
@@ -364,7 +385,7 @@ export function LiveLab({ kind }: { kind: "recognition" | "verification" }) {
           {kind === "recognition" && (
             <label>
               <span>Field type</span>
-              <select aria-label="Field type" value={source === "sample" ? sample.field_type : fieldType} disabled={busy || source === "sample"}
+              <select data-pip-target="recognize.field-type" aria-label="Field type" value={source === "sample" ? sample.field_type : fieldType} disabled={busy || source === "sample"}
                 onChange={(e) => { setFieldType(e.target.value as typeof fieldType); reset(); }}>
                 <option value="numeric">Figures (numeric)</option>
                 <option value="written">Words (English amount)</option>
@@ -373,7 +394,7 @@ export function LiveLab({ kind }: { kind: "recognition" | "verification" }) {
           )}
           <label>
             <span>Preparation</span>
-            <select aria-label="Recognition preparation" value={kind === "verification" ? verifyMode : mode} disabled={busy}
+            <select data-pip-target="lab.mode" aria-label="Recognition preparation" value={kind === "verification" ? verifyMode : mode} disabled={busy}
               onChange={(e) => { setMode(e.target.value as typeof mode); reset(); }}>
               {kind === "recognition" && <option value="both">Compare both methods</option>}
               <option value="baseline">Baseline</option>
@@ -381,7 +402,7 @@ export function LiveLab({ kind }: { kind: "recognition" | "verification" }) {
             </select>
           </label>
           <div className="ws-run">
-            <button className="button primary" onClick={() => void run()} disabled={busy || !ready || Boolean(problem)}>
+            <button className="button primary" data-pip-target={kind === "recognition" ? "recognize.run" : "verify.run"} onClick={() => void run()} disabled={busy || !ready || Boolean(problem)}>
               <Play size={15} />
               {kind === "recognition" ? "Run recognition" : "Compare amounts"}
             </button>
@@ -406,11 +427,11 @@ export function LiveLab({ kind }: { kind: "recognition" | "verification" }) {
         {error && <ErrorPanel error={error} />}
         <p className="ws-footnote">
           Use synthetic or consented images only. Uploads are processed in memory and not stored.
-          {kind === "recognition" ? " Compare both sends identical bytes, one method after the other." : " No automatic field detection."}
+          {kind === "recognition" ? " Compare both sends identical bytes, one method after the other." : " Both boxes are suggested from the layout and the ink; check them before comparing."}
         </p>
       </section>
 
-      <section className="ws-panel ws-lab-output" ref={output} tabIndex={-1} aria-label="Model result" aria-live="polite">
+      <section className="ws-panel ws-lab-output" ref={output} tabIndex={-1} aria-label="Model result" aria-live="polite" data-pip-target="lab.result">
         <div className="ws-panel-head">
           <h2>Result</h2>
           {stamp ? (
@@ -425,7 +446,7 @@ export function LiveLab({ kind }: { kind: "recognition" | "verification" }) {
             <>
               {both && (
                 // Derived only from the two responses shown below; no score or confidence is implied.
-                <dl className="ws-compare-strip" aria-label="Baseline and ATHN compared">
+                <dl className="ws-compare-strip" aria-label="Baseline and ATHN compared" data-pip-target="recognize.compare-summary">
                   <div>
                     <dt>Raw text</dt>
                     <dd>{responses.baseline!.raw_text === responses.proposed!.raw_text ? "Same text from both methods" : "The methods read different text"}</dd>
