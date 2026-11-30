@@ -1,4 +1,4 @@
-"""Bounded live inference over frontend/demo_samples against the running frozen backend.
+"""Bounded live inference over frontend/samples against the running frozen backend.
 Each request runs once (no retries). Raw predictions are recorded unchanged; correctness is scored
 separately from API success.  Usage (repository root, backend on 127.0.0.1:8000):
     py -3.11 frontend/scripts/run_demo_inference.py
@@ -14,7 +14,7 @@ import uuid
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-DEMO = REPO / "frontend" / "demo_samples"
+DEMO = REPO / "frontend" / "samples"
 API = "http://127.0.0.1:8000"
 OUT = DEMO / "live_results.json"
 rng = random.Random(20261130)

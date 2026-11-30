@@ -22,7 +22,7 @@ export default defineConfig({
     strictPort: true,
     // assistant/ is server-only (the Pip service and its knowledge files): never serve it to the browser.
     // Vite's defaults are repeated because setting deny replaces them.
-    fs: { deny: [".env", ".env.*", "*.{crt,pem}", "**/.git/**", "**/assistant/**", "**/api/*.py", "**/demo_samples/**", "**/.demo-data/**", "**/.venv-data/**"] },
+    fs: { deny: [".env", ".env.*", "*.{crt,pem}", "**/.git/**", "**/assistant/**", "**/api/*.py", "**/frontend/samples/**", "**/.demo-data/**", "**/.venv-data/**"] },
     // Pip's answers: Vercel runs api/pip.py in production; locally `py -3.11 -m pipkb serve` runs the same handler.
     proxy: { "/api/pip": "http://127.0.0.1:8100" },
   },

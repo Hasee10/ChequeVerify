@@ -1,4 +1,4 @@
-"""Build the local demonstration collection frontend/demo_samples/ (git-ignored, never deployed).
+"""Build the local demonstration collection frontend/samples/ (committed curated subset; full datasets stay local).
 
 Run from the repository root with the isolated data environment:
     frontend/.venv-data/Scripts/python frontend/scripts/prepare_demo_samples.py
@@ -24,7 +24,7 @@ import pyarrow.parquet as pq
 from PIL import Image
 
 REPO = Path(__file__).resolve().parents[2]
-OUT = REPO / "frontend" / "demo_samples"
+OUT = REPO / "frontend" / "samples"
 RAW = REPO / "frontend" / ".demo-data"
 sys.path.insert(0, str(REPO / "scripts"))
 from eval_metrics import numeric_value, words_value  # noqa: E402  (frozen parsers, read only)
