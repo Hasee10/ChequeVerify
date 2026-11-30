@@ -16,7 +16,9 @@ for the plan.
 | `actions/actions.json` | Allowlist of routes, URL parameters, controls, drawers and tours Pip may propose | hand |
 | `eval/questions.jsonl`, `eval/fixtures.json` | Evaluation questions with evidence, and context fixtures | hand |
 | `eval/locked.sha256` | Hash of the locked evaluation split | `python -m pipkb lock-eval` |
-| `pipkb/` | Extraction, rendering and validation (standard library only) | code |
+| `pipkb/` | Extraction, rendering, validation and retrieval (standard library only; `semantic.py` is optional) | code |
+| `eval/PIP02_REPORT.md`, `eval/results/pip02_dev.json` | Retrieval evaluation on the development split | report; `eval-dev` |
+| `requirements-semantic.txt` | Pinned packages for the optional semantic retrieval | hand |
 | `tests/` | Validation tests | code |
 
 ## Rules the tests enforce
@@ -39,6 +41,39 @@ py -3.11 -m pipkb check
 py -3.11 -m unittest discover -s tests -t .
 ```
 Run `build` after editing an entry or when a source artifact changes. Run `check` and the tests before committing.
+
+## Retrieval (PIP-02)
+`pipkb.retrieve.Retriever` turns a question and an optional workspace context into a typed
+`RetrievalResponse`, containing:
+- the route and disposition;
+- the evidence status;
+- the top 5 entries, with their sources;
+- exact facts, with provenance and denominators;
+- any ambiguity or missing context;
+- premise checks;
+- proposed actions.
+
+It generates no text and executes nothing. Design, results and remaining failures are in
+[`eval/PIP02_REPORT.md`](eval/PIP02_REPORT.md).
+
+- **Default:** BM25, standard library only, works offline.
+- **Optional:** `semantic` and `hybrid` with BGE-small through fastembed in `.venv`. They fall back to BM25 when the
+  packages or model files are missing.
+
+```powershell
+py -3.11 -m venv .venv
+```
+```powershell
+.venv\Scripts\python -m pip install -r requirements-semantic.txt
+```
+```powershell
+.venv\Scripts\python -m pipkb fetch-model
+```
+```powershell
+.venv\Scripts\python -m pipkb eval-dev
+```
+Model files and cached vectors live in `.cache/`, and the packages in `.venv/`; both are git-ignored. After
+`fetch-model`, loading runs with `HF_HUB_OFFLINE=1` and never contacts the network.
 
 ## Later milestones
 The service in PIP-02 to PIP-04 gets its own virtual environment in `.venv/` (git-ignored) and its own

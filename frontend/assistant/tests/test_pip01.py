@@ -134,7 +134,8 @@ class KnowledgeEntries(unittest.TestCase):
 
     def test_no_secrets_personal_data_or_images_in_the_knowledge_base(self):
         for path in ASSISTANT.rglob("*"):
-            if path.is_dir() or "__pycache__" in path.parts or path.suffix == ".pyc":
+            # .venv and .cache are git-ignored local installs (third-party packages, model files).
+            if path.is_dir() or {"__pycache__", ".venv", ".cache"} & set(path.relative_to(ASSISTANT).parts) or path.suffix == ".pyc":
                 continue
             self.assertNotIn(path.suffix.lower(), {".png", ".jpg", ".jpeg", ".env"}, path)
             if path.suffix in (".json", ".jsonl", ".md"):
