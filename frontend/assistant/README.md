@@ -75,6 +75,33 @@ py -3.11 -m venv .venv
 Model files and cached vectors live in `.cache/`, and the packages in `.venv/`; both are git-ignored. After
 `fetch-model`, loading runs with `HF_HUB_OFFLINE=1` and never contacts the network.
 
+## Cited answers: `/api/pip` (Groq)
+`pipkb.answer.respond` runs retrieval, then asks Groq (`openai/gpt-oss-120b`, falling back once to
+`openai/gpt-oss-20b` on a rate limit). It then validates the answer and returns JSON:
+- `answer`, with `[S#]`/`[F#]` markers;
+- `mode` (`groq` or `local`) and `model`;
+- `route`, `disposition` and `evidence_status`;
+- the cited `sources` (entry, title, path, section) and the cited `facts` (exact value, unit, provenance `kind`, source);
+- proposed `actions`, `ambiguity` and `missing_context`;
+- `validation` (passed, or the fallback reason);
+- `latency_ms`.
+
+**Validation:**
+- Every number must come from the evidence.
+- Citations must refer to the evidence provided.
+- Claims of authenticity, fraud detection, confidence or automatic field detection are rejected.
+
+Any failure, a missing key or a Groq error returns a deterministic local answer from the same evidence.
+Secrets, off-topic, ambiguous and missing-context questions never reach the model.
+
+- **Production:** Vercel runs `frontend/api/pip.py` (standard library). `vercel.json` bundles only
+  `assistant/{pipkb,knowledge,facts,actions}`. Set `GROQ_API_KEY` (and optionally `GROQ_MODEL`,
+  `GROQ_FALLBACK_MODEL`) in the Vercel project. The browser never sees the key.
+- **Local:** run `py -3.11 -m pipkb serve` (port 8100) with `GROQ_API_KEY` set in that shell, then
+  `npm run dev`. Vite proxies `/api/pip` to it.
+- **Groq limits** measured on this key: 8,000 tokens per minute per model, and an answer uses about
+  1,000–2,000 tokens. Beyond that Pip answers locally and says so.
+
 ## Later milestones
 The service in PIP-02 to PIP-04 gets its own virtual environment in `.venv/` (git-ignored) and its own
 `requirements.txt`. It reads `GROQ_API_KEY` from its environment only, never from a file in this repository.

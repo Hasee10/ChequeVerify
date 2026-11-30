@@ -285,3 +285,19 @@ html body .app-shell .benchmark-page .bar-axis span { font-size: 12.5px; }
   .timing-axis .timing-label-col { display: none; }
   .ws-facts > div { grid-template-columns: 1fr; gap: 2px; }
 }
+
+/* Pip replies with their evidence (cited answers from /api/pip). Same panel and palette. */
+html body .guide-panel .guide-messages { max-height: min(420px, 55vh); }
+html body .guide-panel .guide-reply { display: grid; gap: 8px; }
+html body .guide-panel .guide-answer { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
+html body .guide-panel .guide-facts, html body .guide-panel .guide-cites {
+  list-style: none; margin: 0; padding: 8px 0 0; display: grid; gap: 6px; border-top: 1px solid #dccfe2; font-size: 12px; line-height: 1.45;
+}
+html body .guide-panel .guide-facts li small, html body .guide-panel .guide-cites li small {
+  display: block; font-size: 10.5px; color: #806c8c; overflow-wrap: anywhere;
+}
+html body .guide-panel .guide-facts b, html body .guide-panel .guide-cites b { color: #6f5480; font-weight: 600; }
+html body .guide-panel .guide-facts strong { font-variant-numeric: tabular-nums; }
+html body .guide-panel .guide-reply > .guide-source { margin-top: 0; }
+html body .guide-panel .guide-note { font-size: 11px; color: #8a6a4a; }
+html body .guide-panel .guide-thinking { color: #806c8c; font-style: italic; }

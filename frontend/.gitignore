@@ -9,3 +9,7 @@ recordings/
 # The root .gitignore excludes every folder named research/ (meant for the private research/ archive).
 # These are frontend source components, so re-include them.
 !src/components/research/
+# Local demonstration data extracted from downloaded datasets (never committed or deployed)
+demo_samples/
+.demo-data/
+.venv-data/

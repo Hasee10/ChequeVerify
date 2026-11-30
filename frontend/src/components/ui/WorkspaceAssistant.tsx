@@ -15,14 +15,13 @@ export function GuideCharacter({ greet = 0 }: { greet?: number }) {
 }
 // Guidance text and its service live in lib/guideService (local only today).
 export { guideAnswer, guideIntro } from "../../lib/guideService";
-import { guideIntro, guideService, type GuideReply } from "../../lib/guideService";
+import { factProvenance, guideIntro, guideService, type GuideReply } from "../../lib/guideService";
 export function WorkspaceAssistant() {
   const panelId = useId();
   const [open, setOpen] = useState(false),
     [question, setQuestion] = useState("");
-  const [messages, setMessages] = useState<
-    { role: "user" | "guide"; text: string; source?: GuideReply["source"] }[]
-  >([]);
+  const [messages, setMessages] = useState<({ role: "user"; text: string } | ({ role: "guide" } & GuideReply))[]>([]);
+  const [thinking, setThinking] = useState(false);
   const location = useLocation(),
     runs = useSessionRuns();
   const trigger = useRef<HTMLButtonElement>(null),
@@ -42,12 +41,17 @@ export function WorkspaceAssistant() {
     log.current?.scrollTo({ top: log.current.scrollHeight });
   }, [messages]);
   async function ask(value: string) {
-    if (!value.trim()) return;
+    if (!value.trim() || thinking) return;
     const text = value.slice(0, 500);
     setMessages((m) => [...m, { role: "user", text }]);
     setQuestion("");
-    const reply = await guideService.ask(text, { pathname: location.pathname });
-    setMessages((m) => [...m, { role: "guide", text: reply.text, source: reply.source }]);
+    setThinking(true);
+    try {
+      const reply = await guideService.ask(text, { pathname: location.pathname });
+      setMessages((m) => [...m, { role: "guide", ...reply }]);
+    } finally {
+      setThinking(false);
+    }
   }
   const suggestions =
     location.pathname === "/verify"
@@ -89,7 +93,7 @@ export function WorkspaceAssistant() {
           <header>
             <div>
               <strong>Pip / Field guide</strong>
-              <small>{guideService.label} · fixed text, no AI service</small>
+              <small>Answers cite project sources · not a verdict on any cheque</small>
             </div>
             <button onClick={close} aria-label="Close field guide panel">
               <X size={18} />
@@ -107,16 +111,51 @@ export function WorkspaceAssistant() {
                 ? `${runs.length} live requests recorded in this tab.`
                 : "Your live session is ready to start."}
             </p>
-            {messages.map((m, i) => (
-              <p key={i} className={`guide-bubble ${m.role}`}>
-                {m.text}
-                {m.role === "guide" && (
+            {messages.map((m, i) =>
+              m.role === "user" ? (
+                <p key={i} className="guide-bubble user">{m.text}</p>
+              ) : (
+                <div key={i} className="guide-bubble guide guide-reply">
+                  <p className="guide-answer">{m.text}</p>
+                  {!!m.facts?.length && (
+                    <ul className="guide-facts" aria-label="Exact values used">
+                      {m.facts.map((f) => (
+                        <li key={f.ref}>
+                          <b>[{f.ref}]</b> {f.label}:{" "}
+                          <strong>
+                            {Array.isArray(f.value) ? f.value.join(", ") : String(f.value)}
+                            {f.unit && !Array.isArray(f.value) ? ` ${f.unit}` : ""}
+                          </strong>
+                          <small>{factProvenance(f.kind)}</small>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {!!m.sources?.length && (
+                    <ul className="guide-cites" aria-label="Sources">
+                      {m.sources.map((s) => (
+                        <li key={s.ref} title={`${s.path} § ${s.section}`}>
+                          <b>[{s.ref}]</b> {s.title} <small>{s.path}</small>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                   <small className="guide-source">
-                    {m.source === "remote" ? "Generated reply" : "Local guidance"}
+                    {m.source === "server"
+                      ? m.mode === "groq"
+                        ? "AI answer from cited project sources"
+                        : "Local guidance from project sources"
+                      : "Local guidance"}
                   </small>
-                )}
+                  {m.notice && m.source === "local" && <small className="guide-note">{m.notice}</small>}
+                </div>
+              ),
+            )}
+            {thinking && (
+              <p className="guide-bubble guide guide-thinking" role="status">
+                Checking the project sources…
               </p>
-            ))}
+            )}
           </div>
           <div className="guide-suggestions">
             {suggestions.map((q) => (
@@ -136,13 +175,13 @@ export function WorkspaceAssistant() {
           >
             <input
               ref={input}
-              aria-label="Ask the local field guide"
+              aria-label="Ask Pip, the field guide"
               value={question}
               onChange={(e) => setQuestion(e.target.value)}
               maxLength={500}
               placeholder="Ask about the workspace…"
             />
-            <button disabled={!question.trim()} aria-label="Ask Pip">
+            <button disabled={!question.trim() || thinking} aria-label="Ask Pip">
               <Send size={17} />
             </button>
           </form>
