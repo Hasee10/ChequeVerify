@@ -1,0 +1,5620 @@
+[
+ {
+  "id": "TAXIS_4540f39147",
+  "kind": "syn",
+  "gt": "Two Thousand Two Hundred and Seventy Six",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 9.0,
+   "runs": 2
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     6,
+     290,
+     18
+    ],
+    "words": null,
+    "ambiguous_gaps": [
+     "2",
+     "3",
+     "2",
+     "2",
+     "2",
+     "2",
+     "3",
+     "2",
+     "2",
+     "2",
+     "2",
+     "2"
+    ]
+   }
+  ],
+  "whole_baseline": {
+   "raw": "serarasesseradessiain",
+   "value": null,
+   "score": -2.7616,
+   "shape": [
+    1,
+    3,
+    30,
+    290
+   ],
+   "s": 8.0441,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "serarasesseradessiain"
+  ],
+  "words_baseline": [
+   "may"
+  ],
+  "whole_proposed": {
+   "raw": "Inthounduratusuoususery",
+   "value": null,
+   "score": -2.749,
+   "shape": [
+    1,
+    3,
+    92,
+    892
+   ],
+   "s": 8.4051,
+   "athn_scale": 3.0769,
+   "est_h": 15.6
+  },
+  "lines_proposed": [
+   "Inthounduratusuoususery"
+  ],
+  "words_proposed": [
+   "Intaroundnderentiusin"
+  ]
+ },
+ {
+  "id": "TAXIS_81ea2f2efe",
+  "kind": "syn",
+  "gt": "Four Thousand Five Hundred and Seven",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 14.0,
+   "runs": 1
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     0,
+     290,
+     24
+    ],
+    "words": [
+     [
+      0,
+      0,
+      223,
+      24
+     ]
+    ],
+    "ambiguous_gaps": []
+   }
+  ],
+  "whole_baseline": {
+   "raw": "sincomasincomasining",
+   "value": null,
+   "score": -2.6389,
+   "shape": [
+    1,
+    3,
+    30,
+    290
+   ],
+   "s": 10.5711,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "sincomasincomasining"
+  ],
+  "words_baseline": [
+   "carancomaning"
+  ],
+  "whole_proposed": {
+   "raw": "araresererararanderderardencer",
+   "value": null,
+   "score": -2.9383,
+   "shape": [
+    1,
+    3,
+    101,
+    980
+   ],
+   "s": 37.8974,
+   "athn_scale": 3.3803,
+   "est_h": 14.2
+  },
+  "lines_proposed": [
+   "araresererararanderderardencer"
+  ],
+  "words_proposed": [
+   "Juserarararararderenderdeder"
+  ]
+ },
+ {
+  "id": "TAXIS_3c6de6b6d0",
+  "kind": "syn",
+  "gt": "Nine Thousand Seven Hundred and Eighty Eight",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 8.0,
+   "runs": 1
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     7,
+     290,
+     28
+    ],
+    "words": null,
+    "ambiguous_gaps": [
+     "2",
+     "3",
+     "3",
+     "3",
+     "3",
+     "2",
+     "2"
+    ]
+   }
+  ],
+  "whole_baseline": {
+   "raw": "comecleseseded",
+   "value": null,
+   "score": -1.9075,
+   "shape": [
+    1,
+    3,
+    30,
+    290
+   ],
+   "s": 0.9074,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "comecleseseded"
+  ],
+  "words_baseline": [
+   "suacalalaician"
+  ],
+  "whole_proposed": {
+   "raw": "resuailllisouandulalulisigite",
+   "value": null,
+   "score": -3.601,
+   "shape": [
+    1,
+    3,
+    84,
+    809
+   ],
+   "s": 23.154,
+   "athn_scale": 2.7907,
+   "est_h": 17.200000000000003
+  },
+  "lines_proposed": [
+   "resuailllisouandulalulisigite"
+  ],
+  "words_proposed": [
+   "cuoullluacoullardidulitigit"
+  ]
+ },
+ {
+  "id": "TAXIS_98f2663932",
+  "kind": "syn",
+  "gt": "One Thousand Two Hundred and Twenty One",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 9.0,
+   "runs": 2
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     7,
+     290,
+     22
+    ],
+    "words": [
+     [
+      8,
+      7,
+      23,
+      22
+     ],
+     [
+      34,
+      7,
+      52,
+      22
+     ],
+     [
+      80,
+      7,
+      85,
+      22
+     ],
+     [
+      87,
+      7,
+      106,
+      22
+     ],
+     [
+      115,
+      7,
+      136,
+      22
+     ],
+     [
+      147,
+      7,
+      152,
+      22
+     ],
+     [
+      161,
+      7,
+      166,
+      22
+     ],
+     [
+      177,
+      7,
+      208,
+      22
+     ],
+     [
+      217,
+      7,
+      228,
+      22
+     ],
+     [
+      232,
+      7,
+      246,
+      22
+     ]
+    ],
+    "ambiguous_gaps": []
+   }
+  ],
+  "whole_baseline": {
+   "raw": "cominusinge",
+   "value": null,
+   "score": -1.5011,
+   "shape": [
+    1,
+    3,
+    30,
+    290
+   ],
+   "s": 0.6926,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "cominusinge"
+  ],
+  "words_baseline": [
+   "8",
+   "3",
+   "1",
+   "3",
+   "a",
+   "1",
+   "1",
+   "3",
+   "I",
+   "8"
+  ],
+  "whole_proposed": {
+   "raw": "Indurandentione",
+   "value": null,
+   "score": -2.7027,
+   "shape": [
+    1,
+    3,
+    106,
+    1024
+   ],
+   "s": 31.5305,
+   "athn_scale": 3.531,
+   "est_h": 12.0
+  },
+  "lines_proposed": [
+   "Indurandentione"
+  ],
+  "words_proposed": [
+   "9",
+   "or",
+   "1",
+   "Ju",
+   "H",
+   "1",
+   "1",
+   "D.Ju",
+   "te",
+   "0"
+  ]
+ },
+ {
+  "id": "TAXIS_f44857182f",
+  "kind": "syn",
+  "gt": "Three Thousand One Hundred and Seventy Nine",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 9.0,
+   "runs": 1
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     7,
+     290,
+     22
+    ],
+    "words": [
+     [
+      8,
+      7,
+      39,
+      22
+     ],
+     [
+      41,
+      7,
+      90,
+      22
+     ],
+     [
+      92,
+      7,
+      114,
+      22
+     ],
+     [
+      116,
+      7,
+      159,
+      22
+     ],
+     [
+      161,
+      7,
+      225,
+      22
+     ],
+     [
+      228,
+      7,
+      251,
+      22
+     ]
+    ],
+    "ambiguous_gaps": []
+   }
+  ],
+  "whole_baseline": {
+   "raw": "inisimamanserassiming",
+   "value": null,
+   "score": -3.4571,
+   "shape": [
+    1,
+    3,
+    30,
+    290
+   ],
+   "s": 8.5953,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "inisimamanserassiming"
+  ],
+  "words_baseline": [
+   "ay",
+   "may",
+   "ay",
+   "any",
+   "any",
+   "ay"
+  ],
+  "whole_proposed": {
+   "raw": "reseseraronsondnserensentione",
+   "value": null,
+   "score": -2.8158,
+   "shape": [
+    1,
+    3,
+    106,
+    1024
+   ],
+   "s": 36.8814,
+   "athn_scale": 3.531,
+   "est_h": 10.0
+  },
+  "lines_proposed": [
+   "reseseraronsondnserensentione"
+  ],
+  "words_proposed": [
+   "Three",
+   "Thousand",
+   "One",
+   "Hundred",
+   "andserenry",
+   "Dine"
+  ]
+ },
+ {
+  "id": "TAXIS_ea1f036312",
+  "kind": "syn",
+  "gt": "Eight Thousand Seven Hundred and Sixty",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 9.0,
+   "runs": 2
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     7,
+     290,
+     18
+    ],
+    "words": [
+     [
+      8,
+      7,
+      20,
+      18
+     ],
+     [
+      29,
+      7,
+      60,
+      18
+     ],
+     [
+      87,
+      7,
+      92,
+      18
+     ],
+     [
+      95,
+      7,
+      110,
+      18
+     ],
+     [
+      129,
+      7,
+      150,
+      18
+     ],
+     [
+      161,
+      7,
+      166,
+      18
+     ],
+     [
+      175,
+      7,
+      181,
+      18
+     ],
+     [
+      196,
+      7,
+      201,
+      18
+     ],
+     [
+      204,
+      7,
+      219,
+      18
+     ],
+     [
+      222,
+      7,
+      233,
+      18
+     ]
+    ],
+    "ambiguous_gaps": []
+   }
+  ],
+  "whole_baseline": {
+   "raw": "emanusica",
+   "value": null,
+   "score": -1.8234,
+   "shape": [
+    1,
+    3,
+    30,
+    290
+   ],
+   "s": 1.048,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "emanusica"
+  ],
+  "words_baseline": [
+   "E",
+   "on",
+   "1",
+   "5",
+   "ay",
+   "1",
+   "1",
+   "1",
+   "8",
+   "I"
+  ],
+  "whole_proposed": {
+   "raw": "istaroundundidensitity",
+   "value": null,
+   "score": -3.0319,
+   "shape": [
+    1,
+    3,
+    106,
+    1024
+   ],
+   "s": 32.1271,
+   "athn_scale": 3.531,
+   "est_h": 11.600000000000001
+  },
+  "lines_proposed": [
+   "istaroundundidensitity"
+  ],
+  "words_proposed": [
+   "E",
+   "HOT",
+   "1",
+   "C",
+   "H",
+   "1",
+   "1",
+   "1",
+   "C",
+   "T"
+  ]
+ },
+ {
+  "id": "TAXIS_12463f51ee",
+  "kind": "syn",
+  "gt": "Nine Thousand Two Hundred and Twenty Three",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 8.0,
+   "runs": 2
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     8,
+     290,
+     27
+    ],
+    "words": null,
+    "ambiguous_gaps": [
+     "2",
+     "2",
+     "3",
+     "2",
+     "2",
+     "2",
+     "2",
+     "3",
+     "3",
+     "2"
+    ]
+   }
+  ],
+  "whole_baseline": {
+   "raw": "manimimimimemataming",
+   "value": null,
+   "score": -2.3037,
+   "shape": [
+    1,
+    3,
+    30,
+    290
+   ],
+   "s": 7.8206,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "manimimimimemataming"
+  ],
+  "words_baseline": [
+   "mamanamamamimamaining"
+  ],
+  "whole_proposed": {
+   "raw": "arenduarararandundendentince",
+   "value": null,
+   "score": -2.5959,
+   "shape": [
+    1,
+    3,
+    99,
+    953
+   ],
+   "s": 30.1424,
+   "athn_scale": 3.2877,
+   "est_h": 14.600000000000001
+  },
+  "lines_proposed": [
+   "arenduarararandundendentince"
+  ],
+  "words_proposed": [
+   "Incraududraranduandindusere"
+  ]
+ },
+ {
+  "id": "TAXIS_5bdb2c9326",
+  "kind": "syn",
+  "gt": "Three Thousand Five Hundred and Eighty Nine",
+  "n_lines": 2,
+  "lines_info": {
+   "H": 6.0,
+   "runs": 2
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     9,
+     290,
+     18
+    ],
+    "words": null,
+    "ambiguous_gaps": [
+     "2"
+    ]
+   },
+   {
+    "box": [
+     0,
+     22,
+     290,
+     29
+    ],
+    "words": [
+     [
+      195,
+      22,
+      203,
+      29
+     ],
+     [
+      210,
+      22,
+      218,
+      29
+     ],
+     [
+      218,
+      22,
+      224,
+      29
+     ]
+    ],
+    "ambiguous_gaps": []
+   }
+  ],
+  "whole_baseline": {
+   "raw": "mamomanamen",
+   "value": null,
+   "score": -1.7725,
+   "shape": [
+    1,
+    3,
+    30,
+    290
+   ],
+   "s": 0.7412,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "may",
+   "and"
+  ],
+  "words_baseline": [
+   "may",
+   "a",
+   "a",
+   "A"
+  ],
+  "whole_proposed": {
+   "raw": "mamomanamen",
+   "value": null,
+   "score": -1.7725,
+   "shape": [
+    1,
+    3,
+    30,
+    290
+   ],
+   "s": 0.7314,
+   "athn_scale": 1.0,
+   "est_h": null
+  },
+  "lines_proposed": [
+   "TrenA<sos>FANATATARATATIM",
+   "and"
+  ],
+  "words_proposed": [
+   "TrenA<sos>FANATATARATATIM",
+   "a",
+   "a",
+   "A"
+  ]
+ },
+ {
+  "id": "TAXIS_f4d9bac2a2",
+  "kind": "syn",
+  "gt": "Seven Thousand and Eighty",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 11.0,
+   "runs": 1
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     3,
+     290,
+     24
+    ],
+    "words": [
+     [
+      0,
+      3,
+      46,
+      24
+     ],
+     [
+      50,
+      3,
+      114,
+      24
+     ],
+     [
+      117,
+      3,
+      144,
+      24
+     ],
+     [
+      148,
+      3,
+      207,
+      24
+     ]
+    ],
+    "ambiguous_gaps": []
+   }
+  ],
+  "whole_baseline": {
+   "raw": "commasesing",
+   "value": null,
+   "score": -1.3254,
+   "shape": [
+    1,
+    3,
+    30,
+    290
+   ],
+   "s": 0.7118,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "commasesing"
+  ],
+  "words_baseline": [
+   "am",
+   "many",
+   "a",
+   "can"
+  ],
+  "whole_proposed": {
+   "raw": "seramamandnsiententy",
+   "value": null,
+   "score": -3.2859,
+   "shape": [
+    1,
+    3,
+    106,
+    1024
+   ],
+   "s": 24.0537,
+   "athn_scale": 3.531,
+   "est_h": 11.0
+  },
+  "lines_proposed": [
+   "seramamandnsiententy"
+  ],
+  "words_proposed": [
+   "Seven",
+   "Thousand",
+   "and",
+   "Eighby"
+  ]
+ },
+ {
+  "id": "TCANA_c2afa6e983",
+  "kind": "syn",
+  "gt": "Three Thousand Four Hundred and Seventy Three",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 12.0,
+   "runs": 1
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     4,
+     276,
+     20
+    ],
+    "words": null,
+    "ambiguous_gaps": [
+     "3",
+     "3",
+     "3",
+     "4"
+    ]
+   }
+  ],
+  "whole_baseline": {
+   "raw": "sisimamamintansiation",
+   "value": null,
+   "score": -2.6757,
+   "shape": [
+    1,
+    3,
+    32,
+    276
+   ],
+   "s": 4.3721,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "sisimamamintansiation"
+  ],
+  "words_baseline": [
+   "may"
+  ],
+  "whole_proposed": {
+   "raw": "arecoustrarandndurandesentence",
+   "value": null,
+   "score": -2.9171,
+   "shape": [
+    1,
+    3,
+    118,
+    1019
+   ],
+   "s": 39.1322,
+   "athn_scale": 3.6923,
+   "est_h": 13.0
+  },
+  "lines_proposed": [
+   "arecoustrarandndurandesentence"
+  ],
+  "words_proposed": [
+   "Inderandourdndenderdunce"
+  ]
+ },
+ {
+  "id": "TCANA_2baefb0499",
+  "kind": "syn",
+  "gt": "Three Thousand One Hundred and Ninety Eight",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 10.0,
+   "runs": 1
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     5,
+     276,
+     20
+    ],
+    "words": null,
+    "ambiguous_gaps": [
+     "3",
+     "2"
+    ]
+   }
+  ],
+  "whole_baseline": {
+   "raw": "mamaramassinion",
+   "value": null,
+   "score": -2.1072,
+   "shape": [
+    1,
+    3,
+    32,
+    276
+   ],
+   "s": 7.5858,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "mamaramassinion"
+  ],
+  "words_baseline": [
+   "manamay"
+  ],
+  "whole_proposed": {
+   "raw": "meseronsorandndnderensigent",
+   "value": null,
+   "score": -3.0112,
+   "shape": [
+    1,
+    3,
+    119,
+    1024
+   ],
+   "s": 40.5468,
+   "athn_scale": 3.7101,
+   "est_h": 10.0
+  },
+  "lines_proposed": [
+   "meseronsorandndnderensigent"
+  ],
+  "words_proposed": [
+   "mestroresoundndendnderight"
+  ]
+ },
+ {
+  "id": "TCANA_1d424b1173",
+  "kind": "syn",
+  "gt": "One Thousand Five Hundred and Fifty Five",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 10.0,
+   "runs": 2
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     5,
+     276,
+     20
+    ],
+    "words": null,
+    "ambiguous_gaps": [
+     "3",
+     "2",
+     "2",
+     "3",
+     "2"
+    ]
+   }
+  ],
+  "whole_baseline": {
+   "raw": "andisisuation",
+   "value": null,
+   "score": -1.2728,
+   "shape": [
+    1,
+    3,
+    32,
+    276
+   ],
+   "s": 0.856,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "andisisuation"
+  ],
+  "words_baseline": [
+   "any"
+  ],
+  "whole_proposed": {
+   "raw": "oustarandunderandititive",
+   "value": null,
+   "score": -2.3728,
+   "shape": [
+    1,
+    3,
+    118,
+    1019
+   ],
+   "s": 33.8968,
+   "athn_scale": 3.6923,
+   "est_h": 13.0
+  },
+  "lines_proposed": [
+   "oustarandunderandititive"
+  ],
+  "words_proposed": [
+   "Indundenditince"
+  ]
+ },
+ {
+  "id": "TCANA_8b54fcfe66",
+  "kind": "syn",
+  "gt": "Eight Thousand Six Hundred and Eighty Five",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 11.0,
+   "runs": 1
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     4,
+     276,
+     20
+    ],
+    "words": null,
+    "ambiguous_gaps": [
+     "3",
+     "3",
+     "3"
+    ]
+   }
+  ],
+  "whole_baseline": {
+   "raw": "masusiming",
+   "value": null,
+   "score": -1.7459,
+   "shape": [
+    1,
+    3,
+    32,
+    276
+   ],
+   "s": 1.1033,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "masusiming"
+  ],
+  "words_baseline": [
+   "anyame"
+  ],
+  "whole_proposed": {
+   "raw": "isesestsisistandisistisention",
+   "value": null,
+   "score": -3.0452,
+   "shape": [
+    1,
+    3,
+    119,
+    1024
+   ],
+   "s": 38.5477,
+   "athn_scale": 3.7101,
+   "est_h": 11.8
+  },
+  "lines_proposed": [
+   "isesestsisistandisistisention"
+  ],
+  "words_proposed": [
+   "ididistandistideration"
+  ]
+ },
+ {
+  "id": "TCANA_a2dfd6b1fd",
+  "kind": "syn",
+  "gt": "Four Thousand Three Hundred and Eighteen",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 10.2,
+   "runs": 1
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     4,
+     276,
+     20
+    ],
+    "words": null,
+    "ambiguous_gaps": [
+     "3",
+     "4",
+     "4",
+     "3",
+     "4"
+    ]
+   }
+  ],
+  "whole_baseline": {
+   "raw": "mumanamasomin",
+   "value": null,
+   "score": -2.0946,
+   "shape": [
+    1,
+    3,
+    32,
+    276
+   ],
+   "s": 1.1519,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "mumanamasomin"
+  ],
+  "words_baseline": [
+   "manamay"
+  ],
+  "whole_proposed": {
+   "raw": "raroustrareroundndestarenten",
+   "value": null,
+   "score": -2.7567,
+   "shape": [
+    1,
+    3,
+    119,
+    1024
+   ],
+   "s": 36.3132,
+   "athn_scale": 3.7101,
+   "est_h": 10.0
+  },
+  "lines_proposed": [
+   "raroustrareroundndestarenten"
+  ],
+  "words_proposed": [
+   "Forrasmectlundiandiaticesen"
+  ]
+ },
+ {
+  "id": "TCANA_d0c5350dd9",
+  "kind": "syn",
+  "gt": "Two Thousand Four Hundred and Ninety Eight",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 10.0,
+   "runs": 1
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     5,
+     276,
+     20
+    ],
+    "words": [
+     [
+      3,
+      5,
+      27,
+      20
+     ],
+     [
+      27,
+      5,
+      78,
+      20
+     ],
+     [
+      78,
+      5,
+      106,
+      20
+     ],
+     [
+      106,
+      5,
+      151,
+      20
+     ],
+     [
+      151,
+      5,
+      172,
+      20
+     ],
+     [
+      172,
+      5,
+      184,
+      20
+     ],
+     [
+      196,
+      5,
+      202,
+      20
+     ],
+     [
+      210,
+      5,
+      239,
+      20
+     ]
+    ],
+    "ambiguous_gaps": []
+   }
+  ],
+  "whole_baseline": {
+   "raw": "immansimasintion",
+   "value": null,
+   "score": -2.3365,
+   "shape": [
+    1,
+    3,
+    32,
+    276
+   ],
+   "s": 1.8853,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "immansimasintion"
+  ],
+  "words_baseline": [
+   "a",
+   "ay",
+   "ay",
+   "any",
+   "y",
+   "2",
+   "4",
+   "an"
+  ],
+  "whole_proposed": {
+   "raw": "raroustrararoundndnderengient",
+   "value": null,
+   "score": -2.7156,
+   "shape": [
+    1,
+    3,
+    119,
+    1024
+   ],
+   "s": 41.6201,
+   "athn_scale": 3.7101,
+   "est_h": 10.0
+  },
+  "lines_proposed": [
+   "raroustrararoundndnderengient"
+  ],
+  "words_proposed": [
+   "Two",
+   "Thousand",
+   "Four",
+   "Hundred",
+   "and",
+   "D",
+   "4",
+   "Eight"
+  ]
+ },
+ {
+  "id": "TCANA_582719cba7",
+  "kind": "syn",
+  "gt": "Three Thousand Four Hundred and Twelve",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 7.200000000000001,
+   "runs": 2
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     8,
+     276,
+     19
+    ],
+    "words": [
+     [
+      2,
+      8,
+      18,
+      19
+     ],
+     [
+      33,
+      8,
+      48,
+      19
+     ],
+     [
+      79,
+      8,
+      99,
+      19
+     ],
+     [
+      116,
+      8,
+      127,
+      19
+     ],
+     [
+      139,
+      8,
+      146,
+      19
+     ],
+     [
+      157,
+      8,
+      165,
+      19
+     ],
+     [
+      181,
+      8,
+      221,
+      19
+     ]
+    ],
+    "ambiguous_gaps": []
+   }
+  ],
+  "whole_baseline": {
+   "raw": "momaduraten",
+   "value": null,
+   "score": -1.7377,
+   "shape": [
+    1,
+    3,
+    32,
+    276
+   ],
+   "s": 0.6527,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "momaduraten"
+  ],
+  "words_baseline": [
+   "TE",
+   "y",
+   "E",
+   "4",
+   "4",
+   "4",
+   "The"
+  ],
+  "whole_proposed": {
+   "raw": "aresuaustarouanduarantelatice",
+   "value": null,
+   "score": -2.7012,
+   "shape": [
+    1,
+    3,
+    119,
+    1024
+   ],
+   "s": 38.7059,
+   "athn_scale": 3.7101,
+   "est_h": 12.8
+  },
+  "lines_proposed": [
+   "aresuaustarouanduarantelatice"
+  ],
+  "words_proposed": [
+   "TR",
+   "TR",
+   "TI",
+   "4",
+   "4",
+   "4",
+   "Terepe"
+  ]
+ },
+ {
+  "id": "TCANA_2fdf078b54",
+  "kind": "syn",
+  "gt": "Three Thousand Eight Hundred and Eighteen",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 11.8,
+   "runs": 1
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     4,
+     276,
+     20
+    ],
+    "words": null,
+    "ambiguous_gaps": [
+     "3",
+     "3",
+     "3"
+    ]
+   }
+  ],
+  "whole_baseline": {
+   "raw": "simamesisintaration",
+   "value": null,
+   "score": -2.5033,
+   "shape": [
+    1,
+    3,
+    32,
+    276
+   ],
+   "s": 8.5173,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "simamesisintaration"
+  ],
+  "words_baseline": [
+   "mayanam"
+  ],
+  "whole_proposed": {
+   "raw": "anderestrouandnduranderantaten",
+   "value": null,
+   "score": -2.7091,
+   "shape": [
+    1,
+    3,
+    102,
+    883
+   ],
+   "s": 20.7721,
+   "athn_scale": 3.2,
+   "est_h": 15.0
+  },
+  "lines_proposed": [
+   "anderestrouandnduranderantaten"
+  ],
+  "words_proposed": [
+   "Indndioundnderandiaten"
+  ]
+ },
+ {
+  "id": "TCANA_f8196efee0",
+  "kind": "syn",
+  "gt": "Three Hundred and Forty Six",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 9.0,
+   "runs": 1
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     7,
+     276,
+     19
+    ],
+    "words": null,
+    "ambiguous_gaps": [
+     "2",
+     "2",
+     "3"
+    ]
+   }
+  ],
+  "whole_baseline": {
+   "raw": "memesemisesem",
+   "value": null,
+   "score": -2.4166,
+   "shape": [
+    1,
+    3,
+    32,
+    276
+   ],
+   "s": 2.038,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "memesemisesem"
+  ],
+  "words_baseline": [
+   "memayare"
+  ],
+  "whole_proposed": {
+   "raw": "Inserededraratusidaresesese",
+   "value": null,
+   "score": -2.6874,
+   "shape": [
+    1,
+    3,
+    116,
+    1004
+   ],
+   "s": 11.7725,
+   "athn_scale": 3.6364,
+   "est_h": 13.2
+  },
+  "lines_proposed": [
+   "Inserededraratusidaresesese"
+  ],
+  "words_proposed": [
+   "Theredededartusivered"
+  ]
+ },
+ {
+  "id": "THSBC_9a106027c9",
+  "kind": "syn",
+  "gt": "Nine Thousand and Sixty",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 11.0,
+   "runs": 1
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     7,
+     280,
+     28
+    ],
+    "words": null,
+    "ambiguous_gaps": [
+     "4"
+    ]
+   }
+  ],
+  "whole_baseline": {
+   "raw": "commisising",
+   "value": null,
+   "score": -1.6564,
+   "shape": [
+    1,
+    3,
+    62,
+    280
+   ],
+   "s": 1.667,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "commisising"
+  ],
+  "words_baseline": [
+   "sesemessaming"
+  ],
+  "whole_proposed": {
+   "raw": "imponsonstransisinting",
+   "value": null,
+   "score": -2.9806,
+   "shape": [
+    1,
+    3,
+    227,
+    1024
+   ],
+   "s": 84.1518,
+   "athn_scale": 3.6571,
+   "est_h": 10.8
+  },
+  "lines_proposed": [
+   "imponsonstransisinting"
+  ],
+  "words_proposed": [
+   "isissomarandnsisysing"
+  ]
+ },
+ {
+  "id": "THSBC_6f9b5e797d",
+  "kind": "syn",
+  "gt": "Eight Thousand One Hundred and Nine",
+  "n_lines": 2,
+  "lines_info": {
+   "H": 14.0,
+   "runs": 2
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     7,
+     280,
+     35
+    ],
+    "words": null,
+    "ambiguous_gaps": [
+     "3",
+     "3"
+    ]
+   },
+   {
+    "box": [
+     0,
+     41,
+     280,
+     58
+    ],
+    "words": [
+     [
+      2,
+      41,
+      62,
+      58
+     ]
+    ],
+    "ambiguous_gaps": []
+   }
+  ],
+  "whole_baseline": {
+   "raw": "consisising",
+   "value": null,
+   "score": -1.5909,
+   "shape": [
+    1,
+    3,
+    62,
+    280
+   ],
+   "s": 0.976,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "comessitisen",
+   "desesection"
+  ],
+  "words_baseline": [
+   "comessitisen",
+   "ally"
+  ],
+  "whole_proposed": {
+   "raw": "insionomantinterentice",
+   "value": null,
+   "score": -3.1103,
+   "shape": [
+    1,
+    3,
+    213,
+    960
+   ],
+   "s": 66.303,
+   "athn_scale": 3.4286,
+   "est_h": 14.0
+  },
+  "lines_proposed": [
+   "Equandisenatiduandiati<sos>E<sos>E",
+   "addinemed"
+  ],
+  "words_proposed": [
+   "Equandisenatiduandiati<sos>E<sos>E",
+   "andcline"
+  ]
+ },
+ {
+  "id": "THSBC_4f4fcfcfcb",
+  "kind": "syn",
+  "gt": "Two Thousand Two Hundred and Forty Nine",
+  "n_lines": 2,
+  "lines_info": {
+   "H": 14.0,
+   "runs": 2
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     7,
+     280,
+     26
+    ],
+    "words": null,
+    "ambiguous_gaps": [
+     "3",
+     "3"
+    ]
+   },
+   {
+    "box": [
+     0,
+     41,
+     280,
+     62
+    ],
+    "words": [
+     [
+      2,
+      41,
+      80,
+      62
+     ]
+    ],
+    "ambiguous_gaps": []
+   }
+  ],
+  "whole_baseline": {
+   "raw": "comesisising",
+   "value": null,
+   "score": -1.2877,
+   "shape": [
+    1,
+    3,
+    62,
+    280
+   ],
+   "s": 0.876,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "canicaused",
+   "sessecang"
+  ],
+  "words_baseline": [
+   "canicaused",
+   "sisate"
+  ],
+  "whole_proposed": {
+   "raw": "reququaresesintrararamontionderation",
+   "value": null,
+   "score": -3.222,
+   "shape": [
+    1,
+    3,
+    213,
+    960
+   ],
+   "s": 63.4761,
+   "athn_scale": 3.4286,
+   "est_h": 14.0
+  },
+  "lines_proposed": [
+   "Thouandurdurderard",
+   "Forckisenty"
+  ],
+  "words_proposed": [
+   "Thouandurdurderard",
+   "Jortycline"
+  ]
+ },
+ {
+  "id": "THSBC_7be1a8582c",
+  "kind": "syn",
+  "gt": "Three Hundred and Forty Nine",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 17.0,
+   "runs": 1
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     2,
+     280,
+     27
+    ],
+    "words": [
+     [
+      0,
+      2,
+      9,
+      27
+     ],
+     [
+      10,
+      2,
+      192,
+      27
+     ]
+    ],
+    "ambiguous_gaps": []
+   }
+  ],
+  "whole_baseline": {
+   "raw": "comesomenteromen",
+   "value": null,
+   "score": -2.2884,
+   "shape": [
+    1,
+    3,
+    62,
+    280
+   ],
+   "s": 1.7817,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "comesomenteromen"
+  ],
+  "words_baseline": [
+   "is",
+   "mesimansiation"
+  ],
+  "whole_proposed": {
+   "raw": "mererantarararentining",
+   "value": null,
+   "score": -2.4635,
+   "shape": [
+    1,
+    3,
+    175,
+    791
+   ],
+   "s": 350.4634,
+   "athn_scale": 2.8235,
+   "est_h": 17.0
+  },
+  "lines_proposed": [
+   "mererantarararentining"
+  ],
+  "words_proposed": [
+   "is",
+   "Trerunderarataryine"
+  ]
+ },
+ {
+  "id": "THSBC_f2626225c5",
+  "kind": "syn",
+  "gt": "Eight Hundred and Sixteen",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 11.0,
+   "runs": 1
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     7,
+     280,
+     27
+    ],
+    "words": null,
+    "ambiguous_gaps": [
+     "4"
+    ]
+   }
+  ],
+  "whole_baseline": {
+   "raw": "commisssiong",
+   "value": null,
+   "score": -1.9314,
+   "shape": [
+    1,
+    3,
+    62,
+    280
+   ],
+   "s": 1.5938,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "commisssiong"
+  ],
+  "words_baseline": [
+   "comessamen"
+  ],
+  "whole_proposed": {
+   "raw": "cexeserestampontsesensisention",
+   "value": null,
+   "score": -3.2955,
+   "shape": [
+    1,
+    3,
+    227,
+    1024
+   ],
+   "s": 87.8898,
+   "athn_scale": 3.6571,
+   "est_h": 11.0
+  },
+  "lines_proposed": [
+   "cexeserestampontsesensisention"
+  ],
+  "words_proposed": [
+   "istiendndesisention"
+  ]
+ },
+ {
+  "id": "THSBC_44a40cb055",
+  "kind": "syn",
+  "gt": "Two Thousand Six Hundred and Sixty One",
+  "n_lines": 2,
+  "lines_info": {
+   "H": 10.8,
+   "runs": 2
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     7,
+     280,
+     23
+    ],
+    "words": [
+     [
+      0,
+      7,
+      8,
+      23
+     ],
+     [
+      11,
+      7,
+      36,
+      23
+     ],
+     [
+      37,
+      7,
+      90,
+      23
+     ],
+     [
+      91,
+      7,
+      110,
+      23
+     ],
+     [
+      111,
+      7,
+      159,
+      23
+     ],
+     [
+      160,
+      7,
+      182,
+      23
+     ]
+    ],
+    "ambiguous_gaps": []
+   },
+   {
+    "box": [
+     0,
+     41,
+     280,
+     60
+    ],
+    "words": [
+     [
+      2,
+      41,
+      34,
+      60
+     ],
+     [
+      34,
+      41,
+      59,
+      60
+     ]
+    ],
+    "ambiguous_gaps": []
+   }
+  ],
+  "whole_baseline": {
+   "raw": "comissimation",
+   "value": null,
+   "score": -1.6502,
+   "shape": [
+    1,
+    3,
+    62,
+    280
+   ],
+   "s": 1.9843,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "mayam",
+   "samanges"
+  ],
+  "words_baseline": [
+   "2",
+   "a",
+   "may",
+   "a",
+   "any",
+   "a",
+   "By",
+   "ay"
+  ],
+  "whole_proposed": {
+   "raw": "consesestronsomonsestrendenting",
+   "value": null,
+   "score": -2.9439,
+   "shape": [
+    1,
+    3,
+    227,
+    1024
+   ],
+   "s": 77.2406,
+   "athn_scale": 3.6571,
+   "est_h": 10.0
+  },
+  "lines_proposed": [
+   "araroundistunderand",
+   "symonevery"
+  ],
+  "words_proposed": [
+   "E",
+   "Two",
+   "Thousand",
+   "Six",
+   "Hundred",
+   "and",
+   "Sixty",
+   "one"
+  ]
+ },
+ {
+  "id": "THSBC_7b90e33d2d",
+  "kind": "syn",
+  "gt": "Nine Thousand Five Hundred and Sixty Five",
+  "n_lines": 2,
+  "lines_info": {
+   "H": 11.0,
+   "runs": 2
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     7,
+     280,
+     23
+    ],
+    "words": null,
+    "ambiguous_gaps": [
+     "4"
+    ]
+   },
+   {
+    "box": [
+     0,
+     40,
+     280,
+     60
+    ],
+    "words": null,
+    "ambiguous_gaps": [
+     "4"
+    ]
+   }
+  ],
+  "whole_baseline": {
+   "raw": "commisiminges",
+   "value": null,
+   "score": -1.8671,
+   "shape": [
+    1,
+    3,
+    62,
+    280
+   ],
+   "s": 1.0635,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "mayam",
+   "comaning"
+  ],
+  "words_baseline": [
+   "mayam",
+   "comaning"
+  ],
+  "whole_proposed": {
+   "raw": "ivionstsurenterenting",
+   "value": null,
+   "score": -3.5842,
+   "shape": [
+    1,
+    3,
+    227,
+    1024
+   ],
+   "s": 81.604,
+   "athn_scale": 3.6571,
+   "est_h": 10.0
+  },
+  "lines_proposed": [
+   "INITANONENEALARATID",
+   "avistysivention"
+  ],
+  "words_proposed": [
+   "INITANONENEALARATID",
+   "avistysivention"
+  ]
+ },
+ {
+  "id": "THSBC_157fb6a3f2",
+  "kind": "syn",
+  "gt": "Five Thousand Five Hundred and Twenty Two",
+  "n_lines": 2,
+  "lines_info": {
+   "H": 11.0,
+   "runs": 2
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     7,
+     280,
+     23
+    ],
+    "words": null,
+    "ambiguous_gaps": [
+     "4",
+     "4"
+    ]
+   },
+   {
+    "box": [
+     0,
+     40,
+     280,
+     60
+    ],
+    "words": null,
+    "ambiguous_gaps": [
+     "4"
+    ]
+   }
+  ],
+  "whole_baseline": {
+   "raw": "incommissing",
+   "value": null,
+   "score": -2.1201,
+   "shape": [
+    1,
+    3,
+    62,
+    280
+   ],
+   "s": 1.2202,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "mayary",
+   "comamining"
+  ],
+  "words_baseline": [
+   "mayary",
+   "comamining"
+  ],
+  "whole_proposed": {
+   "raw": "iviraveveverustrerarontnsenterection",
+   "value": null,
+   "score": -3.5022,
+   "shape": [
+    1,
+    3,
+    227,
+    1024
+   ],
+   "s": 85.7469,
+   "athn_scale": 3.6571,
+   "est_h": 10.0
+  },
+  "lines_proposed": [
+   "irendnouristenderated",
+   "adTwentyTIONID"
+  ],
+  "words_proposed": [
+   "irendnouristenderated",
+   "adTwentyTIONID"
+  ]
+ },
+ {
+  "id": "THSBC_717be217ec",
+  "kind": "syn",
+  "gt": "Six Thousand Four Hundred and One",
+  "n_lines": 2,
+  "lines_info": {
+   "H": 11.0,
+   "runs": 2
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     7,
+     280,
+     23
+    ],
+    "words": null,
+    "ambiguous_gaps": [
+     "4"
+    ]
+   },
+   {
+    "box": [
+     0,
+     41,
+     280,
+     56
+    ],
+    "words": [
+     [
+      2,
+      41,
+      27,
+      56
+     ]
+    ],
+    "ambiguous_gaps": []
+   }
+  ],
+  "whole_baseline": {
+   "raw": "smmisimasing",
+   "value": null,
+   "score": -1.8901,
+   "shape": [
+    1,
+    3,
+    62,
+    280
+   ],
+   "s": 2.5062,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "mayam",
+   "and"
+  ],
+  "words_baseline": [
+   "mayam",
+   "ay"
+  ],
+  "whole_proposed": {
+   "raw": "inseroustraropoustrundedention",
+   "value": null,
+   "score": -3.1986,
+   "shape": [
+    1,
+    3,
+    227,
+    1024
+   ],
+   "s": 85.452,
+   "athn_scale": 3.6571,
+   "est_h": 10.400000000000002
+  },
+  "lines_proposed": [
+   "isiondnstounderanded",
+   "Denery"
+  ],
+  "words_proposed": [
+   "isiondnstounderanded",
+   "one"
+  ]
+ },
+ {
+  "id": "TICIC_4aec7f23d6",
+  "kind": "syn",
+  "gt": "Four Thousand Eight Hundred and Seventy Six",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 6.4,
+   "runs": 2
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     10,
+     279,
+     25
+    ],
+    "words": [
+     [
+      0,
+      10,
+      44,
+      25
+     ],
+     [
+      75,
+      10,
+      115,
+      25
+     ],
+     [
+      116,
+      10,
+      127,
+      25
+     ],
+     [
+      139,
+      10,
+      146,
+      25
+     ],
+     [
+      157,
+      10,
+      165,
+      25
+     ],
+     [
+      180,
+      10,
+      199,
+      25
+     ],
+     [
+      216,
+      10,
+      228,
+      25
+     ],
+     [
+      230,
+      10,
+      246,
+      25
+     ]
+    ],
+    "ambiguous_gaps": []
+   }
+  ],
+  "whole_baseline": {
+   "raw": "mucominaman",
+   "value": null,
+   "score": -1.4148,
+   "shape": [
+    1,
+    3,
+    29,
+    279
+   ],
+   "s": 0.836,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "mucominaman"
+  ],
+  "words_baseline": [
+   "ay",
+   "a",
+   "4",
+   "4",
+   "4",
+   "a",
+   "3",
+   "a"
+  ],
+  "whole_proposed": {
+   "raw": "auaustrauaduaduarandesuation",
+   "value": null,
+   "score": -2.8509,
+   "shape": [
+    1,
+    3,
+    89,
+    858
+   ],
+   "s": 27.1306,
+   "athn_scale": 3.0769,
+   "est_h": 15.600000000000001
+  },
+  "lines_proposed": [
+   "auaustrauaduaduarandesuation"
+  ],
+  "words_proposed": [
+   "Fourth",
+   "Ealts",
+   "the",
+   "h",
+   "4",
+   "SE",
+   "ty",
+   "a"
+  ]
+ },
+ {
+  "id": "TICIC_31ca35b96e",
+  "kind": "syn",
+  "gt": "One Thousand Six Hundred and Fifty Five",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 10.0,
+   "runs": 1
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     6,
+     279,
+     24
+    ],
+    "words": null,
+    "ambiguous_gaps": [
+     "3",
+     "3"
+    ]
+   }
+  ],
+  "whole_baseline": {
+   "raw": "massiming",
+   "value": null,
+   "score": -1.5942,
+   "shape": [
+    1,
+    3,
+    29,
+    279
+   ],
+   "s": 1.4137,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "massiming"
+  ],
+  "words_baseline": [
+   "semaing"
+  ],
+  "whole_proposed": {
+   "raw": "isesestsisistamisinsistation",
+   "value": null,
+   "score": -2.9501,
+   "shape": [
+    1,
+    3,
+    106,
+    1024
+   ],
+   "s": 36.3395,
+   "athn_scale": 3.6703,
+   "est_h": 10.8
+  },
+  "lines_proposed": [
+   "isesestsisistamisinsistation"
+  ],
+  "words_proposed": [
+   "istamandistisimation"
+  ]
+ },
+ {
+  "id": "TICIC_22e9475528",
+  "kind": "syn",
+  "gt": "Seven Thousand Seven Hundred and Seventy Four",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 9.0,
+   "runs": 2
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     8,
+     279,
+     19
+    ],
+    "words": null,
+    "ambiguous_gaps": [
+     "2"
+    ]
+   }
+  ],
+  "whole_baseline": {
+   "raw": "memusan",
+   "value": null,
+   "score": -1.115,
+   "shape": [
+    1,
+    3,
+    29,
+    279
+   ],
+   "s": 0.5856,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "memusan"
+  ],
+  "words_baseline": [
+   "day"
+  ],
+  "whole_proposed": {
+   "raw": "Insioundulundesiation",
+   "value": null,
+   "score": -3.3722,
+   "shape": [
+    1,
+    3,
+    106,
+    1024
+   ],
+   "s": 32.5939,
+   "athn_scale": 3.6703,
+   "est_h": 10.400000000000002
+  },
+  "lines_proposed": [
+   "Insioundulundesiation"
+  ],
+  "words_proposed": [
+   "IOINELALISTE"
+  ]
+ },
+ {
+  "id": "TICIC_a617693c05",
+  "kind": "syn",
+  "gt": "One Thousand and Sixty Two",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 14.0,
+   "runs": 1
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     0,
+     279,
+     24
+    ],
+    "words": [
+     [
+      0,
+      0,
+      160,
+      24
+     ]
+    ],
+    "ambiguous_gaps": []
+   }
+  ],
+  "whole_baseline": {
+   "raw": "sinsimaresimestance",
+   "value": null,
+   "score": -2.964,
+   "shape": [
+    1,
+    3,
+    29,
+    279
+   ],
+   "s": 8.4648,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "sinsimaresimestance"
+  ],
+  "words_baseline": [
+   "acomamining"
+  ],
+  "whole_proposed": {
+   "raw": "ararauarandiduruation",
+   "value": null,
+   "score": -3.1008,
+   "shape": [
+    1,
+    3,
+    99,
+    957
+   ],
+   "s": 27.79,
+   "athn_scale": 3.4286,
+   "est_h": 14.0
+  },
+  "lines_proposed": [
+   "ararauarandiduruation"
+  ],
+  "words_proposed": [
+   "ananduararadidurua"
+  ]
+ },
+ {
+  "id": "TICIC_19431e98e1",
+  "kind": "syn",
+  "gt": "Nine Thousand Four Hundred and Ninety Six",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 9.0,
+   "runs": 1
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     8,
+     279,
+     23
+    ],
+    "words": [
+     [
+      0,
+      8,
+      77,
+      23
+     ],
+     [
+      79,
+      8,
+      105,
+      23
+     ],
+     [
+      107,
+      8,
+      150,
+      23
+     ],
+     [
+      152,
+      8,
+      172,
+      23
+     ],
+     [
+      174,
+      8,
+      209,
+      23
+     ],
+     [
+      211,
+      8,
+      228,
+      23
+     ]
+    ],
+    "ambiguous_gaps": []
+   }
+  ],
+  "whole_baseline": {
+   "raw": "mumainamisinama",
+   "value": null,
+   "score": -2.2814,
+   "shape": [
+    1,
+    3,
+    29,
+    279
+   ],
+   "s": 1.3201,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "mumainamisinama"
+  ],
+  "words_baseline": [
+   "may",
+   "ay",
+   "may",
+   "a",
+   "any",
+   "a"
+  ],
+  "whole_proposed": {
+   "raw": "meserestrouondndurandmerysise",
+   "value": null,
+   "score": -2.3568,
+   "shape": [
+    1,
+    3,
+    106,
+    1024
+   ],
+   "s": 35.9881,
+   "athn_scale": 3.6703,
+   "est_h": 10.0
+  },
+  "lines_proposed": [
+   "meserestrouondndurandmerysise"
+  ],
+  "words_proposed": [
+   "UneThousand",
+   "Four",
+   "Hundied",
+   "and",
+   "Ninery",
+   "Six"
+  ]
+ },
+ {
+  "id": "TICIC_e5e268d4d0",
+  "kind": "syn",
+  "gt": "Seven Thousand One Hundred and Eight",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 9.0,
+   "runs": 1
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     8,
+     279,
+     23
+    ],
+    "words": [
+     [
+      0,
+      8,
+      35,
+      23
+     ],
+     [
+      37,
+      8,
+      85,
+      23
+     ],
+     [
+      87,
+      8,
+      108,
+      23
+     ],
+     [
+      111,
+      8,
+      155,
+      23
+     ],
+     [
+      157,
+      8,
+      176,
+      23
+     ],
+     [
+      178,
+      8,
+      206,
+      23
+     ]
+    ],
+    "ambiguous_gaps": []
+   }
+  ],
+  "whole_baseline": {
+   "raw": "smmainamesiara",
+   "value": null,
+   "score": -2.5931,
+   "shape": [
+    1,
+    3,
+    29,
+    279
+   ],
+   "s": 8.7361,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "smmainamesiara"
+  ],
+  "words_baseline": [
+   "any",
+   "may",
+   "ay",
+   "any",
+   "a",
+   "a"
+  ],
+  "whole_proposed": {
+   "raw": "serestraransoundendentianter",
+   "value": null,
+   "score": -2.6889,
+   "shape": [
+    1,
+    3,
+    106,
+    1024
+   ],
+   "s": 41.4245,
+   "athn_scale": 3.6703,
+   "est_h": 10.0
+  },
+  "lines_proposed": [
+   "serestraransoundendentianter"
+  ],
+  "words_proposed": [
+   "ISeven",
+   "Thousand",
+   "One",
+   "Hundred",
+   "and",
+   "Eight"
+  ]
+ },
+ {
+  "id": "TICIC_96e47d3cc6",
+  "kind": "syn",
+  "gt": "Nine Thousand Nine Hundred and Fifty",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 8.0,
+   "runs": 1
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     9,
+     279,
+     29
+    ],
+    "words": null,
+    "ambiguous_gaps": [
+     "3",
+     "3"
+    ]
+   }
+  ],
+  "whole_baseline": {
+   "raw": "malincuation",
+   "value": null,
+   "score": -1.7687,
+   "shape": [
+    1,
+    3,
+    29,
+    279
+   ],
+   "s": 0.6677,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "malincuation"
+  ],
+  "words_baseline": [
+   "camanalay"
+  ],
+  "whole_proposed": {
+   "raw": "uaullluacoullllundenalitity",
+   "value": null,
+   "score": -3.2016,
+   "shape": [
+    1,
+    3,
+    106,
+    1024
+   ],
+   "s": 39.6158,
+   "athn_scale": 3.6703,
+   "est_h": 11.600000000000001
+  },
+  "lines_proposed": [
+   "uaullluacoullllundenalitity"
+  ],
+  "words_proposed": [
+   "Juayllluacoullllunderalitity"
+  ]
+ },
+ {
+  "id": "TICIC_e3de289ffa",
+  "kind": "syn",
+  "gt": "Four Thousand and Fifteen",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 8.600000000000001,
+   "runs": 2
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     8,
+     279,
+     23
+    ],
+    "words": [
+     [
+      0,
+      8,
+      24,
+      23
+     ],
+     [
+      37,
+      8,
+      56,
+      23
+     ],
+     [
+      84,
+      8,
+      89,
+      23
+     ],
+     [
+      104,
+      8,
+      109,
+      23
+     ],
+     [
+      111,
+      8,
+      143,
+      23
+     ]
+    ],
+    "ambiguous_gaps": []
+   }
+  ],
+  "whole_baseline": {
+   "raw": "Iniman",
+   "value": null,
+   "score": -1.3389,
+   "shape": [
+    1,
+    3,
+    29,
+    279
+   ],
+   "s": 0.3976,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "Iniman"
+  ],
+  "words_baseline": [
+   "3",
+   "hi<sos><sos><sos><sos><sos><sos><sos><sos><sos><sos><sos><sos><sos><sos><sos><sos><sos><sos><sos><sos><sos><sos><sos><sos><sos><sos><sos><sos><sos><sos><sos><sos><sos><sos><sos><sos><sos><sos><sos><sos><sos><sos><sos><sos><sos><sos><sos><sos><sos><sos><sos><sos><sos><sos><sos><sos><sos><sos>3",
+   "1",
+   "1",
+   "B"
+  ],
+  "whole_proposed": {
+   "raw": "Inamulamestitentem",
+   "value": null,
+   "score": -3.1921,
+   "shape": [
+    1,
+    3,
+    106,
+    1024
+   ],
+   "s": 35.9063,
+   "athn_scale": 3.6703,
+   "est_h": 12.8
+  },
+  "lines_proposed": [
+   "Inamulamestitentem"
+  ],
+  "words_proposed": [
+   "Jo",
+   "Te",
+   "1",
+   "1",
+   "Tilte"
+  ]
+ },
+ {
+  "id": "TICIC_a25b2a8db3",
+  "kind": "syn",
+  "gt": "Three Hundred and Seventy",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 9.0,
+   "runs": 2
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     8,
+     279,
+     24
+    ],
+    "words": [
+     [
+      0,
+      8,
+      22,
+      24
+     ],
+     [
+      37,
+      8,
+      58,
+      24
+     ],
+     [
+      69,
+      8,
+      74,
+      24
+     ],
+     [
+      83,
+      8,
+      88,
+      24
+     ],
+     [
+      104,
+      8,
+      109,
+      24
+     ],
+     [
+      111,
+      8,
+      126,
+      24
+     ],
+     [
+      140,
+      8,
+      151,
+      24
+     ]
+    ],
+    "ambiguous_gaps": []
+   }
+  ],
+  "whole_baseline": {
+   "raw": "maysican",
+   "value": null,
+   "score": -1.6949,
+   "shape": [
+    1,
+    3,
+    29,
+    279
+   ],
+   "s": 0.5976,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "maysican"
+  ],
+  "words_baseline": [
+   "a",
+   "a",
+   "1",
+   "1",
+   "1",
+   "S",
+   "I"
+  ],
+  "whole_proposed": {
+   "raw": "Intaranduesentiation",
+   "value": null,
+   "score": -2.7154,
+   "shape": [
+    1,
+    3,
+    106,
+    1024
+   ],
+   "s": 41.7081,
+   "athn_scale": 3.6703,
+   "est_h": 10.0
+  },
+  "lines_proposed": [
+   "Intaranduesentiation"
+  ],
+  "words_proposed": [
+   "Th",
+   "The",
+   "1",
+   "1",
+   "1",
+   "S.",
+   "ty"
+  ]
+ },
+ {
+  "id": "TICIC_9d837177df",
+  "kind": "syn",
+  "gt": "Seven Thousand Seven Hundred and Seventy Four",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 9.0,
+   "runs": 2
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     8,
+     279,
+     23
+    ],
+    "words": [
+     [
+      0,
+      8,
+      35,
+      23
+     ],
+     [
+      37,
+      8,
+      85,
+      23
+     ],
+     [
+      87,
+      8,
+      120,
+      23
+     ],
+     [
+      122,
+      8,
+      165,
+      23
+     ],
+     [
+      167,
+      8,
+      186,
+      23
+     ],
+     [
+      188,
+      8,
+      231,
+      23
+     ],
+     [
+      233,
+      8,
+      259,
+      23
+     ]
+    ],
+    "ambiguous_gaps": []
+   }
+  ],
+  "whole_baseline": {
+   "raw": "sinimimisimemantion",
+   "value": null,
+   "score": -2.5234,
+   "shape": [
+    1,
+    3,
+    29,
+    279
+   ],
+   "s": 7.4596,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "sinimimisimemantion"
+  ],
+  "words_baseline": [
+   "any",
+   "may",
+   "any",
+   "any",
+   "a",
+   "any",
+   "ay"
+  ],
+  "whole_proposed": {
+   "raw": "rexeserareresoundndnderentiour",
+   "value": null,
+   "score": -2.7634,
+   "shape": [
+    1,
+    3,
+    106,
+    1024
+   ],
+   "s": 43.4267,
+   "athn_scale": 3.6703,
+   "est_h": 10.0
+  },
+  "lines_proposed": [
+   "rexeserareresoundndnderentiour"
+  ],
+  "words_proposed": [
+   "ISeven",
+   "Thousand",
+   "Seren",
+   "Hundred",
+   "and",
+   "Serenty",
+   "Four"
+  ]
+ },
+ {
+  "id": "GL_eng_EU_196_4",
+  "kind": "gnhk",
+  "gt": "was really pleased with",
+  "n_lines": 4,
+  "lines_info": {
+   "H": 20.6,
+   "runs": 4
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     0,
+     2933,
+     11
+    ],
+    "words": [
+     [
+      2330,
+      0,
+      2357,
+      11
+     ]
+    ],
+    "ambiguous_gaps": []
+   },
+   {
+    "box": [
+     0,
+     134,
+     2933,
+     159
+    ],
+    "words": [
+     [
+      1640,
+      134,
+      1659,
+      159
+     ]
+    ],
+    "ambiguous_gaps": []
+   },
+   {
+    "box": [
+     0,
+     208,
+     2933,
+     239
+    ],
+    "words": [
+     [
+      972,
+      208,
+      998,
+      239
+     ],
+     [
+      2109,
+      208,
+      2137,
+      239
+     ]
+    ],
+    "ambiguous_gaps": []
+   },
+   {
+    "box": [
+     0,
+     390,
+     2933,
+     421
+    ],
+    "words": [
+     [
+      1798,
+      390,
+      1817,
+      421
+     ]
+    ],
+    "ambiguous_gaps": []
+   }
+  ],
+  "whole_baseline": {
+   "raw": "wareallpleasesith",
+   "value": null,
+   "score": -1.4518,
+   "shape": [
+    1,
+    3,
+    147,
+    1024
+   ],
+   "s": 9.9427,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "",
+   "",
+   "",
+   ""
+  ],
+  "words_baseline": [
+   "as",
+   "1",
+   "2",
+   "1",
+   "is"
+  ],
+  "whole_proposed": {
+   "raw": "wareallpleasesith",
+   "value": null,
+   "score": -1.4531,
+   "shape": [
+    1,
+    3,
+    147,
+    1024
+   ],
+   "s": 10.5838,
+   "athn_scale": 0.5,
+   "est_h": 136.60000000000002
+  },
+  "lines_proposed": [
+   "",
+   "",
+   "",
+   ""
+  ],
+  "words_proposed": [
+   "as",
+   "1",
+   "I",
+   "of",
+   "of"
+  ]
+ },
+ {
+  "id": "GL_eng_AS_013_1",
+  "kind": "gnhk",
+  "gt": "fruitful and blessed",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 61.0,
+   "runs": 1
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     3,
+     614,
+     117
+    ],
+    "words": [
+     [
+      18,
+      3,
+      245,
+      117
+     ],
+     [
+      288,
+      3,
+      405,
+      117
+     ],
+     [
+      431,
+      3,
+      613,
+      117
+     ]
+    ],
+    "ambiguous_gaps": []
+   }
+  ],
+  "whole_baseline": {
+   "raw": "tristrinablesed",
+   "value": null,
+   "score": -1.1978,
+   "shape": [
+    1,
+    3,
+    119,
+    614
+   ],
+   "s": 4.451,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "tristrinablesed"
+  ],
+  "words_baseline": [
+   "truithil",
+   "and",
+   "bleced"
+  ],
+  "whole_proposed": {
+   "raw": "tristrinablesed",
+   "value": null,
+   "score": -1.1978,
+   "shape": [
+    1,
+    3,
+    119,
+    614
+   ],
+   "s": 4.0537,
+   "athn_scale": 1.0,
+   "est_h": 61.20000000000001
+  },
+  "lines_proposed": [
+   "tristrinablesed"
+  ],
+  "words_proposed": [
+   "truithil",
+   "and",
+   "bleced"
+  ]
+ },
+ {
+  "id": "GL_eng_EU_199_2",
+  "kind": "gnhk",
+  "gt": "questions about the",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 127.0,
+   "runs": 1
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     3,
+     1491,
+     206
+    ],
+    "words": [
+     [
+      10,
+      3,
+      698,
+      206
+     ],
+     [
+      767,
+      3,
+      1216,
+      206
+     ],
+     [
+      1276,
+      3,
+      1491,
+      206
+     ]
+    ],
+    "ambiguous_gaps": []
+   }
+  ],
+  "whole_baseline": {
+   "raw": "quoussuabmatum",
+   "value": null,
+   "score": -2.7318,
+   "shape": [
+    1,
+    3,
+    150,
+    1024
+   ],
+   "s": 12.3102,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "quoussuabmatum"
+  ],
+  "words_baseline": [
+   "geversions",
+   "about",
+   "the"
+  ],
+  "whole_proposed": {
+   "raw": "quesuonsaboutme",
+   "value": null,
+   "score": -1.0316,
+   "shape": [
+    1,
+    3,
+    109,
+    746
+   ],
+   "s": 3.8467,
+   "athn_scale": 0.5,
+   "est_h": 127.0
+  },
+  "lines_proposed": [
+   "quesuonsaboutme"
+  ],
+  "words_proposed": [
+   "querions",
+   "about",
+   "me"
+  ]
+ },
+ {
+  "id": "GL_eng_EU_059_2",
+  "kind": "gnhk",
+  "gt": "they grow and can",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 184.20000000000005,
+   "runs": 1
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     0,
+     3346,
+     293
+    ],
+    "words": null,
+    "ambiguous_gaps": [
+     "54"
+    ]
+   }
+  ],
+  "whole_baseline": {
+   "raw": "tregrarandnan",
+   "value": null,
+   "score": -0.9707,
+   "shape": [
+    1,
+    3,
+    95,
+    1024
+   ],
+   "s": 4.1927,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "tregrarandnan"
+  ],
+  "words_baseline": [
+   "tregrarandnan"
+  ],
+  "whole_proposed": {
+   "raw": "tregrarandnan",
+   "value": null,
+   "score": -0.9609,
+   "shape": [
+    1,
+    3,
+    95,
+    1024
+   ],
+   "s": 4.4918,
+   "athn_scale": 0.5,
+   "est_h": 181.60000000000005
+  },
+  "lines_proposed": [
+   "tregrarandnan"
+  ],
+  "words_proposed": [
+   "tregrarandnan"
+  ]
+ },
+ {
+  "id": "GL_eng_AF_118_8",
+  "kind": "gnhk",
+  "gt": "wife through beating",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 46.60000000000001,
+   "runs": 1
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     1,
+     1501,
+     125
+    ],
+    "words": null,
+    "ambiguous_gaps": [
+     "13"
+    ]
+   }
+  ],
+  "whole_baseline": {
+   "raw": "aresencongeating",
+   "value": null,
+   "score": -1.1001,
+   "shape": [
+    1,
+    3,
+    91,
+    1024
+   ],
+   "s": 5.2599,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "aresencongeating"
+  ],
+  "words_baseline": [
+   "aresencongeating"
+  ],
+  "whole_proposed": {
+   "raw": "aresencongeating",
+   "value": null,
+   "score": -1.1001,
+   "shape": [
+    1,
+    3,
+    91,
+    1024
+   ],
+   "s": 4.9713,
+   "athn_scale": 1.0,
+   "est_h": 48.0
+  },
+  "lines_proposed": [
+   "aresencongeating"
+  ],
+  "words_proposed": [
+   "aresencongeating"
+  ]
+ },
+ {
+  "id": "GL_eng_EU_148_0",
+  "kind": "gnhk",
+  "gt": "Liam Johnson",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 60.0,
+   "runs": 1
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     0,
+     633,
+     108
+    ],
+    "words": null,
+    "ambiguous_gaps": [
+     "19"
+    ]
+   }
+  ],
+  "whole_baseline": {
+   "raw": "liamatansen",
+   "value": null,
+   "score": -0.8079,
+   "shape": [
+    1,
+    3,
+    108,
+    633
+   ],
+   "s": 2.3851,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "liamatansen"
+  ],
+  "words_baseline": [
+   "liamatansen"
+  ],
+  "whole_proposed": {
+   "raw": "liamatansen",
+   "value": null,
+   "score": -0.8079,
+   "shape": [
+    1,
+    3,
+    108,
+    633
+   ],
+   "s": 2.411,
+   "athn_scale": 1.0,
+   "est_h": 65.60000000000001
+  },
+  "lines_proposed": [
+   "liamatansen"
+  ],
+  "words_proposed": [
+   "liamatansen"
+  ]
+ },
+ {
+  "id": "GL_eng_AS_084_17",
+  "kind": "gnhk",
+  "gt": "like no others",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 53.2,
+   "runs": 1
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     0,
+     526,
+     116
+    ],
+    "words": null,
+    "ambiguous_gaps": [
+     "14"
+    ]
+   }
+  ],
+  "whole_baseline": {
+   "raw": "Ekenother",
+   "value": null,
+   "score": -0.7695,
+   "shape": [
+    1,
+    3,
+    121,
+    526
+   ],
+   "s": 2.018,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "Ekenother"
+  ],
+  "words_baseline": [
+   "Ekenother"
+  ],
+  "whole_proposed": {
+   "raw": "Ekenother",
+   "value": null,
+   "score": -0.7695,
+   "shape": [
+    1,
+    3,
+    121,
+    526
+   ],
+   "s": 1.8594,
+   "athn_scale": 1.0,
+   "est_h": 61.0
+  },
+  "lines_proposed": [
+   "Ekenother"
+  ],
+  "words_proposed": [
+   "Ekenother"
+  ]
+ },
+ {
+  "id": "GL_eng_EU_199_11",
+  "kind": "gnhk",
+  "gt": "needs the toilet or",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 120.2,
+   "runs": 1
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     2,
+     1365,
+     175
+    ],
+    "words": [
+     [
+      0,
+      2,
+      390,
+      175
+     ],
+     [
+      450,
+      2,
+      722,
+      175
+     ],
+     [
+      788,
+      2,
+      1168,
+      175
+     ],
+     [
+      1213,
+      2,
+      1365,
+      175
+     ]
+    ],
+    "ambiguous_gaps": []
+   }
+  ],
+  "whole_baseline": {
+   "raw": "nedethestater",
+   "value": null,
+   "score": -1.6114,
+   "shape": [
+    1,
+    3,
+    131,
+    1024
+   ],
+   "s": 5.8546,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "nedethestater"
+  ],
+  "words_baseline": [
+   "needs",
+   "the",
+   "talet",
+   "or"
+  ],
+  "whole_proposed": {
+   "raw": "nedstelateror",
+   "value": null,
+   "score": -1.1664,
+   "shape": [
+    1,
+    3,
+    88,
+    682
+   ],
+   "s": 2.7011,
+   "athn_scale": 0.5,
+   "est_h": 117.0
+  },
+  "lines_proposed": [
+   "nedstelateror"
+  ],
+  "words_proposed": [
+   "needs",
+   "the",
+   "talet",
+   "or"
+  ]
+ },
+ {
+  "id": "GL_eng_EU_034_7",
+  "kind": "gnhk",
+  "gt": "we discussed an algebra",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 116.60000000000001,
+   "runs": 1
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     17,
+     1975,
+     209
+    ],
+    "words": null,
+    "ambiguous_gaps": [
+     "29"
+    ]
+   }
+  ],
+  "whole_baseline": {
+   "raw": "vedisussedanalara",
+   "value": null,
+   "score": -1.0963,
+   "shape": [
+    1,
+    3,
+    109,
+    1024
+   ],
+   "s": 6.1428,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "vedisussedanalara"
+  ],
+  "words_baseline": [
+   "vedisuseslandera"
+  ],
+  "whole_proposed": {
+   "raw": "vedisussedanallsa",
+   "value": null,
+   "score": -1.219,
+   "shape": [
+    1,
+    3,
+    105,
+    988
+   ],
+   "s": 6.2547,
+   "athn_scale": 0.5,
+   "est_h": 106.80000000000003
+  },
+  "lines_proposed": [
+   "vedisussedanallsa"
+  ],
+  "words_proposed": [
+   "vedisusedanallsa"
+  ]
+ },
+ {
+  "id": "GL_eng_EU_129_2",
+  "kind": "gnhk",
+  "gt": "ROAST POTATOES",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 106.2,
+   "runs": 1
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     0,
+     1105,
+     207
+    ],
+    "words": [
+     [
+      3,
+      0,
+      418,
+      207
+     ],
+     [
+      453,
+      0,
+      1103,
+      207
+     ]
+    ],
+    "ambiguous_gaps": []
+   }
+  ],
+  "whole_baseline": {
+   "raw": "RONONOTOTOTOTS",
+   "value": null,
+   "score": -1.4662,
+   "shape": [
+    1,
+    3,
+    192,
+    1024
+   ],
+   "s": 31.7301,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "RONONOTOTOTOTS"
+  ],
+  "words_baseline": [
+   "ROONST",
+   "POTOTOTOTES"
+  ],
+  "whole_proposed": {
+   "raw": "RONSTOPOTATES",
+   "value": null,
+   "score": -0.6757,
+   "shape": [
+    1,
+    3,
+    104,
+    552
+   ],
+   "s": 2.833,
+   "athn_scale": 0.5,
+   "est_h": 106.2
+  },
+  "lines_proposed": [
+   "RONSTOPOTATES"
+  ],
+  "words_proposed": [
+   "RONST",
+   "POTATOES"
+  ]
+ },
+ {
+  "id": "GL_eng_AF_074_0",
+  "kind": "gnhk",
+  "gt": "Locate documents you use repeatedly",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 201.4,
+   "runs": 1
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     0,
+     3377,
+     335
+    ],
+    "words": [
+     [
+      0,
+      0,
+      684,
+      335
+     ],
+     [
+      759,
+      0,
+      1570,
+      335
+     ],
+     [
+      1667,
+      0,
+      1978,
+      335
+     ],
+     [
+      2075,
+      0,
+      2386,
+      335
+     ],
+     [
+      2441,
+      0,
+      3377,
+      335
+     ]
+    ],
+    "ambiguous_gaps": []
+   }
+  ],
+  "whole_baseline": {
+   "raw": "Locadementsuoustarededy",
+   "value": null,
+   "score": -1.7717,
+   "shape": [
+    1,
+    3,
+    102,
+    1024
+   ],
+   "s": 8.4687,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "Locadementsuoustarededy"
+  ],
+  "words_baseline": [
+   "nocate",
+   "douments",
+   "you",
+   "use",
+   "repeateally"
+  ],
+  "whole_proposed": {
+   "raw": "Locadementsuoustarededy",
+   "value": null,
+   "score": -1.8038,
+   "shape": [
+    1,
+    3,
+    102,
+    1024
+   ],
+   "s": 8.7039,
+   "athn_scale": 0.5,
+   "est_h": 159.4
+  },
+  "lines_proposed": [
+   "Locadementsuoustarededy"
+  ],
+  "words_proposed": [
+   "nocate",
+   "douments",
+   "you",
+   "use",
+   "repeatsally"
+  ]
+ },
+ {
+  "id": "GL_eng_EU_261_10",
+  "kind": "gnhk",
+  "gt": "culture and it will also help",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 63.0,
+   "runs": 1
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     0,
+     1452,
+     215
+    ],
+    "words": null,
+    "ambiguous_gaps": [
+     "17",
+     "14",
+     "14",
+     "14"
+    ]
+   }
+  ],
+  "whole_baseline": {
+   "raw": "ciralluanduallishich",
+   "value": null,
+   "score": -2.8024,
+   "shape": [
+    1,
+    3,
+    152,
+    1024
+   ],
+   "s": 27.256,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "ciralluanduallishich"
+  ],
+  "words_baseline": [
+   "ciralluanduallishich"
+  ],
+  "whole_proposed": {
+   "raw": "ciralluanduallishich",
+   "value": null,
+   "score": -2.8024,
+   "shape": [
+    1,
+    3,
+    152,
+    1024
+   ],
+   "s": 26.3632,
+   "athn_scale": 1.0,
+   "est_h": 63.199999999999996
+  },
+  "lines_proposed": [
+   "ciralluanduallishich"
+  ],
+  "words_proposed": [
+   "ciralluanduallishich"
+  ]
+ },
+ {
+  "id": "GL_eng_NA_066_3",
+  "kind": "gnhk",
+  "gt": "into broad classes of",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 56.000000000000036,
+   "runs": 2
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     0,
+     775,
+     148
+    ],
+    "words": [
+     [
+      22,
+      0,
+      149,
+      148
+     ],
+     [
+      173,
+      0,
+      367,
+      148
+     ],
+     [
+      388,
+      0,
+      612,
+      148
+     ],
+     [
+      641,
+      0,
+      746,
+      148
+     ]
+    ],
+    "ambiguous_gaps": []
+   }
+  ],
+  "whole_baseline": {
+   "raw": "intoporaclasesiof",
+   "value": null,
+   "score": -1.4722,
+   "shape": [
+    1,
+    3,
+    169,
+    775
+   ],
+   "s": 8.1474,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "intoporaclasesiof"
+  ],
+  "words_baseline": [
+   "into",
+   "broad",
+   "classes",
+   "of"
+  ],
+  "whole_proposed": {
+   "raw": "intoporaclasesiof",
+   "value": null,
+   "score": -1.4722,
+   "shape": [
+    1,
+    3,
+    169,
+    775
+   ],
+   "s": 7.8263,
+   "athn_scale": 1.0,
+   "est_h": 39.0
+  },
+  "lines_proposed": [
+   "intoporaclasesiof"
+  ],
+  "words_proposed": [
+   "into",
+   "broad",
+   "classes",
+   "of"
+  ]
+ },
+ {
+  "id": "GL_eng_AS_071_4",
+  "kind": "gnhk",
+  "gt": "national geographic learning",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 53.4,
+   "runs": 1
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     0,
+     1152,
+     180
+    ],
+    "words": null,
+    "ambiguous_gaps": [
+     "21"
+    ]
+   }
+  ],
+  "whole_baseline": {
+   "raw": "ratrarapomaransencensenc",
+   "value": null,
+   "score": -2.5894,
+   "shape": [
+    1,
+    3,
+    160,
+    1024
+   ],
+   "s": 48.9022,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "ratrarapomaransencensenc"
+  ],
+  "words_baseline": [
+   "ratrarapomaransencensenc"
+  ],
+  "whole_proposed": {
+   "raw": "ratrarapomaransencensenc",
+   "value": null,
+   "score": -2.5894,
+   "shape": [
+    1,
+    3,
+    160,
+    1024
+   ],
+   "s": 47.4827,
+   "athn_scale": 1.0,
+   "est_h": 64.0
+  },
+  "lines_proposed": [
+   "ratrarapomaransencensenc"
+  ],
+  "words_proposed": [
+   "ratrarapomaransencensenc"
+  ]
+ },
+ {
+  "id": "GL_eng_EU_123_3",
+  "kind": "gnhk",
+  "gt": "and stars on a photo",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 37.0,
+   "runs": 2
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     0,
+     2829,
+     276
+    ],
+    "words": null,
+    "ambiguous_gaps": [
+     "8",
+     "10",
+     "13"
+    ]
+   }
+  ],
+  "whole_baseline": {
+   "raw": "andramamandere",
+   "value": null,
+   "score": -1.3865,
+   "shape": [
+    1,
+    3,
+    107,
+    1024
+   ],
+   "s": 5.3563,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "andramamandere"
+  ],
+  "words_baseline": [
+   "amangramandere"
+  ],
+  "whole_proposed": {
+   "raw": "amandramandere",
+   "value": null,
+   "score": -1.5539,
+   "shape": [
+    1,
+    3,
+    107,
+    1024
+   ],
+   "s": 5.1428,
+   "athn_scale": 0.5783,
+   "est_h": 83.0
+  },
+  "lines_proposed": [
+   "amandramandere"
+  ],
+  "words_proposed": [
+   "andrassamarded"
+  ]
+ },
+ {
+  "id": "GL_eng_AS_084_11",
+  "kind": "gnhk",
+  "gt": "Burst a anew into your",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 45.0,
+   "runs": 1
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     0,
+     852,
+     97
+    ],
+    "words": null,
+    "ambiguous_gaps": [
+     "10"
+    ]
+   }
+  ],
+  "whole_baseline": {
+   "raw": "mustanenintoum",
+   "value": null,
+   "score": -1.1509,
+   "shape": [
+    1,
+    3,
+    97,
+    852
+   ],
+   "s": 5.2239,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "mustanenintoum"
+  ],
+  "words_baseline": [
+   "mustanenintoum"
+  ],
+  "whole_proposed": {
+   "raw": "mustanenintoum",
+   "value": null,
+   "score": -1.1509,
+   "shape": [
+    1,
+    3,
+    97,
+    852
+   ],
+   "s": 5.1269,
+   "athn_scale": 1.0,
+   "est_h": 43.400000000000006
+  },
+  "lines_proposed": [
+   "mustanenintoum"
+  ],
+  "words_proposed": [
+   "mustanenintoum"
+  ]
+ },
+ {
+  "id": "GL_eng_NA_066_5",
+  "kind": "gnhk",
+  "gt": "underlying risk characteristics",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 58.0,
+   "runs": 1
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     0,
+     847,
+     137
+    ],
+    "words": [
+     [
+      21,
+      0,
+      323,
+      137
+     ],
+     [
+      337,
+      0,
+      473,
+      137
+     ],
+     [
+      484,
+      0,
+      847,
+      137
+     ]
+    ],
+    "ambiguous_gaps": []
+   }
+  ],
+  "whole_baseline": {
+   "raw": "undnintariskerantentity",
+   "value": null,
+   "score": -2.5636,
+   "shape": [
+    1,
+    3,
+    137,
+    847
+   ],
+   "s": 26.4679,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "undnintariskerantentity"
+  ],
+  "words_baseline": [
+   "undelying",
+   "risk",
+   "charantention"
+  ],
+  "whole_proposed": {
+   "raw": "undnintariskerantentity",
+   "value": null,
+   "score": -2.5636,
+   "shape": [
+    1,
+    3,
+    137,
+    847
+   ],
+   "s": 23.987,
+   "athn_scale": 1.0,
+   "est_h": 54.20000000000002
+  },
+  "lines_proposed": [
+   "undnintariskerantentity"
+  ],
+  "words_proposed": [
+   "undelying",
+   "risk",
+   "charantention"
+  ]
+ },
+ {
+  "id": "GL_eng_AS_018_3",
+  "kind": "gnhk",
+  "gt": "Self Improvement",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 35.0,
+   "runs": 1
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     0,
+     718,
+     161
+    ],
+    "words": [
+     [
+      0,
+      0,
+      718,
+      161
+     ]
+    ],
+    "ambiguous_gaps": []
+   }
+  ],
+  "whole_baseline": {
+   "raw": "selemprovement",
+   "value": null,
+   "score": -0.5803,
+   "shape": [
+    1,
+    3,
+    161,
+    718
+   ],
+   "s": 5.0663,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "selemprovement"
+  ],
+  "words_baseline": [
+   "selemprovement"
+  ],
+  "whole_proposed": {
+   "raw": "selemprovement",
+   "value": null,
+   "score": -0.5803,
+   "shape": [
+    1,
+    3,
+    161,
+    718
+   ],
+   "s": 5.0291,
+   "athn_scale": 1.0,
+   "est_h": 50.0
+  },
+  "lines_proposed": [
+   "selemprovement"
+  ],
+  "words_proposed": [
+   "selemprovement"
+  ]
+ },
+ {
+  "id": "GL_eng_AF_004_9",
+  "kind": "gnhk",
+  "gt": "Apply for free pattern courses",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 115.4,
+   "runs": 1
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     0,
+     2793,
+     421
+    ],
+    "words": [
+     [
+      40,
+      0,
+      2793,
+      421
+     ]
+    ],
+    "ambiguous_gaps": []
+   }
+  ],
+  "whole_baseline": {
+   "raw": "pronsuareponstencaves",
+   "value": null,
+   "score": -3.1143,
+   "shape": [
+    1,
+    3,
+    154,
+    1024
+   ],
+   "s": 32.9399,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "pronsuareponstencaves"
+  ],
+  "words_baseline": [
+   "praronsepatenconses"
+  ],
+  "whole_proposed": {
+   "raw": "paronsurepatenconses",
+   "value": null,
+   "score": -3.1576,
+   "shape": [
+    1,
+    3,
+    154,
+    1024
+   ],
+   "s": 32.5968,
+   "athn_scale": 0.5,
+   "est_h": 108.60000000000001
+  },
+  "lines_proposed": [
+   "paronsurepatenconses"
+  ],
+  "words_proposed": [
+   "praronsepatenconses"
+  ]
+ },
+ {
+  "id": "GL_eng_EU_123_4",
+  "kind": "gnhk",
+  "gt": "Liam said there are",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 26.400000000000002,
+   "runs": 2
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     123,
+     2782,
+     229
+    ],
+    "words": [
+     [
+      419,
+      123,
+      448,
+      229
+     ],
+     [
+      528,
+      123,
+      551,
+      229
+     ],
+     [
+      1052,
+      123,
+      1073,
+      229
+     ],
+     [
+      1153,
+      123,
+      1183,
+      229
+     ],
+     [
+      1218,
+      123,
+      1266,
+      229
+     ],
+     [
+      1325,
+      123,
+      1343,
+      229
+     ],
+     [
+      1368,
+      123,
+      1398,
+      229
+     ],
+     [
+      1684,
+      123,
+      1714,
+      229
+     ],
+     [
+      1745,
+      123,
+      1775,
+      229
+     ],
+     [
+      1902,
+      123,
+      1942,
+      229
+     ],
+     [
+      2107,
+      123,
+      2134,
+      229
+     ]
+    ],
+    "ambiguous_gaps": []
+   }
+  ],
+  "whole_baseline": {
+   "raw": "Lamadiatherase",
+   "value": null,
+   "score": -1.3116,
+   "shape": [
+    1,
+    3,
+    107,
+    1024
+   ],
+   "s": 4.6568,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "Lamadiatherase"
+  ],
+  "words_baseline": [
+   "3",
+   "and",
+   "the",
+   "3",
+   "and",
+   "and",
+   "a",
+   "by",
+   "and",
+   "and",
+   "and"
+  ],
+  "whole_proposed": {
+   "raw": "Lamadiatherase",
+   "value": null,
+   "score": -1.2892,
+   "shape": [
+    1,
+    3,
+    107,
+    1024
+   ],
+   "s": 4.4853,
+   "athn_scale": 0.5,
+   "est_h": 104.4
+  },
+  "lines_proposed": [
+   "Lamadiatherase"
+  ],
+  "words_proposed": [
+   "By",
+   "and",
+   "before",
+   "By",
+   "and",
+   "and",
+   "they",
+   "ory",
+   "andayary",
+   "way",
+   "which"
+  ]
+ },
+ {
+  "id": "GL_eng_EU_129_10",
+  "kind": "gnhk",
+  "gt": "POTATO SALAD",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 88.4,
+   "runs": 1
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     0,
+     724,
+     197
+    ],
+    "words": null,
+    "ambiguous_gaps": [
+     "23",
+     "28"
+    ]
+   }
+  ],
+  "whole_baseline": {
+   "raw": "POMOTONOISAIAD",
+   "value": null,
+   "score": -1.6595,
+   "shape": [
+    1,
+    3,
+    197,
+    724
+   ],
+   "s": 11.8718,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "POMOTONOISAIAD"
+  ],
+  "words_baseline": [
+   "POMOTONOISAIAD"
+  ],
+  "whole_proposed": {
+   "raw": "POTOTOSALAD",
+   "value": null,
+   "score": -0.474,
+   "shape": [
+    1,
+    3,
+    106,
+    391
+   ],
+   "s": 1.7508,
+   "athn_scale": 0.5405,
+   "est_h": 88.8
+  },
+  "lines_proposed": [
+   "POTOTOSALAD"
+  ],
+  "words_proposed": [
+   "POTOTOSALAD"
+  ]
+ },
+ {
+  "id": "GL_eng_EU_199_1",
+  "kind": "gnhk",
+  "gt": "Aiden was asked",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 108.2,
+   "runs": 1
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     8,
+     1286,
+     226
+    ],
+    "words": null,
+    "ambiguous_gaps": [
+     "22"
+    ]
+   }
+  ],
+  "whole_baseline": {
+   "raw": "mancreansasused",
+   "value": null,
+   "score": -3.7298,
+   "shape": [
+    1,
+    3,
+    182,
+    1024
+   ],
+   "s": 30.2735,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "mancreansasused"
+  ],
+  "words_baseline": [
+   "Anclemansarsed"
+  ],
+  "whole_proposed": {
+   "raw": "Aclenasasused",
+   "value": null,
+   "score": -1.4489,
+   "shape": [
+    1,
+    3,
+    114,
+    643
+   ],
+   "s": 3.544,
+   "athn_scale": 0.5,
+   "est_h": 105.4
+  },
+  "lines_proposed": [
+   "Aclenasasused"
+  ],
+  "words_proposed": [
+   "Aclensasused"
+  ]
+ },
+ {
+  "id": "GL_eng_EU_051_1",
+  "kind": "gnhk",
+  "gt": "Ben Murray",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 106.4,
+   "runs": 1
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     18,
+     1034,
+     300
+    ],
+    "words": [
+     [
+      16,
+      18,
+      323,
+      300
+     ],
+     [
+      408,
+      18,
+      1007,
+      300
+     ]
+    ],
+    "ambiguous_gaps": []
+   }
+  ],
+  "whole_baseline": {
+   "raw": "Benemumm",
+   "value": null,
+   "score": -0.9689,
+   "shape": [
+    1,
+    3,
+    256,
+    854
+   ],
+   "s": 4.4166,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "Benemumm"
+  ],
+  "words_baseline": [
+   "Ben",
+   "mummy"
+  ],
+  "whole_proposed": {
+   "raw": "Benummy",
+   "value": null,
+   "score": -0.8439,
+   "shape": [
+    1,
+    3,
+    160,
+    533
+   ],
+   "s": 2.1001,
+   "athn_scale": 0.515,
+   "est_h": 93.2
+  },
+  "lines_proposed": [
+   "Benummy"
+  ],
+  "words_proposed": [
+   "Ben",
+   "mumy"
+  ]
+ },
+ {
+  "id": "GL_eng_EU_261_11",
+  "kind": "gnhk",
+  "gt": "you to understand the",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 57.60000000000008,
+   "runs": 1
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     0,
+     1374,
+     280
+    ],
+    "words": null,
+    "ambiguous_gaps": [
+     "12",
+     "12"
+    ]
+   }
+  ],
+  "whole_baseline": {
+   "raw": "contanclaislanctle",
+   "value": null,
+   "score": -2.2623,
+   "shape": [
+    1,
+    3,
+    209,
+    1024
+   ],
+   "s": 60.4361,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "contanclaislanctle"
+  ],
+  "words_baseline": [
+   "contanclaislanctle"
+  ],
+  "whole_proposed": {
+   "raw": "contanclaislanctle",
+   "value": null,
+   "score": -2.2623,
+   "shape": [
+    1,
+    3,
+    209,
+    1024
+   ],
+   "s": 70.1648,
+   "athn_scale": 1.0,
+   "est_h": 58.00000000000004
+  },
+  "lines_proposed": [
+   "contanclaislanctle"
+  ],
+  "words_proposed": [
+   "contanclaislanctle"
+  ]
+ },
+ {
+  "id": "GL_eng_EU_051_6",
+  "kind": "gnhk",
+  "gt": "to find them in sentences",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 162.60000000000002,
+   "runs": 1
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     0,
+     2277,
+     293
+    ],
+    "words": null,
+    "ambiguous_gaps": [
+     "54",
+     "56"
+    ]
+   }
+  ],
+  "whole_baseline": {
+   "raw": "tristheminsememes",
+   "value": null,
+   "score": -1.8232,
+   "shape": [
+    1,
+    3,
+    137,
+    1024
+   ],
+   "s": 11.5717,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "tristheminsememes"
+  ],
+  "words_baseline": [
+   "tristheminsememes"
+  ],
+  "whole_proposed": {
+   "raw": "trisnementhsimemes",
+   "value": null,
+   "score": -1.8785,
+   "shape": [
+    1,
+    3,
+    137,
+    1024
+   ],
+   "s": 10.1152,
+   "athn_scale": 0.5,
+   "est_h": 169.4
+  },
+  "lines_proposed": [
+   "trisnementhsimemes"
+  ],
+  "words_proposed": [
+   "trinstimemesintemes"
+  ]
+ },
+ {
+  "id": "GL_eng_EU_014_2",
+  "kind": "gnhk",
+  "gt": "Liam moved around the",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 148.0,
+   "runs": 1
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     0,
+     2918,
+     424
+    ],
+    "words": [
+     [
+      20,
+      0,
+      657,
+      424
+     ],
+     [
+      687,
+      0,
+      1496,
+      424
+     ],
+     [
+      1580,
+      0,
+      2404,
+      424
+     ],
+     [
+      2495,
+      0,
+      2902,
+      424
+     ]
+    ],
+    "ambiguous_gaps": []
+   }
+  ],
+  "whole_baseline": {
+   "raw": "hamavedaramathte",
+   "value": null,
+   "score": -1.9133,
+   "shape": [
+    1,
+    3,
+    149,
+    1024
+   ],
+   "s": 8.6023,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "hamavedaramathte"
+  ],
+  "words_baseline": [
+   "hiam",
+   "moved",
+   "aramand",
+   "the"
+  ],
+  "whole_proposed": {
+   "raw": "hamadevaramathte",
+   "value": null,
+   "score": -1.9524,
+   "shape": [
+    1,
+    3,
+    149,
+    1024
+   ],
+   "s": 9.7098,
+   "athn_scale": 0.5,
+   "est_h": 142.4
+  },
+  "lines_proposed": [
+   "hamadevaramathte"
+  ],
+  "words_proposed": [
+   "hiam",
+   "moved",
+   "aramand",
+   "the"
+  ]
+ },
+ {
+  "id": "GL_eng_EU_034_5",
+  "kind": "gnhk",
+  "gt": "right definition",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 138.60000000000002,
+   "runs": 1
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     0,
+     1284,
+     296
+    ],
+    "words": [
+     [
+      23,
+      0,
+      438,
+      296
+     ],
+     [
+      457,
+      0,
+      1284,
+      296
+     ]
+    ],
+    "ambiguous_gaps": []
+   }
+  ],
+  "whole_baseline": {
+   "raw": "uquallliepliation",
+   "value": null,
+   "score": -1.404,
+   "shape": [
+    1,
+    3,
+    239,
+    1024
+   ],
+   "s": 18.5152,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "uquallliepliation"
+  ],
+  "words_baseline": [
+   "viglight",
+   "clefllicition"
+  ],
+  "whole_proposed": {
+   "raw": "uquacefenition",
+   "value": null,
+   "score": -0.6023,
+   "shape": [
+    1,
+    3,
+    150,
+    642
+   ],
+   "s": 7.1036,
+   "athn_scale": 0.5,
+   "est_h": 135.00000000000003
+  },
+  "lines_proposed": [
+   "uquacefenition"
+  ],
+  "words_proposed": [
+   "vight",
+   "aefenition"
+  ]
+ },
+ {
+  "id": "GL_eng_EU_051_8",
+  "kind": "gnhk",
+  "gt": "a text about hot air",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 167.4,
+   "runs": 1
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     0,
+     2100,
+     250
+    ],
+    "words": null,
+    "ambiguous_gaps": [
+     "34"
+    ]
+   }
+  ],
+  "whole_baseline": {
+   "raw": "acteabouthar",
+   "value": null,
+   "score": -1.277,
+   "shape": [
+    1,
+    3,
+    122,
+    1024
+   ],
+   "s": 6.9155,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "acteabouthar"
+  ],
+  "words_baseline": [
+   "acteabouthar"
+  ],
+  "whole_proposed": {
+   "raw": "acteabouthar",
+   "value": null,
+   "score": -1.285,
+   "shape": [
+    1,
+    3,
+    122,
+    1024
+   ],
+   "s": 7.5727,
+   "athn_scale": 0.5,
+   "est_h": 165.0
+  },
+  "lines_proposed": [
+   "acteabouthar"
+  ],
+  "words_proposed": [
+   "acteabouthar"
+  ]
+ },
+ {
+  "id": "GL_eng_EU_027_6",
+  "kind": "gnhk",
+  "gt": "Better understand and make",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 25.0,
+   "runs": 2
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     13,
+     2138,
+     119
+    ],
+    "words": null,
+    "ambiguous_gaps": [
+     "7",
+     "5",
+     "6",
+     "8",
+     "7"
+    ]
+   }
+  ],
+  "whole_baseline": {
+   "raw": "seterandisidnanake",
+   "value": null,
+   "score": -1.3563,
+   "shape": [
+    1,
+    3,
+    65,
+    1024
+   ],
+   "s": 7.44,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "seterandisidnanake"
+  ],
+  "words_baseline": [
+   "seterandistandnace"
+  ],
+  "whole_proposed": {
+   "raw": "seterandisidnanake",
+   "value": null,
+   "score": -1.3563,
+   "shape": [
+    1,
+    3,
+    65,
+    1024
+   ],
+   "s": 7.9291,
+   "athn_scale": 1.0,
+   "est_h": 49.400000000000034
+  },
+  "lines_proposed": [
+   "seterandisidnanake"
+  ],
+  "words_proposed": [
+   "seterandistandnace"
+  ]
+ },
+ {
+  "id": "GL_eng_AF_076_0",
+  "kind": "gnhk",
+  "gt": "Amstralia Canada Oceania pacific Ocean",
+  "n_lines": 1,
+  "lines_info": {
+   "H": 102.20000000000002,
+   "runs": 1
+  },
+  "lines": [
+   {
+    "box": [
+     0,
+     0,
+     3897,
+     488
+    ],
+    "words": null,
+    "ambiguous_gaps": [
+     "22",
+     "23",
+     "26",
+     "35",
+     "26",
+     "23",
+     "21",
+     "35"
+    ]
+   }
+  ],
+  "whole_baseline": {
+   "raw": "Austradionacacacansioction",
+   "value": null,
+   "score": -1.713,
+   "shape": [
+    1,
+    3,
+    128,
+    1024
+   ],
+   "s": 38.0731,
+   "athn_scale": null,
+   "est_h": null
+  },
+  "lines_baseline": [
+   "Austradionacacacansioction"
+  ],
+  "words_baseline": [
+   "Austradionacacacansioction"
+  ],
+  "whole_proposed": {
+   "raw": "Austradionacacacansioction",
+   "value": null,
+   "score": -1.7217,
+   "shape": [
+    1,
+    3,
+    128,
+    1024
+   ],
+   "s": 31.7421,
+   "athn_scale": 0.5687,
+   "est_h": 84.4
+  },
+  "lines_proposed": [
+   "Austradionacacacansioction"
+  ],
+  "words_proposed": [
+   "Austradionacacacansioction"
+  ]
+ }
+]

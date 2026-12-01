@@ -324,3 +324,13 @@ html body .guide-panel .guide-privacy button, html body .guide-panel .guide-shar
 @media (prefers-reduced-motion: reduce) { .pip-highlight { animation: none; } }
 
 .ws-suggest-note { margin: 6px 0 0; padding: 6px 10px; border-radius: 8px; font-size: 12.5px; background: color-mix(in srgb, var(--accent, #4f7cff) 10%, transparent); }
+
+/* Single-field warning in the cheque editor (input check, RECOGNITION_RELIABILITY_AUDIT.md §7.1) */
+.ws-single-field { margin: 0 0 8px; padding: 10px 12px; border-radius: 10px; font-size: 13px; line-height: 1.45;
+  border: 1px solid color-mix(in srgb, #d08a10 45%, transparent); background: color-mix(in srgb, #d08a10 10%, transparent); }
+.ws-single-field p { margin: 0 0 6px; }
+.ws-single-field-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.field-diagnosis { margin: 6px 0 0; padding: 6px 8px; border-radius: 8px; font-size: 12px; line-height: 1.4;
+  background: color-mix(in srgb, currentColor 6%, transparent); }
+.field-diagnosis strong { display: block; font-size: 11.5px; text-transform: uppercase; letter-spacing: .03em; opacity: .8; }
+.field-normalised { margin: 6px 0 0; padding: 6px 8px; border-radius: 8px; font-size: 12px; border: 1px dashed color-mix(in srgb, currentColor 30%, transparent); }

@@ -14,7 +14,13 @@ export interface SuggestedBoxes {
   numeric: Roi | null;
   written: Roi | null;
   method: "layout prior + ink";
+  /** The figures box holds one small mark only (a fragment, or a genuine single digit). Never used to reject the box. */
+  numericSingleSmallMark?: boolean;
 }
+
+/** Height ratio below which a lone mark in the figures box is called small (audit §7.2: at 0.4 no usable synthetic
+ * box was affected; one of six specimen single digits is still flagged, which is why this only adds a caution). */
+export const SMALL_MARK_RATIO = 0.4;
 
 /** Search regions as fractions of the (EXIF-oriented) image: union of the template boxes plus a margin. */
 export const PRIORS: Record<"numeric" | "written", Roi> = {
@@ -120,7 +126,7 @@ function components(ink: Uint8Array, w: number, h: number, r: [number, number, n
   return out;
 }
 
-type Band = { box: [number, number, number, number]; mass: number };
+type Band = { box: [number, number, number, number]; mass: number; marks: number; maxH: number };
 
 /** Text bands (components grouped by overlapping vertical extent) inside a region, largest ink first. */
 function bands(ink: Uint8Array, w: number, h: number, region: Roi): Band[] {
@@ -140,7 +146,7 @@ function bands(ink: Uint8Array, w: number, h: number, region: Roi): Band[] {
   return groups.map((g) => {
     const mass = g.reduce((s, c) => s + c.area, 0);
     const kept = g.filter((c) => c.area >= mass * 0.01);
-    return { mass, box: [Math.min(...kept.map((c) => c.x0)), Math.min(...kept.map((c) => c.y0)),
+    return { mass, marks: kept.length, maxH: Math.max(...kept.map((c) => c.y1 - c.y0 + 1)), box: [Math.min(...kept.map((c) => c.x0)), Math.min(...kept.map((c) => c.y0)),
                          Math.max(...kept.map((c) => c.x1)) + 1, Math.max(...kept.map((c) => c.y1)) + 1] as [number, number, number, number] };
   }).sort((a, b) => b.mass - a.mass);
 }
@@ -174,7 +180,10 @@ export function suggestFieldBoxes(gray: Uint8Array, w: number, h: number): Sugge
       b.box[0] < pick.box[2] && b.box[2] > pick.box[0] && (b.box[1] + b.box[3]) / 2 < cyFig + lineH * 2.5);
     if (next) wordsBox = [Math.min(wordsBox[0], next.box[0]), wordsBox[1], Math.max(wordsBox[2], next.box[2]), next.box[3]];
   }
-  return { numeric: fig ? pad(fig.box) : null, written: wordsBox ? pad(wordsBox) : null, method: "layout prior + ink" };
+  const wordsH = wordsBox ? wordsBox[3] - wordsBox[1] : 0;
+  const numericSingleSmallMark = Boolean(fig && wordsH && fig.marks < 2 && fig.maxH < SMALL_MARK_RATIO * wordsH);
+  return { numeric: fig ? pad(fig.box) : null, written: wordsBox ? pad(wordsBox) : null, method: "layout prior + ink",
+           ...(numericSingleSmallMark ? { numericSingleSmallMark } : {}) };
 }
 
 /** Browser helper: draw the oriented bitmap at a working width and run the suggestion. */

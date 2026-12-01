@@ -15,7 +15,7 @@
   "privacy": "Privacy and data handling",
   "faq": "Frequently asked questions"
  },
- "entries_sha256": "792d1dbe777eee5fa063bc422cb7b32912f669b1f688348a90c7a7b63385004b",
+ "entries_sha256": "e283b15ff879a23f822855e4a2a8dcf135f5ae1d483bc8278c25b793ab7950e4",
  "entries": [
   {
    "id": "nav.pages",
@@ -179,7 +179,7 @@
    "id": "verify.input-modes",
    "title": "Three ways to provide the input",
    "category": "verification",
-   "text": "Full cheque: upload one cheque image; a box is suggested around each amount field, and you check, adjust or redraw both. Two field crops: upload a separate image for the figures and for the words. Sample library: choose one of the recorded constructed sheets and send it with its saved boxes. All three call the same verification endpoint; the full-cheque mode sends the image with your two boxes, and the crops mode sends the two images.",
+   "text": "Full cheque: upload one cheque image; a box is suggested around each amount field, and you check, adjust or redraw both. If the image looks like a single field rather than a cheque (much wider than tall, or very short), no boxes are suggested and the workspace offers Amount recognition or Two field crops instead; you can still draw both boxes yourself. Two field crops: upload a separate image for the figures and for the words. Sample library: choose one of the recorded constructed sheets and send it with its saved boxes. All three call the same verification endpoint; the full-cheque mode sends the image with your two boxes, and the crops mode sends the two images.",
    "facts": [],
    "sources": [
     {

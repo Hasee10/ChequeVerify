@@ -4,6 +4,45 @@ import type {
   CaptureManifest,
 } from "../../api/results";
 import { formatJson } from "../../hooks/useSavedCapture";
+import { diagnoseField } from "../../lib/fieldDiagnosis";
+import { amountSegmentationEnabled, segmentAmountText } from "../../lib/amountWords";
+
+/** Why an unparsed field failed (crop, recognition or strict parser). Display only. */
+export function FieldDiagnosisNote({ result }: { result: FieldResult }) {
+  const d = diagnoseField(result);
+  if (!d) return null;
+  return <p className={`field-diagnosis ${d.category}`} data-diagnosis={d.category}><strong>{d.title}</strong>{d.detail}</p>;
+}
+
+/** Optional amount-word segmentation (evaluation builds only). Never replaces the raw text, value or decision. */
+export function OptionalNormalisation({ result }: { result: FieldResult }) {
+  if (!amountSegmentationEnabled() || result.field_type !== "written" || result.parse_status === "parsed") return null;
+  const s = segmentAmountText(result.raw_text ?? "");
+  if (s.status === "unique")
+    return (
+      <p className="field-normalised" data-normalisation="unique">
+        Optional normalisation, evaluation only and not used in the decision: spaces inserted into the raw text give
+        “{s.normalised}” = <strong>{s.value}</strong> (the only valid reading under the strict grammar).
+      </p>
+    );
+  if (s.status === "ambiguous")
+    return <p className="field-normalised" data-normalisation="ambiguous">Optional normalisation refused: {s.interpretations.length} valid readings ({s.interpretations.join(" | ")}).</p>;
+  return null;
+}
+
+/** Optional comparison: only when the figures parsed AND the words have a unique optional reading. Never the decision. */
+export function OptionalComparison({ numeric, written }: { numeric: FieldResult; written: FieldResult }) {
+  if (!amountSegmentationEnabled() || numeric.parsed_value === null || written.parse_status === "parsed") return null;
+  const s = segmentAmountText(written.raw_text ?? "");
+  if (s.status !== "unique") return null;
+  const agree = Number(numeric.parsed_value) * 100 === s.cents;
+  return (
+    <p className="field-normalised" data-optional-comparison={agree ? "agree" : "differ"}>
+      Optional comparison, evaluation only: figures {numeric.parsed_value} and normalised words {s.value} would
+      {agree ? " agree" : " differ"}. The decision above is unchanged.
+    </p>
+  );
+}
 export function FieldResultCard({
   result,
   title,
@@ -26,6 +65,8 @@ export function FieldResultCard({
         </div>
         <p className="result-label">Raw model text</p>
         <pre className="compact-raw">{result.raw_text || "(empty output)"}</pre>
+        <FieldDiagnosisNote result={result} />
+        <OptionalNormalisation result={result} />
         <p className="compact-timing">
           Inference{" "}
           <strong>{String(result.latency_seconds.inference)} s</strong> · Total{" "}
@@ -76,6 +117,8 @@ export function FieldResultCard({
           <dd>{result.parse_status}</dd>
         </div>
       </dl>
+      <FieldDiagnosisNote result={result} />
+      <OptionalNormalisation result={result} />
       <div className="latency-grid">
         {Object.entries(result.latency_seconds).map(([key, value]) => (
           <div key={key}>

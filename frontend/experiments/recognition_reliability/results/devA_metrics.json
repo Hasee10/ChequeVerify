@@ -1,0 +1,118 @@
+{
+ "syn": {
+  "n": 37,
+  "whole/baseline": {
+   "cer": 0.858,
+   "cer_nospace": 0.836,
+   "parsed": 0,
+   "correct": 0,
+   "wrong": 0,
+   "ts_parsed": 0,
+   "ts_correct": 0,
+   "ts_wrong": 0
+  },
+  "whole/proposed": {
+   "cer": 0.729,
+   "cer_nospace": 0.711,
+   "parsed": 0,
+   "correct": 0,
+   "wrong": 0,
+   "ts_parsed": 0,
+   "ts_correct": 0,
+   "ts_wrong": 0
+  },
+  "lines/baseline": {
+   "cer": 0.855,
+   "cer_nospace": 0.836,
+   "parsed": 0,
+   "correct": 0,
+   "wrong": 0,
+   "ts_parsed": 0,
+   "ts_correct": 0,
+   "ts_wrong": 0
+  },
+  "lines/proposed": {
+   "cer": 0.718,
+   "cer_nospace": 0.704,
+   "parsed": 0,
+   "correct": 0,
+   "wrong": 0,
+   "ts_parsed": 0,
+   "ts_correct": 0,
+   "ts_wrong": 0
+  },
+  "words/baseline": {
+   "cer": 1.151,
+   "cer_nospace": 1.217,
+   "parsed": 0,
+   "correct": 0,
+   "wrong": 0,
+   "ts_parsed": 0,
+   "ts_correct": 0,
+   "ts_wrong": 0
+  },
+  "words/proposed": {
+   "cer": 0.589,
+   "cer_nospace": 0.586,
+   "parsed": 0,
+   "correct": 0,
+   "wrong": 0,
+   "ts_parsed": 0,
+   "ts_correct": 0,
+   "ts_wrong": 0
+  },
+  "segmentation": {
+   "ambiguous_lines": 23,
+   "exact_word_count": 3
+  }
+ },
+ "gnhk": {
+  "n": 30,
+  "whole/baseline": {
+   "cer": 0.529,
+   "cer_nospace": 0.486,
+   "wer": 1.0,
+   "exact": 0,
+   "textseg_false_amounts": 0
+  },
+  "whole/proposed": {
+   "cer": 0.49,
+   "cer_nospace": 0.435,
+   "wer": 1.0,
+   "exact": 0,
+   "textseg_false_amounts": 0
+  },
+  "lines/baseline": {
+   "cer": 0.552,
+   "cer_nospace": 0.513,
+   "wer": 1.0,
+   "exact": 0,
+   "textseg_false_amounts": 0
+  },
+  "lines/proposed": {
+   "cer": 0.513,
+   "cer_nospace": 0.461,
+   "wer": 1.0,
+   "exact": 0,
+   "textseg_false_amounts": 0
+  },
+  "words/baseline": {
+   "cer": 0.481,
+   "cer_nospace": 0.455,
+   "wer": 0.917,
+   "exact": 1,
+   "textseg_false_amounts": 0
+  },
+  "words/proposed": {
+   "cer": 0.455,
+   "cer_nospace": 0.423,
+   "wer": 0.912,
+   "exact": 1,
+   "textseg_false_amounts": 0
+  },
+  "segmentation": {
+   "ambiguous_lines": 16,
+   "exact_word_count": 10
+  }
+ }
+}

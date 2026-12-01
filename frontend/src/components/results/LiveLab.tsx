@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useOutletContext, useSearchParams } from "react-router-dom";
+import { useNavigate, useOutletContext, useSearchParams } from "react-router-dom";
 import { Download, Library, Minus, Play, Plus, Square, UploadCloud } from "lucide-react";
 import { api, ApiError } from "../../api/client";
 import type { FieldResult, VerifyResult, CaptureRecord } from "../../api/results";
@@ -7,8 +7,9 @@ import type { useModelStatus } from "../../hooks/useModelStatus";
 import { useCaptureContext, formatJson } from "../../hooks/useSavedCapture";
 import { labSamples } from "../../lib/sampleLibrary";
 import { recordRun } from "../../lib/sessionRuns";
-import { FieldResultCard } from "./ResultDetails";
-import { ChequeRoiEditor, MIN_ROI_PX, roiField, roiToPixels, type Roi, type RoiField } from "./ChequeRoiEditor";
+import { FieldResultCard, OptionalComparison } from "./ResultDetails";
+import { ChequeRoiEditor, roiField, roiToPixels, type Roi, type RoiField } from "./ChequeRoiEditor";
+import { cropShapeProblem, imageSize } from "../../lib/inputCheck";
 import { Drawer } from "../ui/Drawer";
 import { publishLab, reasonCodes } from "../../lib/pipContext";
 
@@ -108,6 +109,7 @@ export function LiveLab({ kind }: { kind: "recognition" | "verification" }) {
   const system = useOutletContext<ReturnType<typeof useModelStatus>>(),
     capture = useCaptureContext();
   const [params] = useSearchParams();
+  const navigate = useNavigate();
   const [source, setSource] = useState<Source>(() =>
     kind === "recognition" ? (params.get("upload") ? "upload" : "sample") : "cheque",
   );
@@ -123,7 +125,9 @@ export function LiveLab({ kind }: { kind: "recognition" | "verification" }) {
     [written, setWritten] = useState<File | null>(null),
     [cheque, setCheque] = useState<File | null>(null),
     [rois, setRois] = useState<Partial<Record<RoiField, Roi>>>({}),
-    [chequeSize, setChequeSize] = useState<{ w: number; h: number } | null>(null);
+    [chequeSize, setChequeSize] = useState<{ w: number; h: number } | null>(null),
+    // Decoded sizes of uploaded crops, so a crop the model cannot take is refused here instead of failing on the server.
+    [cropSizes, setCropSizes] = useState<Partial<Record<"field" | "written", { w: number; h: number }>>>({});
   const preview = usePreview(file), writtenPreview = usePreview(written);
   const [fieldType, setFieldType] = useState<"numeric" | "written">("numeric"),
     [mode, setMode] = useState<"baseline" | "proposed" | "both">(kind === "recognition" ? "both" : "proposed");
@@ -161,6 +165,10 @@ export function LiveLab({ kind }: { kind: "recognition" | "verification" }) {
     if (slot === "written") setWritten(value);
     else if (slot === "cheque") { setCheque(value); setRois({}); }
     else setFile(value);
+    if (slot !== "cheque") {
+      setCropSizes((s) => ({ ...s, [slot]: undefined }));
+      imageSize(value).then((size) => setCropSizes((s) => ({ ...s, [slot]: size }))).catch(() => undefined);
+    }
   }
   async function savedFile(record: Pick<CaptureRecord, "image">, signal: AbortSignal) {
     const response = await fetch(record.image!, { signal });
@@ -171,16 +179,28 @@ export function LiveLab({ kind }: { kind: "recognition" | "verification" }) {
   const verifyMode = mode === "both" ? "proposed" : mode;
   const ready = system.readiness === "ready";
   function inputProblem(): string | null {
-    if (kind === "recognition") return source === "upload" && !file ? "Choose a field crop first." : null;
+    if (kind === "recognition") {
+      if (source !== "upload") return null;
+      if (!file) return "Choose a field crop first.";
+      return cropSizes.field ? cropShapeProblem(cropSizes.field.w, cropSizes.field.h, "crop") : null;
+    }
     if (source === "crops" && (!file || !written)) return "Choose both a figures crop and a words crop.";
+    if (source === "crops") for (const [slot, what] of [["field", "figures crop"], ["written", "words crop"]] as const) {
+      const s = cropSizes[slot];
+      const problem = s && cropShapeProblem(s.w, s.h, what);
+      if (problem) return problem;
+    }
     if (source === "sample" && !sheet) return "The saved input is still loading.";
     if (source === "cheque") {
       if (!cheque) return "Upload a cheque image first.";
-      if (!rois.numeric || !rois.written) return "Draw both boxes: the amount in figures and the amount in words.";
+      // A box the model cannot take is reported as soon as it is drawn, before asking for the other box.
       if (chequeSize) for (const f of ["numeric", "written"] as const) {
+        if (!rois[f]) continue;
         const px = roiToPixels(rois[f]!, chequeSize.w, chequeSize.h);
-        if (px.w < MIN_ROI_PX || px.h < MIN_ROI_PX) return `The ${f === "numeric" ? "figures" : "words"} box is too small.`;
+        const problem = cropShapeProblem(px.w, px.h, f === "numeric" ? "figures box" : "words box");
+        if (problem) return problem;
       }
+      if (!rois.numeric || !rois.written) return "Draw both boxes: the amount in figures and the amount in words.";
     }
     return null;
   }
@@ -356,7 +376,9 @@ export function LiveLab({ kind }: { kind: "recognition" | "verification" }) {
         {kind === "verification" && source === "cheque" && (
           cheque ? (
             <>
-              <ChequeRoiEditor file={cheque} rois={rois} onChange={(next) => { setRois(next); reset(); }} disabled={busy} />
+              <ChequeRoiEditor file={cheque} rois={rois} onChange={(next) => { setRois(next); reset(); }} disabled={busy}
+                onUseCrops={() => { setSource("crops"); reset(); }}
+                onUseRecognition={() => navigate("/recognize?upload=1")} />
               <div className="ws-replace">
                 <UploadField label="Replace cheque" file={cheque} onFile={(f) => chooseFile(f, "cheque")} disabled={busy} />
               </div>
@@ -509,6 +531,7 @@ export function LiveLab({ kind }: { kind: "recognition" | "verification" }) {
               <FieldResultCard title="Amount in figures" result={verification.numeric} compact />
               <FieldResultCard title="Amount in words" result={verification.written} compact />
             </div>
+            <OptionalComparison numeric={verification.numeric} written={verification.written} />
             <dl className="ws-facts inline">
               <div><dt>Preparation</dt><dd>{verification.mode === "baseline" ? "Baseline" : "ATHN"}</dd></div>
               <div><dt>Total time</dt><dd>{verification.total_latency_seconds.toFixed(2)} s</dd></div>

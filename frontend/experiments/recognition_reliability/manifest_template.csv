@@ -1,0 +1,4 @@
+id,file,writer,split,kind,ground_truth,gt_value,lines,condition,excluded
+W1_001,crops/W1_001.png,W1,dev,written,Five thousand only,5000,1,clean,
+W1_002,crops/W1_002.png,W1,dev,numeric,5000,5000,1,clean,
+W1_003,crops/W1_003.png,W1,dev,negative,Pay to the order of,,1,clean,

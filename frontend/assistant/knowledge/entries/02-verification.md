@@ -7,7 +7,7 @@ A cheque states its amount twice, in figures and in words. Verification reads bo
 
 ## verify.input-modes | Three ways to provide the input
 sources: FE_LAB § label: "Full cheque"; FE_LAB § label: "Two field crops"; FE_LAB § label: "Sample library"; API § Send exactly one of two input forms
-Full cheque: upload one cheque image; a box is suggested around each amount field, and you check, adjust or redraw both. Two field crops: upload a separate image for the figures and for the words. Sample library: choose one of the recorded constructed sheets and send it with its saved boxes. All three call the same verification endpoint; the full-cheque mode sends the image with your two boxes, and the crops mode sends the two images.
+Full cheque: upload one cheque image; a box is suggested around each amount field, and you check, adjust or redraw both. If the image looks like a single field rather than a cheque (much wider than tall, or very short), no boxes are suggested and the workspace offers Amount recognition or Two field crops instead; you can still draw both boxes yourself. Two field crops: upload a separate image for the figures and for the words. Sample library: choose one of the recorded constructed sheets and send it with its saved boxes. All three call the same verification endpoint; the full-cheque mode sends the image with your two boxes, and the crops mode sends the two images.
 
 ## verify.steps | The steps and when Compare is enabled
 sources: FE_LAB § Verification steps; FE_LAB § Draw both boxes: the amount in figures and the amount in words.

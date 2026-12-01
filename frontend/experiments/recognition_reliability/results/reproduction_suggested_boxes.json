@@ -1,0 +1,174 @@
+{
+ "SYN_0102_words": {
+  "image_wh": [
+   280,
+   62
+  ],
+  "numeric": {
+   "crop_px": [
+    181,
+    13,
+    191,
+    24
+   ],
+   "crop_wh": [
+    10,
+    11
+   ],
+   "baseline": {
+    "raw": "a",
+    "value": null,
+    "score": -1.581,
+    "shape": [
+     1,
+     3,
+     18,
+     16
+    ],
+    "s": 0.3041,
+    "athn_scale": null,
+    "est_h": null
+   },
+   "proposed": {
+    "raw": "d",
+    "value": null,
+    "score": -0.7077,
+    "shape": [
+     1,
+     3,
+     44,
+     40
+    ],
+    "s": 0.3606,
+    "athn_scale": 4.0,
+    "est_h": 3.0
+   }
+  },
+  "written": {
+   "crop_px": [
+    13,
+    10,
+    187,
+    24
+   ],
+   "crop_wh": [
+    174,
+    14
+   ],
+   "baseline": {
+    "raw": "anamay",
+    "value": null,
+    "score": -1.2377,
+    "shape": [
+     1,
+     3,
+     16,
+     199
+    ],
+    "s": 0.4703,
+    "athn_scale": null,
+    "est_h": null
+   },
+   "proposed": {
+    "raw": "Twhousandintuderand",
+    "value": null,
+    "score": -1.6309,
+    "shape": [
+     1,
+     3,
+     56,
+     696
+    ],
+    "s": 4.1408,
+    "athn_scale": 4.0,
+    "est_h": 7.0
+   }
+  }
+ },
+ "sample_example9": {
+  "image_wh": [
+   1600,
+   351
+  ],
+  "numeric": {
+   "crop_px": [
+    1112,
+    142,
+    1443,
+    221
+   ],
+   "crop_wh": [
+    331,
+    79
+   ],
+   "baseline": {
+    "raw": "oner",
+    "value": null,
+    "score": -1.1442,
+    "shape": [
+     1,
+     3,
+     79,
+     331
+    ],
+    "s": 0.7113,
+    "athn_scale": null,
+    "est_h": null
+   },
+   "proposed": {
+    "raw": "oner",
+    "value": null,
+    "score": -1.1442,
+    "shape": [
+     1,
+     3,
+     79,
+     331
+    ],
+    "s": 0.6528,
+    "athn_scale": 1.0,
+    "est_h": 35.6
+   }
+  },
+  "written": {
+   "crop_px": [
+    195,
+    81,
+    1053,
+    261
+   ],
+   "crop_wh": [
+    858,
+    180
+   ],
+   "baseline": {
+    "raw": "Fivethousand",
+    "value": null,
+    "score": -0.5201,
+    "shape": [
+     1,
+     3,
+     180,
+     858
+    ],
+    "s": 7.1302,
+    "athn_scale": null,
+    "est_h": null
+   },
+   "proposed": {
+    "raw": "Fivethousand",
+    "value": null,
+    "score": -0.5201,
+    "shape": [
+     1,
+     3,
+     180,
+     858
+    ],
+    "s": 7.4392,
+    "athn_scale": 1.0,
+    "est_h": 46.800000000000004
+   }
+  }
+ }
+}

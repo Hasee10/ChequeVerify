@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { Minus, Plus, RotateCcw, Scan, WandSparkles } from "lucide-react";
 import { suggestFromBitmap } from "../../lib/fieldSuggest";
+import { classifyChequeImage } from "../../lib/inputCheck";
 
 /** Normalised [x0, y0, x1, y1] against the EXIF-rotated image, as the API expects. */
 export type Roi = [number, number, number, number];
@@ -62,11 +63,15 @@ function RoiPreview({ bitmap, roi, field }: { bitmap: ImageBitmap; roi: Roi | un
   );
 }
 
-export function ChequeRoiEditor({ file, rois, onChange, disabled }: {
+export function ChequeRoiEditor({ file, rois, onChange, disabled, onUseCrops, onUseRecognition }: {
   file: File;
   rois: Partial<Record<RoiField, Roi>>;
   onChange: (next: Partial<Record<RoiField, Roi>>) => void;
   disabled?: boolean;
+  /** Switch this page to two separate field crops (offered when the image looks like a single field). */
+  onUseCrops?: () => void;
+  /** Go to single-field recognition (offered when the image looks like a single field). */
+  onUseRecognition?: () => void;
 }) {
   const [url, setUrl] = useState("");
   const [bitmap, setBitmap] = useState<ImageBitmap | null>(null);
@@ -94,12 +99,20 @@ export function ChequeRoiEditor({ file, rois, onChange, disabled }: {
     const s = suggestFromBitmap(b);
     const next = { ...(s.numeric ? { numeric: s.numeric } : {}), ...(s.written ? { written: s.written } : {}) };
     const found = Object.keys(next).length;
-    setSuggestNote(found === 2 ? "Boxes suggested automatically. Check that each one holds only its amount, adjust if needed, then compare."
+    const base = found === 2 ? "Boxes suggested automatically. Check that each one holds only its amount, adjust if needed, then compare."
       : found === 1 ? `Only the ${s.numeric ? "figures" : "words"} box could be suggested. Draw the other one.`
-      : "No boxes could be suggested for this image. Draw them by hand.");
+      : "No boxes could be suggested for this image. Draw them by hand.";
+    setSuggestNote(s.numericSingleSmallMark
+      ? `${base} The figures box holds a single small mark: fine if the amount is one digit, otherwise it may be a fragment of a word, so redraw it.`
+      : base);
     if (found) onChange(next);
   };
-  useEffect(() => { if (bitmap && !disabled && !rois.numeric && !rois.written) suggest(bitmap); }, [bitmap]); // eslint-disable-line
+  const shape = bitmap ? classifyChequeImage(bitmap.width, bitmap.height) : null;
+  // Cheque layout priors make no sense on a single field, so nothing is placed automatically then (the user can still
+  // draw both boxes or press Suggest boxes).
+  useEffect(() => {
+    if (bitmap && !disabled && !rois.numeric && !rois.written && classifyChequeImage(bitmap.width, bitmap.height).kind === "cheque") suggest(bitmap);
+  }, [bitmap]); // eslint-disable-line
   useEffect(() => {
     const el = view.current;
     if (!el) return;
@@ -205,6 +218,21 @@ export function ChequeRoiEditor({ file, rois, onChange, disabled }: {
           </button>
         </div>
       </div>
+      {shape?.kind === "single_field" && (
+        <div className="ws-single-field" role="alert" data-pip-target="verify.single-field">
+          <p>
+            <strong>This looks like a single field, not a whole cheque</strong> ({bitmap.width} × {bitmap.height} px,
+            {shape.reason === "wide" ? ` ${shape.aspect.toFixed(1)} times wider than tall` : " less than 120 px tall"}).
+            Boxes were not suggested, because the cheque layout would pick parts of the same line as figures and words.
+          </p>
+          <p>For one amount, use Amount recognition. To compare amounts, upload the figures and the words as two crops.
+            If this really is a whole cheque, draw both boxes yourself.</p>
+          <div className="ws-single-field-actions">
+            {onUseRecognition && <button className="button" onClick={onUseRecognition} disabled={disabled}>Open Amount recognition</button>}
+            {onUseCrops && <button className="button" onClick={onUseCrops} disabled={disabled}>Use two field crops</button>}
+          </div>
+        </div>
+      )}
       <div className="ws-roi-view" ref={view} style={{ height: viewH }}>
         <div
           ref={stage}
