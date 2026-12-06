@@ -1,5 +1,6 @@
 """Build the dataset submission package from the frozen repository (read-only on the repo).
-usage: python frontend/submission/build_dataset_package.py [OUT_DIR]   (default D:/CV_proj/submission_package)
+usage: python frontend/submission/build_dataset_package.py [OUT_DIR] [STRESS_DIR]
+  (defaults D:/CV_proj/submission_package and <OUT_DIR>/stress_test_split, made by build_stress_images.py)
 Copies only the evaluated public/synthetic data, manifests and evaluation-design files; excludes team handwriting,
 caches, weights, credentials and dependencies. Writes CHECKSUMS.sha256 and a zip next to the folder."""
 import hashlib
@@ -9,7 +10,9 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = Path(sys.argv[1] if len(sys.argv) > 1 else "D:/CV_proj/submission_package") / "ChequeVerify_dataset"
+BASE = Path(sys.argv[1] if len(sys.argv) > 1 else "D:/CV_proj/submission_package")
+OUT = BASE / "ChequeVerify_dataset"
+STRESS = Path(sys.argv[2]) if len(sys.argv) > 2 else BASE / "stress_test_split"
 
 INCLUDE = [  # (source relative to repo, destination relative to package)
     ("data/benchmarks/cvl_numeric", "data/benchmarks/cvl_numeric"),
@@ -46,6 +49,9 @@ for src, dst in INCLUDE:
     else:
         d.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(s, d)
+if not (STRESS / "manifest.json").is_file():
+    sys.exit(f"stress-test split missing: run build_stress_images.py {STRESS} first")
+shutil.copytree(STRESS, OUT / "data" / "stress_test_split")
 files = sorted(p for p in OUT.rglob("*") if p.is_file())
 bad = [str(p.relative_to(OUT)) for p in files if any(f in str(p.relative_to(OUT)).replace("\\", "/") for f in FORBIDDEN)]
 if bad:

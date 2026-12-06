@@ -29,7 +29,7 @@ box can be too thin only if drawn very flat). Step 10 was not re-run on 6 Dec (r
 |---|---|---|---|---|---|
 | 1 | Amount recognition → Upload a crop → Figures → Compare both | `01_numeric_success_CVL_136075.png` | 136075 | both methods 136075 → 136075.00 | Genuine handwritten digits (CVL); the frozen model reads them. |
 | 2 | Amount recognition → Words → Compare both | `03_written_success_GNHK_two.png` | two | both 'two' → 2.00 | A written amount; the strict words grammar converts it. This crop was in our test set. |
-| 3 | Amount recognition → Figures → Compare both | `04_baseline_vs_ATHN_SYN_9453.png` | 9453 | Baseline 'cass' (not parsed); ATHN 9453 → 9453.00 | **The contribution.** The text is ~14 px tall; ATHN resizes it to ~48 px before the unchanged model. Synthetic. Locked-test result: 0/77 → 17/77. |
+| 3 | Amount recognition → Figures → Compare both | `04_baseline_vs_ATHN_SYN_9453.png` | 9453 | Baseline 'cass' (not parsed); ATHN 9453 → 9453.00 | **The contribution.** ATHN estimates the text at 15 px and scales the crop 3.12× (94×23 → 293×72 px) before the unchanged model. Synthetic. Locked-test result: 0/77 → 17/77. |
 | 4 | Cheque verification → Two field crops → Baseline → Compare amounts | `07_matching_pair_10_Ten/` | 10 / Ten | accept | Values agree. `accept` means the two readings are equal, nothing about authenticity. |
 | 5 | Same, other pair | `08_mismatching_pair_4_two/` | 4 / two | flag | Values differ, so the cheque is flagged for a person. |
 | 6 | Same, other pair | `09_review_pair_2_fus/` | 2 / two | review (words read 'fus') | When a value cannot be parsed the system never guesses; it asks for human review. |
