@@ -8,6 +8,13 @@ Site: https://cheque-verify-beta.vercel.app (frontend on Vercel, frozen backend 
 All inputs are in `frontend/samples/presentation/` (paths below are relative to it). They were selected **after** seeing
 results, to illustrate behaviour; they are not evaluation evidence. Synthetic means font-rendered, not handwriting.
 
+## Re-verified on the live site, 6 Dec 2026 (fresh inference, Azure backend)
+Steps 1–6 and 8 gave exactly the "previously observed" results below at 09:58–10:01 local; steps 1, 3 and 4 again
+at 10:19 on the final deployment (commit e19bff3). Step 7: two boxes were suggested (the comparison itself was not
+re-run). Step 9: the thin-box refusal was verified on a 1600 px photo, not on the step-7 cheque (on a 512 px cheque a
+box can be too thin only if drawn very flat). Step 10 was not re-run on 6 Dec (recorded 30 Nov). Evidence:
+`frontend/.demo-data/rr/browser-prod/` (git-ignored). Previously verified is not a promise: say "we expect".
+
 ## Before the session (10 min)
 1. Open the site. The status chip must show the model as ready. If not: open
    `https://chequeverify-api.indiasouthcentral.cloudapp.azure.com/health`; `"model_loaded": true` is required. If the VM is
@@ -28,7 +35,7 @@ results, to illustrate behaviour; they are not evaluation evidence. Synthetic me
 | 6 | Same, other pair | `09_review_pair_2_fus/` | 2 / two | review (words read 'fus') | When a value cannot be parsed the system never guesses; it asks for human review. |
 | 7 | Cheque verification → Full cheque | `06_full_cheque_review_SYN_9453.jpg` | 9453 / Nine Thousand… | boxes suggested; review | Field boxes are suggested and can be redrawn; crop previews show exactly what the model sees. Written lines on synthetic cheques are never read correctly → review (known limitation). |
 | 8 | Cheque verification → Full cheque, upload a single crop | `../written_amount_crops/SYNCHQ_00_98f26639_written.png` | — | warning: looks like a single field; no boxes | Input safeguard: a single field is not treated as a whole cheque; the user is sent to the right workflow. |
-| 9 | Draw a very flat box on the cheque in step 7 | — | — | "too thin" message, Compare disabled | Invalid crops are refused before inference (the model's aspect-ratio limit). |
+| 9 | On the cheque from step 7, draw a box less than 8 px tall | — | — | "too small" message, Compare disabled (the "too thin" variant was verified live on a wide photo) | Invalid crops are refused before inference; they used to crash the model's input transform with HTTP 500. |
 | 10 | Amount recognition → Figures → Compare both | `10_wrong_reading_CVL_120398.png` | 120398 | Baseline 100398, ATHN 20998 | Honest failure: genuine digits can still be misread, and ATHN is not better everywhere. |
 
 Optional if time allows: Benchmark page (saved M8 charts: synthetic figures improve, genuine change not significant),

@@ -72,3 +72,50 @@ grammar). A reading can be close in CER and still give no value, e.g. `Fivethous
 | Missing decimal separators | strict grammar refuses → review | limitation |
 | Multi-line amounts | limitation; one crop per field | limitation |
 | Slow inference | 120 s timeout, bounded queue | live |
+
+## 7. More technical questions (FINAL-04)
+**Q: Which part of LoGo-HTR is the paper's contribution, and which part did you use?** The paper contributes
+self-supervised pretraining (local patch contrastive + global Barlow Twins losses) for a DenseNet encoder, followed by a
+CoMER decoder trained with labels. We used only the released, already-trained recogniser for inference.
+
+**Q: Why 24–72 px and 48 px?** Genuine text the model reads well sits near 45 px; synthetic figures near 14 px. Three
+candidate bands were derived from dev text-height statistics and compared under a frozen protocol; P1-A (24–72,
+target 48) had the best primary objective (18/35) while passing the genuine guardrails. Nothing was chosen on test.
+
+**Q: Why the 80th percentile of component heights?** Characters vary in height (ascenders, digits vs lowercase); a
+high percentile tracks the main character height while ignoring small specks and broken strokes. It is a fixed design
+choice, not a learned value.
+
+**Q: How do you know ATHN does not hurt genuine handwriting?** We do not claim it never does: on test, 10 genuine items
+regressed and 19 improved, and CVL digits were level (97 → 97). The aggregate interval includes zero. The guardrails
+on dev and the identity path (290 of 621 test crops were resized; the rest pass through unchanged and their predictions match the baseline exactly) limit
+the risk.
+
+**Q: Why is CER above 1.0 for synthetic figures?** CER counts insertions; a short ground truth read as a long string
+gives more edits than reference characters.
+
+**Q: What is the cluster bootstrap for?** Items from the same page, writer or cheque are correlated. Resampling whole
+clusters (10,000 times) gives honest intervals; resampling items would make them too narrow.
+
+**Q: Why McNemar?** Both methods are run on the same items, so the comparison is paired; McNemar uses only the
+discordant items (improved vs regressed). We used the exact binomial form because counts are small.
+
+**Q: Why not combine both fields to correct each other?** It would make agreement circular: a system that picks the
+words reading matching the figures will always "agree". The two fields must be read independently.
+
+**Q: The alternative-hypothesis experiment found the right answer half the time. Why reject it?** Because the right
+answer was one of up to 17 valid amounts in the beam, and the rule had no legitimate way to choose: it added one wrong
+value for each correct one. A false value in a verification system is worse than a review.
+
+**Q: Why is space insertion disabled if it read `Fivethousandonly` correctly?** One example is not evidence. Its
+acceptance criteria (no added wrong values, no false amounts on non-amounts, no added false agreements, ≥ 10-point gain
+with p < 0.05, < 5 ms overhead) were fixed in advance and need new genuine samples that do not yet exist.
+
+**Q: Did any of the post-research work change the reported results?** No. Sections 9–10 of the report are the M8 run,
+unchanged. The reliability work is reported separately.
+
+**Q: What happens if the backend is down during the demo?** The site shows that live requests are unavailable and keeps
+the saved benchmark; the backend can also be started locally (DEMO_SCRIPT.md).
+
+**Q: How is reproducibility ensured?** Pinned upstream commit and checkpoint hash, frozen manifests, protocols hashed
+before inference, one-command setup, and a guard that checks 1,174 frozen files against SHA-256 values.
