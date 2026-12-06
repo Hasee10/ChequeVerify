@@ -62,8 +62,14 @@ evaluation and are reported separately.
 
 ## 6. Running it
 ```
-.venv\Scripts\python.exe -X utf8 frontend\experiments\recognition_reliability\evaluate_genuine.py <manifest.csv> --split dev
-.venv\Scripts\python.exe -X utf8 frontend\experiments\recognition_reliability\evaluate_genuine.py <manifest.csv> --split final --criteria-sha <sha printed by the dev run>
+.venv\Scripts\python.exe -X utf8 frontend\experiments\recognition_reliability\evaluate_genuine.py <manifest.csv> --pairs <pairs.csv> --split dev
+.venv\Scripts\python.exe -X utf8 frontend\experiments\recognition_reliability\evaluate_genuine.py <manifest.csv> --pairs <pairs.csv> --split final --criteria-sha <sha> --manifest-sha <sha> --pairs-sha <sha>
 ```
+The run first checks the protocol (unique ids, writer-disjoint splits, valid pair references and labels that agree
+with the ground-truth values, strict ground-truth amounts, files present) and the coverage of section 1 per writer
+(negatives and mismatching pairs included). A final run refuses incomplete coverage, needs the three hashes printed
+by the dev run and recorded before the final run, and never overwrites `genuine_predictions_final.json` or
+`genuine_eval_final.json`. Predictions are recorded once; rescore offline with `--predictions <file>`. A failed model
+call is recorded with its error and counted, never dropped. Money is compared as integer cents.
 It runs the frozen engine locally (one model call at a time, `--threads` bounds CPU). Expect about 1–10 s per crop
 with Baseline and up to a minute for long lines with ATHN on the development laptop.

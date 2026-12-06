@@ -95,6 +95,14 @@ export function wordsValueCents(text: string): number | null {
 
 export const formatCents = (c: number) => `${Math.floor(c / 100)}.${String(c % 100).padStart(2, "0")}`;
 
+/** Exact integer cents from a decimal amount string such as "2500" or "2500.00" (no floating point), or null. */
+export function decimalToCents(value: string | null | undefined): number | null {
+  const m = /^(\d+)(?:\.(\d{1,2}))?$/.exec((value ?? "").trim());
+  if (!m) return null;
+  const cents = Number(m[1]) * 100 + Number((m[2] ?? "").padEnd(2, "0"));
+  return Number.isSafeInteger(cents) ? cents : null;
+}
+
 /** Every word the strict grammar can use; segmentation may only produce these. */
 export const AMOUNT_VOCABULARY = [...Object.keys(UNITS), ...Object.keys(TENS), "hundred", ...Object.keys(SCALES),
   "and", "only", "rupees", "rupee", "rs", "paisa", "paise"];
@@ -122,6 +130,13 @@ export type Segmentation =
   | { status: "ambiguous"; interpretations: string[] }
   | { status: "unique"; normalised: string; cents: number; value: string };
 
+/** Give a lowercase segmentation the raw text's own letters, so only spaces differ (case is never changed). */
+function keepRawLetters(raw: string, lowered: string): string {
+  const letters = raw.replace(/\s+/g, "");
+  let k = 0;
+  return [...lowered].map((ch) => (ch === " " ? " " : letters[k++])).join("");
+}
+
 /** Insert spaces into raw recognised text when exactly one strict-grammar interpretation exists. */
 export function segmentAmountText(raw: string): Segmentation {
   const s = raw.trim();
@@ -138,9 +153,9 @@ export function segmentAmountText(raw: string): Segmentation {
   }
   const valid = [...new Set(combos.map((c) => c.join(" ")))].filter((c) => wordsValueCents(c) !== null);
   if (!valid.length) return { status: "no_valid_interpretation" };
-  if (valid.length > 1) return { status: "ambiguous", interpretations: valid };
+  if (valid.length > 1) return { status: "ambiguous", interpretations: valid.map((v) => keepRawLetters(s, v)) };
   const cents = wordsValueCents(valid[0])!;
-  return { status: "unique", normalised: valid[0], cents, value: formatCents(cents) };
+  return { status: "unique", normalised: keepRawLetters(s, valid[0]), cents, value: formatCents(cents) };
 }
 
 /** Evaluation builds only: VITE_AMOUNT_SEGMENTATION=on. Production builds leave it unset. */

@@ -1,0 +1,71 @@
+{
+ "note": "Written fields from the run stopped after 10 of 40 cheques (time budget, decided before looking at a summary). Parsed from the run log; the faithfulness check for these rows was not logged.",
+ "summary": {
+  "n": 10,
+  "top1_parsed": 0,
+  "any_hypothesis_parsed": 0,
+  "oracle_exact": 0
+ },
+ "rows": [
+  {
+   "id": "TAXIS_4540f39147",
+   "top1": "Inthounduratusuoususery",
+   "vals": [],
+   "gt": "2276.00"
+  },
+  {
+   "id": "TAXIS_81ea2f2efe",
+   "top1": "araresererararanderderardencer",
+   "vals": [],
+   "gt": "4507.00"
+  },
+  {
+   "id": "TAXIS_3c6de6b6d0",
+   "top1": "resuailllisouandulalulisigite",
+   "vals": [],
+   "gt": "9788.00"
+  },
+  {
+   "id": "TAXIS_98f2663932",
+   "top1": "Indurandentione",
+   "vals": [],
+   "gt": "1221.00"
+  },
+  {
+   "id": "TAXIS_39362ba687",
+   "top1": "and",
+   "vals": [],
+   "gt": "None"
+  },
+  {
+   "id": "TAXIS_f44857182f",
+   "top1": "reseseraronsondnserensentione",
+   "vals": [],
+   "gt": "3179.00"
+  },
+  {
+   "id": "TAXIS_ea1f036312",
+   "top1": "istaroundundidensitity",
+   "vals": [],
+   "gt": "8760.00"
+  },
+  {
+   "id": "TAXIS_12463f51ee",
+   "top1": "arenduarararandundendentince",
+   "vals": [],
+   "gt": "9223.00"
+  },
+  {
+   "id": "TAXIS_5bdb2c9326",
+   "top1": "mamomanamen",
+   "vals": [],
+   "gt": "3589.00"
+  },
+  {
+   "id": "TAXIS_f4d9bac2a2",
+   "top1": "seramamandnsiententy",
+   "vals": [],
+   "gt": "7080.00"
+  }
+ ]
+}

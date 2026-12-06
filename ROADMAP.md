@@ -28,10 +28,10 @@ The course requires a reproducible baseline from the selected paper, standard an
 | M8 | Baseline vs improved comparison and ablations | done | 30 Nov | |
 | M9-A | Backend (FastAPI) | done | 30 Nov – 1 Dec | |
 | M10-A | Backend integration and handover (fresh-clone check passed) | done | 1 Dec | |
-| M9-B | Frontend demo | upcoming (collaborator) | 30 Nov – 1 Dec | |
-| M10-B | Full application integration (frontend + backend end to end) | upcoming | 1–2 Dec | |
-| M11 | Research report | planned | 2–3 Dec | |
-| M12 | Slides and live demo | planned | 3–4 Dec | |
+| M9-B | Frontend demo | done (public site on Vercel) | 30 Nov – 1 Dec | |
+| M10-B | Full application integration (frontend + backend end to end) | done: production acceptance on Azure + Vercel; re-checked 6 Dec | 1–2 Dec | |
+| M11 | Research report | in progress (team); aids in `frontend/submission/` | 2–3 Dec | |
+| M12 | Slides and live demo | in progress (team); `frontend/submission/DEMO_SCRIPT.md` | 3–4 Dec | |
 
 Owners are blank on purpose. Put your GitHub handle next to the phase you take.
 

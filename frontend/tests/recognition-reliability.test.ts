@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { classifyChequeImage, cropShapeProblem, MAX_RATIO, MIN_RATIO } from "../src/lib/inputCheck";
-import { formatCents, segmentAmountText, wordsValueCents } from "../src/lib/amountWords";
+import { decimalToCents, formatCents, segmentAmountText, wordsValueCents } from "../src/lib/amountWords";
 import { diagnoseField } from "../src/lib/fieldDiagnosis";
 import { suggestFieldBoxes } from "../src/lib/fieldSuggest";
 
@@ -32,6 +32,10 @@ describe("crop shape validation (prevents the upstream ratio assertion from beco
     expect(cropShapeProblem(512, 8, "words box")).toBeNull();             // exactly 1/64
     expect(cropShapeProblem(10, 170, "figures box")).toBeNull();          // exactly 17
     expect(cropShapeProblem(95, 23, "figures box")).toBeNull();
+  });
+  it("never rejects single-digit or two-line amount crops", () => {
+    for (const [w, h] of [[24, 40], [12, 30], [9, 60], [40, 40]]) expect(cropShapeProblem(w, h, "figures box")).toBeNull();
+    for (const [w, h] of [[600, 160], [900, 240], [1200, 90]]) expect(cropShapeProblem(w, h, "words box")).toBeNull();
   });
   it("matches the upstream ScaleToLimitRange bounds", () => {
     expect(MIN_RATIO).toBe(16 / 1024);
@@ -71,11 +75,11 @@ describe("strict words grammar port and optional segmentation", () => {
   it("only inserts spaces: no character is changed, added or removed", () => {
     for (const r of fx.rows) {
       const s = segmentAmountText(r.text);
-      if (s.status === "unique") expect(s.normalised.replace(/ /g, "")).toBe(r.text.replace(/\s/g, "").toLowerCase());
+      if (s.status === "unique") expect(s.normalised.replace(/ /g, "")).toBe(r.text.replace(/\s/g, "")); // same letters, same case
     }
   });
   it("splits correct unspaced readings and refuses misreadings", () => {
-    expect(segmentAmountText("Fivethousandonly")).toMatchObject({ status: "unique", normalised: "five thousand only", value: "5000.00" });
+    expect(segmentAmountText("Fivethousandonly")).toMatchObject({ status: "unique", normalised: "Five thousand only", value: "5000.00" });
     expect(segmentAmountText("TwoThousandNineHundredandFortySeven")).toMatchObject({ status: "unique", value: "2947.00" });
     for (const t of ["Fivethousandanty", "Fiventhousand only", "oner", "Twhousandintuderand", "fourtyseven", "5000"])
       expect(segmentAmountText(t).status).not.toBe("unique");
@@ -94,5 +98,29 @@ describe("field diagnosis", () => {
     expect(f("written", "Fivethousandonly")?.category).toBe("spaces_missing");
     expect(f("written", "Fivethousandanty")?.category).toBe("not_an_amount");
     expect(f("written", "may mamaming")?.category).toBe("not_an_amount");
+  });
+});
+
+describe("optional comparison uses exact integer cents", () => {
+  it("parses decimal amount strings without floating point", () => {
+    // 0.29 * 100 is 28.999999999999996 in floating point; the cents parser must give 29.
+    expect(Number("0.29") * 100).not.toBe(29);
+    expect(decimalToCents("0.29")).toBe(29);
+    expect(decimalToCents("2500")).toBe(250000);
+    expect(decimalToCents("2500.5")).toBe(250050);
+    expect(decimalToCents("75450.50")).toBe(7545050);
+    expect(decimalToCents("1")).toBe(100);
+  });
+  it("refuses anything that is not a plain decimal amount", () => {
+    for (const bad of [null, undefined, "", "12,500", "1.234", "-5", "1e3", "five", "2500.00 "]) {
+      if (bad === "2500.00 ") expect(decimalToCents(bad)).toBe(250000);
+      else expect(decimalToCents(bad as string | null | undefined)).toBeNull();
+    }
+  });
+  it("agrees with the words grammar on the same amount", () => {
+    for (const [fig, words] of [["0.29", "zero rupees and twenty nine paise"], ["5000.00", "five thousand only"]] as const) {
+      const w = wordsValueCents(words);
+      if (w !== null) expect(decimalToCents(fig)).toBe(w);
+    }
   });
 });

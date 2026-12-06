@@ -125,3 +125,8 @@ This section supersedes conflicting status lines above. Earlier text is kept as 
 - **Handover.** `HANDOVER.md` is the entry point, with `SETUP_GUIDE.md`, `DEMO_GUIDE.md`, `API_CONTRACT.md`, `FRONTEND_REQUIREMENTS.md` and `FRONTEND_PROMPT.md`. Demo inputs are in `data/demo/`.
 - **GitHub.** The student authorised the push. All backend commits were pushed to origin/main (https://github.com/Hasee10/CV_Proj).
 - **Remaining.** M9-B frontend (collaborator), M10-B full application integration, the report (3 Dec), and the presentation with live demo (4 Dec). The project as a whole is not complete.
+
+## Status update (2026-12-06, supersedes the "Remaining" lines above)
+- Research (M3–M8), backend (M9-A, M10-A), frontend (M9-B) and production integration (M10-B) are complete; the public site runs live inference on the frozen backend (Azure VM + Vercel).
+- Report and presentation are team-owned; submission aids are in `frontend/submission/`.
+- Optional amount-word segmentation exists but is disabled in production; its genuine-sample evaluation is BLOCKED until new consented samples are collected (`frontend/experiments/recognition_reliability/COLLECTION_GUIDE.md`).

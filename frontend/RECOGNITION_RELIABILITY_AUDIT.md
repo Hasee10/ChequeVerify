@@ -168,3 +168,14 @@ frontend/.venv-data/Scripts/python frontend/experiments/recognition_reliability/
 py -3.11 -X utf8 frontend/experiments/recognition_reliability/metrics.py frontend/experiments/recognition_reliability frontend/.demo-data/rr/devA.json
 ```
 The harness imports `backend.engine.Engine` read-only and calls `recognize()` exactly as the API does.
+
+## 12. FINAL-03 follow-up (2026-12-06)
+Full write-up: `submission/FINAL_RECOGNITION_REPORT.md`.
+- Evaluation harness hardened (`experiments/recognition_reliability/evalcore.py`, 19 tests): mandatory pairs and
+  negatives, per-writer coverage, writer-disjoint splits, pair and duplicate-id checks, integer-cent ground truth,
+  failed calls recorded, one-time predictions with offline rescoring, no overwrite of final evidence, full metric set.
+  `ACCEPTANCE_CRITERIA.json` is unchanged (SHA-256 `30f80a5c…10ca4`).
+- Optional comparison compares integer cents; segmentation keeps the raw letters' case (only spaces differ).
+- Genuine-sample evaluation of segmentation: BLOCKED (no new samples). Feature stays disabled.
+- E5 n-best experiment (dev split A, ATHN): figures 40 crops, rule +1 correct / +1 wrong → stopped; words 10 crops,
+  no hypothesis parsed. Stable pipeline kept.

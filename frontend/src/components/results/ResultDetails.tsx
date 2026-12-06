@@ -5,7 +5,7 @@ import type {
 } from "../../api/results";
 import { formatJson } from "../../hooks/useSavedCapture";
 import { diagnoseField } from "../../lib/fieldDiagnosis";
-import { amountSegmentationEnabled, segmentAmountText } from "../../lib/amountWords";
+import { amountSegmentationEnabled, decimalToCents, segmentAmountText } from "../../lib/amountWords";
 
 /** Why an unparsed field failed (crop, recognition or strict parser). Display only. */
 export function FieldDiagnosisNote({ result }: { result: FieldResult }) {
@@ -34,8 +34,9 @@ export function OptionalNormalisation({ result }: { result: FieldResult }) {
 export function OptionalComparison({ numeric, written }: { numeric: FieldResult; written: FieldResult }) {
   if (!amountSegmentationEnabled() || numeric.parsed_value === null || written.parse_status === "parsed") return null;
   const s = segmentAmountText(written.raw_text ?? "");
-  if (s.status !== "unique") return null;
-  const agree = Number(numeric.parsed_value) * 100 === s.cents;
+  const figures = decimalToCents(numeric.parsed_value);
+  if (s.status !== "unique" || figures === null) return null;
+  const agree = figures === s.cents; // integer cents: no floating-point comparison
   return (
     <p className="field-normalised" data-optional-comparison={agree ? "agree" : "differ"}>
       Optional comparison, evaluation only: figures {numeric.parsed_value} and normalised words {s.value} would

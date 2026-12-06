@@ -23,6 +23,12 @@ def _splits(token):
     return out
 
 
+def _keep_raw_letters(raw, lowered):
+    """Give a lowercase segmentation the raw text's own letters, so only spaces differ (case is never changed)."""
+    letters = iter("".join(raw.split()))
+    return "".join(" " if ch == " " else next(letters) for ch in lowered)
+
+
 def segment(raw):
     """-> dict(status=..., normalised=..., value=..., interpretations=[...])"""
     s = (raw or "").strip()
@@ -38,8 +44,8 @@ def segment(raw):
         combos = [c + o for c in combos for o in opts]
     valid = sorted({" ".join(c) for c in combos if em.words_value(" ".join(c)) is not None})
     if not valid: return {"status": "no_valid_interpretation"}
-    if len(valid) > 1: return {"status": "ambiguous", "interpretations": valid}
-    return {"status": "unique", "normalised": valid[0], "value": f"{em.words_value(valid[0]):.2f}"}
+    if len(valid) > 1: return {"status": "ambiguous", "interpretations": [_keep_raw_letters(s, v) for v in valid]}
+    return {"status": "unique", "normalised": _keep_raw_letters(s, valid[0]), "value": f"{em.words_value(valid[0]):.2f}"}
 
 
 def optional_value(raw):
