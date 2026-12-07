@@ -53,6 +53,8 @@ artifacts/          per-milestone evidence (M3_A ... M4_ONLINE)
 
 The model checkpoint, the upstream LoGo-HTR code and the raw dataset archives are not stored here. The commands below fetch them and check their hashes.
 
+The checkpoint and the upstream code (pinned commit `9eaea5f`, unmodified) are also attached to the [v1.0-submission release](https://github.com/Hasee10/ChequeVerify/releases/tag/v1.0-submission), with their SHA-256 values. Put the checkpoint in `models/logo_htr/` and unzip `LoGoHTR_9eaea5f.zip` in the repository root; `scripts/setup_env.py` then verifies both instead of downloading them. A record of the local folders kept off GitHub is in [`frontend/submission/LOCAL_WORKSPACE_STRUCTURE.md`](frontend/submission/LOCAL_WORKSPACE_STRUCTURE.md).
+
 ## Setup (Windows, CPU)
 
 Python 3.11 is required.
